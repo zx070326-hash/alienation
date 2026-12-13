@@ -29,6 +29,7 @@ def sources():
 
 def queue(config, local):
     print("手动选题 · 优先核对现有文章和待审稿")
+    print("优先选择能讲清难点、机制和新意的题目。用一个对照检验判断，按 BLOG.md 复核。")
     count = 0
     for entry in config["repos"]:
         if not entry["enabled"]:
@@ -36,6 +37,7 @@ def queue(config, local):
         key = entry.get("source_key")
         ready = not key or local.get(key, {}).get("repo")
         status = "本机来源已配置" if ready else "缺少本机来源，先补充配置"
+        print(f'选题重点 · {entry["focus"]}')
         tracks = entry.get("tracks", [entry["focus"]])
         for topic in tracks:
             if topic not in entry.get("published_tracks", []):
@@ -99,8 +101,13 @@ def check(config, local):
             pair = ("zh-" if lang == "en" else "en-") + slug
             if slug != "index.html" and (pair not in pages or pair not in page.refs):
                 errors.append(f"{name} 缺少对应语言页面或链接")
-            if "chapter" in page.classes and not page.classes.intersection({"compare", "interactive-lab", "plate"}):
+            if "chapter" in page.classes and not page.classes.intersection({"compare", "interactive-lab", "plate", "trial"}):
                 errors.append(f"{name} 检查主图或交互是否遗漏")
+        if "trial" in page.classes:
+            if "finding" not in page.classes or "choices" not in page.classes:
+                errors.append(f"{name} 算例缺少对照控件或结论")
+            if not any(urlsplit(r).path == "comparisons.js" for r in page.refs):
+                errors.append(f"{name} 算例缺少交互脚本")
         for ref in page.refs:
             part = urlsplit(ref)
             if part.scheme or part.netloc:

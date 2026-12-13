@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>两种材料碰在一起，热就能过去吗？ — alienation</title>
-<meta name="description" content="手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？">
-<meta property="og:title" content="两种材料碰在一起，热就能过去吗？ — alienation">
-<meta property="og:description" content="手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？">
+<title>材料导热快一倍，为什么热流只多了三分之一？ — alienation</title>
+<meta name="description" content="两块固体叠在一起，夹在恒温的热端和冷端之间。把两块材料都换成导热率翻倍的版本，厚度和接触状况保持原样。要猜热流能增加多少，先得知道温差落在了哪里。">
+<meta property="og:title" content="材料导热快一倍，为什么热流只多了三分之一？ — alienation">
+<meta property="og:description" content="两块固体叠在一起，夹在恒温的热端和冷端之间。把两块材料都换成导热率翻倍的版本，厚度和接触状况保持原样。要猜热流能增加多少，先得知道温差落在了哪里。">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+<link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">跳转到主要内容</a>
 <div class="site">
 <header>
 <a class="wordmark" href="index.html">alienation<span class="brand-dot">.</span></a>
-<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a aria-current="page" href="zh-projects.html">项目</a><a href="zh-reports.html">技术报告</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
+<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a aria-current="page" href="zh-projects.html">项目</a><a href="zh-reports.html">技术报告</a><a href="https://zx070326-hash.github.io/notes/">笔记</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
 <div class="controls">
 <a class="lang" href="en-dmgc.html" lang="en" aria-label="Read this page in English">EN</a>
 <button class="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -29,41 +29,65 @@
 <div class="book">
 <nav class="toc" aria-label="本章目录">
 <ol>
-<li><a href="#plain">接缝</a></li>
-<li><a href="#tracks">预测</a></li>
-<li><a href="#method">检验</a></li>
+<li><a href="#plain">温差</a></li>
+<li><a href="#tracks">两种解释</a></li>
+<li><a href="#method">预测界面</a></li>
 <li><a href="#limit">原题</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="projects">
 <p class="eyebrow">DMGC / 材料物理</p>
-<h1>两种材料碰在一起，热就能过去吗？</h1>
-<p class="lead">手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？</p>
+<h1>材料导热快一倍，为什么热流只多了三分之一？</h1>
+<p class="lead">两块固体叠在一起，夹在恒温的热端和冷端之间。把两块材料都换成导热率翻倍的版本，厚度和接触状况保持原样。要猜热流能增加多少，先得知道温差落在了哪里。</p>
 </div>
-
-<section id="plain"><div id="question"><fieldset class="compare">
+<section id="plain">
+<h2>几乎没有厚度，也能分走一半温差</h2>
+<p id="question">先看一个一维稳态算例。每秒穿过左层、界面、右层的热量相同，否则热就会在中间积累。于是，哪一段热阻大，哪一段就要用更大的温差，才能让同样的热流通过。</p>
+<p>把每层的热阻都记作 1，界面热阻记作 2。总热阻是 4。如果两端相差 40 度，左层降 10 度，接缝处跳降 20 度，右层再降 10 度。两块材料内部即使都改善了，接缝还留在原地。</p>
+<figure class="trial" data-trial="heat">
+<figcaption>固定总温差，色带宽度表示温差占比</figcaption>
+<div class="heat-label"><span>左层 <b>25%</b></span><span>界面 <b>50%</b></span><span>右层 <b>25%</b></span></div>
+<div class="heat-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="choices" hidden><label for="seam">界面热阻　<output for="seam">2</output></label>
+<input type="range" id="seam" value="2" min="0" max="8" step="0.5"></div>
+<p class="finding" role="status">界面占总温差的 50%。两层导热率翻倍后，热流变为原来的 1.33 倍。</p>
+</figure>
+<p>导热率翻倍，两块固体各自的热阻减半，总热阻从 4 降到 3。热流与总热阻成反比，于是只增加了三分之一。把滑块拉到 0，预想中的两倍才会出现。</p>
+</section>
+<section id="tracks">
+<h2>同样的读数，两种解释</h2>
+<p>只测到总热阻 4，还有另一种解释。也许两块材料各占 2，界面几乎没有阻力。只要一直测同样厚度的样品，测得再精确，也分不清这两种解释。</p>
+<blockquote>把两层的厚度都减半，保持截面积、材料性质和界面不变。第一种解释预言总热阻为 3，第二种预言为 2。</blockquote>
+<p>在厚度与热阻成正比的范围内，画一张总热阻随厚度变化的图，斜率反映材料内部的贡献，外推到零厚度的截距留下了与厚度无关的部分。现实里，两端与仪器的接触也会贡献截距，得先把它们分出来。</p>
+</section>
+<section id="method">
+<h2>界面热阻从哪里来？</h2>
+<p>算例把界面热阻当作已知量。DMGC 的界面传热问题把这个量本身变成了预测对象。以晶格振动为例，同一种振动到达接缝后，在另一侧能否找到接得上的振动方式，原子之间又耦合得多强，都会影响能量传递。</p>
+<fieldset class="compare">
 <legend>同一道接缝，换一个问题</legend>
 <input type="radio" name="seam" id="seam-0" checked>
 <label for="seam-0">热怎样过去</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两块点阵在中线相遇，振动穿过接缝"><use href="sketches.svg?v=4e7d3a24#interface"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两块点阵在中线相遇，振动穿过接缝"><use href="sketches.svg?v=3d63cd20#interface"/></svg></div>
 <div><h3>从左边传来的振动</h3><p>把左边加热。振动传到接缝，有一部分传过去，有一部分折回。想预测有多少热能过去，得知道两侧在接缝处怎样接上。</p></div>
 </div>
 <input type="radio" name="seam" id="seam-1">
 <label for="seam-1">工艺留下什么</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="接缝处的一列位置被圈出，代表不同的局部环境"><use href="sketches.svg?v=4e7d3a24#process"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="接缝处的一列位置被圈出，代表不同的局部环境"><use href="sketches.svg?v=3d63cd20#process"/></svg></div>
 <div><h3>给同一对材料换一段过去</h3><p>让一块样品慢慢冷却，另一块更快冷却。它们的成分可以一样，接缝处的局部排列却可能不同。只读材料名称，就漏掉了这段历史。</p></div>
 </div>
-</fieldset></div></section>
-<section id="tracks"><h2>给模型一道它没见过的题</h2>
-<p>假设两个模型都能解释第一块样品。一个只看材料的名字，另一个还看它怎么冷却。换一块冷却过程不同的样品，才有机会看出谁抓住了关键。</p></section>
-<section id="method"><h2>先写预测，再看答案</h2>
-<p>我会在打开第二份结果之前，写下两个模型各自预期会发生什么。等看到差异，再回头找哪条假设需要改。这样，即使猜错，也知道自己学到了什么。</p>
-<details id="stage"><summary>这和 DMGC 的三道题有什么关系？</summary>
-<p>P05 问界面怎样传热。P02 问能否从工艺历史预测界面的电学性质。P03 则把同样的检验思路带到量子计算里，问更快的近似能在多种化学问题上保留多少精度。</p></details></section>
-<section id="limit" class="further-reading"><h2>三道原题</h2><p><a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials ↗</a> <a href="https://discoveredmaterials.com/grand-challenges/official-rules">规则 ↗</a></p></section>
+</fieldset>
+
+<p>这也改变了我会怎样检验一个预测模型。让它先在一种界面上给出预测，再换一种局部排列，保持两侧材料相同。只记住材料名称的模型只能重复原答案。能描述界面结构的模型才有机会预言差异的方向。</p><details id="stage"><summary>这和 DMGC 的三道题有什么关系？</summary>
+<p>P05 问界面怎样传热。P02 问能否从工艺历史预测界面的电学性质。P03 则把同样的检验思路带到量子计算里，问更快的近似能在多种化学问题上保留多少精度。</p></details>
+</section>
+<section id="limit">
+<h2>原题与延伸</h2>
+<p><a href="https://discoveredmaterials.com/grand-challenges/">DMGC 公开题目 ↗</a>　<a href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.94.025002">界面热输运综述 ↗</a></p>
+</section>
+
 <nav class="chapter-turn" aria-label="前后章">
 <a href="zh-metamaterials.html">← 上一章</a>
 <a href="zh-etalon.html">下一章 · ETALON →</a>
@@ -80,5 +104,6 @@
 <script src="motion.js" defer></script>
 <script src="shore.js" defer></script>
 <script src="tide.js" defer></script>
+<script src="comparisons.js?v=cf08bc7f" defer></script>
 </body>
 </html>

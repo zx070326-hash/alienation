@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>技术报告 — alienation</title>
-<meta name="description" content="光为什么会原路返回？一张空表能告诉我们什么？我把这些问题画下来，也做成了可以动手试的实验。">
+<meta name="description" content="一个环能拦住回光，为什么还要五个？新方法六次全对，为什么还不能说它更好？从这些反常的结果出发，试着找出决定答案的那个条件。">
 <meta property="og:title" content="技术报告 — alienation">
-<meta property="og:description" content="光为什么会原路返回？一张空表能告诉我们什么？我把这些问题画下来，也做成了可以动手试的实验。">
+<meta property="og:description" content="一个环能拦住回光，为什么还要五个？新方法六次全对，为什么还不能说它更好？从这些反常的结果出发，试着找出决定答案的那个条件。">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+<link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body>
 <a class="skip" href="#main">跳转到主要内容</a>
 <div class="site">
 <header>
 <a class="wordmark" href="index.html">alienation<span class="brand-dot">.</span></a>
-<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a href="zh-projects.html">项目</a><a aria-current="page" href="zh-reports.html">技术报告</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
+<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a href="zh-projects.html">项目</a><a aria-current="page" href="zh-reports.html">技术报告</a><a href="https://zx070326-hash.github.io/notes/">笔记</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
 <div class="controls">
 <a class="lang" href="en-reports.html" lang="en" aria-label="Read this page in English">EN</a>
 <button class="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -29,29 +29,47 @@
 <section class="page-heading" data-coast="reports">
 <p class="eyebrow">REPORTS / alienation</p>
 <h1 class="section-name">技术报告</h1>
-<p class="intro">光为什么会原路返回？一张空表能告诉我们什么？我把这些问题画下来，也做成了可以动手试的实验。</p>
+<p class="intro">一个环能拦住回光，为什么还要五个？新方法六次全对，为什么还不能说它更好？从这些反常的结果出发，试着找出决定答案的那个条件。</p>
 </section>
 <section class="stories">
 <article class="story">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="青色光向右通过，橙色回光沿另一条路离开"><use href="sketches.svg?v=4e7d3a24#light"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="上图一个模式窄带过线，下图五个模式拓宽达标频带"><use href="sketches.svg?v=3d63cd20#bandwidth"/></svg></div>
 <div>
-<p class="eyebrow">光学 · 交互实验 · 2026.11.26</p>
-<h2><a href="zh-optical-isolation.html">能让光只走单行道吗？</a></h2>
-<p>光在环里多绕几圈，两个方向的差别就更明显。可一个环只覆盖很窄的一段波长。换成五个环，会怎样？</p>
-<span class="follow" aria-hidden="true">试试单环和五环 →</span>
+<p class="eyebrow">光隔离 · 带宽与损耗 · 2026.11.26</p>
+<h2><a href="zh-optical-isolation.html">光隔离的带宽，究竟卡在哪里？</a></h2>
+<p>让光多绕几圈，能放大方向差异，也会放大波长漂移的影响。要守住一整段频带，可以让相邻的共振接力。</p>
+<span class="follow" aria-hidden="true">比较单环、五环和单程 →</span>
 </div>
 </article>
 <article class="story">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="同一次提问分出中断、待核验和阴性三条路径"><use href="sketches.svg?v=4e7d3a24#paths"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="原方法十题对八题，新方法六题全对，四题未完成"><use href="sketches.svg?v=3d63cd20#coverage"/></svg></div>
 <div>
-<p class="eyebrow">研究笔记 · ETALON · 2026.11.02</p>
-<h2><a href="zh-etalon.html">空白的结果，算一次失败吗？</a></h2>
-<p>一次计算中途停了，另一次跑完也没找到。表格里都是空白。明天接手的智能体，应该重跑哪一次？</p>
-<span class="follow" aria-hidden="true">切换三种结果 →</span>
+<p class="eyebrow">ETALON · 研究记忆 · 2026.11.02</p>
+<h2><a href="zh-etalon.html">智能体换了方法，怎样知道它真的进步了？</a></h2>
+<p>8/10 和 6/6，哪一个更好？ETALON 让智能体跟着证据改路线，同时保留原来的比较基准。补上四道没做完的题，结论就可能翻转。</p>
+<span class="follow" aria-hidden="true">补完剩下的四道题 →</span>
 </div>
 </article>
 <article class="story">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="可见光穿过薄层，热辐射向外发出"><use href="sketches.svg?v=4e7d3a24#heat"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="一列振动在两块材料交界处散射"><use href="sketches.svg?v=3d63cd20#interface"/></svg></div>
+<div>
+<p class="eyebrow">DMGC · 界面传热</p>
+<h2><a href="zh-dmgc.html">材料导热快一倍，为什么热流只多了三分之一？</a></h2>
+<p>接缝几乎没有厚度，却能分走一半温差。两种解释都能算对第一次测量，改变样品厚度就能分出高下。</p>
+<span class="follow" aria-hidden="true">调节界面热阻 →</span>
+</div>
+</article>
+<article class="story">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="软硬交替的薄层受压"><use href="sketches.svg?v=3d63cd20#layers"/></svg></div>
+<div>
+<p class="eyebrow">超材料 · 结构极限</p>
+<h2><a href="zh-metamaterials.html">同样的软硬两层，换个方向能差多少？</a></h2>
+<p>让硬层越来越硬，沿着层面压，整体会一直变硬。换个方向，软层的变形却给整体模量定下了上限。</p>
+<span class="follow" aria-hidden="true">改变两层的刚度差 →</span>
+</div>
+</article>
+<article class="story">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="可见光穿过薄层，热辐射向外发出"><use href="sketches.svg?v=3d63cd20#heat"/></svg></div>
 <div>
 <p class="eyebrow">材料 · 设计手记 · 2026.11.02</p>
 <h2><a href="https://zx070326-hash.github.io/ai-native4material-web/final-report.html">一扇透光的窗，怎样散热？</a></h2>

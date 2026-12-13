@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Can light travel down a one-way street? — alienation</title>
-  <meta name="description" content="Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?">
-  <meta property="og:title" content="Can light travel down a one-way street? — alienation">
-  <meta property="og:description" content="Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?">
+  <title>What limits the bandwidth of an optical isolator? — alienation</title>
+  <meta name="description" content="A laser drifts slightly in wavelength and a reflection finds its way back in. Suppressing that reflection ten times better at the original wavelength may do little to help. The laser needs protection across a continuous band.">
+  <meta property="og:title" content="What limits the bandwidth of an optical isolator? — alienation">
+  <meta property="og:description" content="A laser drifts slightly in wavelength and a reflection finds its way back in. Suppressing that reflection ten times better at the original wavelength may do little to help. The laser needs protection across a continuous band.">
   <meta property="og:type" content="article">
   <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+  <link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">Skip to main content</a>
@@ -23,6 +23,7 @@
         <a href="en-ideas.html">Ideas</a>
         <a href="en-projects.html">Projects</a>
         <a aria-current="page" href="en-reports.html">Reports</a>
+        <a href="https://zx070326-hash.github.io/notes/">Notes</a>
         <a href="en-playground.html">Playground</a><a href="en-about.html">About</a>
       </nav>
       <div class="controls">
@@ -37,29 +38,33 @@
       <div class="book">
         <nav class="toc" aria-label="Table of contents">
           <ol>
-<li><a href="#plain">Reflections</a></li>
-<li><a href="#regimes">One ring or five</a></li>
-<li><a href="#loss-floor">Loss</a></li>
-<li><a href="#takeaways">One more test</a></li>
+<li><a href="#plain">Dwell time</a></li>
+<li><a href="#regimes">Modes and bandwidth</a></li>
+<li><a href="#delay-insight">One pass</a></li>
+<li><a href="#loss-floor">Loss floor</a></li>
+<li><a href="#takeaways">Design choices</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="reports">
 <p class="eyebrow">Optics / Interactive</p>
-<h1>Can light travel down a one-way street?</h1>
-<p class="lead">Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?</p>
+<h1>What limits the bandwidth of an optical isolator?</h1>
+<p class="lead">A laser drifts slightly in wavelength and a reflection finds its way back in. Suppressing that reflection ten times better at the original wavelength may do little to help. The laser needs protection across a continuous band.</p>
 </div>
-
 <section id="plain">
-<p id="currency">Imagine two beams crossing the same material in opposite directions. If each pass builds only a tiny phase difference, a ring gives them more passes to accumulate it.</p>
-<p><strong>A ring is picky about wavelength.</strong> When a crest returns in step with the next crest, the wave builds up. Shift the wavelength a little and the crests start missing each other.</p>
+<h2>What does another round trip buy?</h2>
+<p id="currency">Send equal power in from each end in turn. Require at least 100 times as much transmitted power forward as backward. That gives 20 dB of isolation. An ordinary reciprocal ring transmits equally between the same two modes when the ports are exchanged. Circulation alone cannot create that first directional difference.</p>
+<p>Now add a nonreciprocal section. Light traveling in opposite directions picks up slightly different phases. Repeated passes can make the two resonances distinguishable relative to their linewidths. Tune the laser close to one of them and the transmission can differ sharply by direction.</p>
+<p>The same repetition works against us. A small wavelength shift adds a phase error on every lap. The longer light stays in the ring, the smaller the range of wavelengths that can still add coherently.</p>
+<p>Where light waits matters. At each frequency in this model, the available directional change depends on <strong>the nonreciprocal coupling rate Ω times the dwell time in the active region</strong>. Double the circumference with ordinary waveguide and the time spent in active material per lap stays the same. Counting total path length would overstate the benefit.</p>
+<blockquote>Keeping light in one mode for longer and giving adjacent frequencies their own modes solve different problems.</blockquote>
 </section>
 <section id="regimes">
-<h2>What changes with more rings?</h2>
-<p>Start with one ring. Notice the width of the pale blue band, then select five rings. Nearby resonances can cover a wider band together.</p>
+<h2>Why can five modes cover more ground?</h2>
+<p>Keep the single-pass interaction and the 20 dB target fixed. Switch from one ring to five. Here each ring contributes one independently tunable mode. Stagger their resonances so that one takes over as another fades. Too close and they cover the same ground. Too far apart and a gap in protection breaks the continuous band.</p>
 <figure class="interactive-lab" id="lab-regime">
               <div class="lab-header">
-                <p class="lab-title">Give light more time</p>
+                <p class="lab-title">Dwell time and bandwidth</p>
                 <span class="lab-badge" id="regime-badge">Lumped · A &lt; A*</span>
               </div>
 
@@ -87,7 +92,7 @@
                 </div>
                 <div class="lab-readout">
                   <span>Bandwidth ceiling B / Ω</span>
-                  <strong id="rd-bw">2.1 Ω</strong>
+                  <strong id="rd-bw">2.14</strong>
                 </div>
                 <div class="lab-readout">
                   <span>Primary bottleneck</span>
@@ -111,15 +116,24 @@
               </div>
 
               </details>
-              <figcaption>In the lower sketch, blue shows forward transmission and dashed orange shows returning light. The shaded band meets the isolation target.</figcaption>
+              <figcaption>In this illustrative spectrum, blue traces forward transmission. The fine dashed line sits one target isolation below it. Shading marks where the orange reverse trace falls below that threshold.</figcaption>
             </figure>
-<p>Now try a single pass. If one trip produces enough separation, the design can dispense with repeated trips. The next question is how much light the material absorbs along the way.</p>
-<details id="delay-insight"><summary>What do the threshold and delay mean?</summary>
-<p>Here A measures the action accumulated in a single pass. A* is the threshold for the target. Below it, resonance buys time. Alongside the mode count N, a designer can vary the delay on the loss path to change how waves combine across frequencies.</p></details>
+<p>In this ideal model the normalized bandwidth ceiling rises from <strong>2.14</strong> for one mode to <strong>10.68</strong> for five. The drawing uses that ceiling for the band. Five rings tuned to the same frequency need not deliver a fivefold gain.</p>
+<details><summary>Where does 2.14 come from?</summary>
+<p>Measure continuous bandwidth B in units of the nonreciprocal coupling rate Ω. For N independent modes and an isolation target I in dB, the recirculating model with lossless forward transmission uses</p>
+<p class="formula-line">B / Ω ≤ N π / arccos(10<sup>−I/20</sup>)</p>
+<p>At 20 dB the amplitude ratio is 0.1, giving π / arccos(0.1) ≈ 2.136 per mode. Coupling between modes determines the actual spectrum.</p></details>
+</section>
+<section id="delay-insight">
+<h2>When can we dispense with resonance?</h2>
+<p>Call the nonreciprocal interaction accumulated in one pass A, and the required interaction A*. Below A*, repeated visits make up the shortfall. Select the single-pass preset to cross the threshold. Once one long path can do the job, the argument that tied bandwidth to a count of resonances loses its premise.</p>
+<p>Two questions take over. Does the phase still come out right at a different frequency? How much forward power does the longer path absorb? The rounded edges of the single-pass plot illustrate that roll-off.</p>
+<p>There is another design choice hiding in the return path. It is tempting to ask only whether reflected power gets absorbed. In a finite impulse response network with flat forward transmission, <strong>when it reaches the loss port</strong> also matters. If the loss port has zero delay, the same per-mode ceiling holds even after relaxing port symmetry. Exceeding that ceiling requires delay in the loss path itself.</p>
+<p>Imagine two return paths reaching a loss port simultaneously. Changing frequency adds no relative phase from travel time. Delay one path by τ and the relative phase acquires a term ωτ. Now the cancellation shifts with frequency. This gives the designer another way to arrange interference. Whether the band actually widens depends on how the paths work together.</p>
 </section>
 <section id="loss-floor">
-<h2>What does the forward beam lose?</h2>
-<p>Keep the isolation target fixed and drag the material quality slider. The bars compare a symmetric design with the best transmission allowed by the bound for that same material.</p>
+<h2>How much forward power can survive?</h2>
+<p>Fix isolation at 20 dB and set the material figure of merit ξ to 5. Higher ξ means more directional interaction for the same loss. The symmetric interferometer estimate costs 0.64 dB, passing about 86 of every 100 units of power. The model’s loss floor is about 0.035 dB, allowing at most about 99 through.</p>
 <figure class="interactive-lab" id="lab-loss">
               <div class="lab-header">
                 <p class="lab-title">How much light gets through?</p>
@@ -184,7 +198,7 @@
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>Universal min. IL</span>
-                  <strong id="rd-il-uni">0.036 dB</strong>
+                  <strong id="rd-il-uni">0.035 dB</strong>
                 </div>
                 <div class="lab-readout">
                   <span>Symmetric MZI floor</span>
@@ -192,7 +206,7 @@
                 </div>
                 <div class="lab-readout">
                   <span>Topology saving factor</span>
-                  <strong id="rd-ratio">17.7×</strong>
+                  <strong id="rd-ratio">18.0×</strong>
                 </div>
                 <div class="lab-readout">
                   <span>Material factor ξ</span>
@@ -214,14 +228,18 @@
 
               <figcaption>Blue marks the lower bound in the model. Orange shows loss in a symmetric design. A wide gap gives a reason to investigate other designs.</figcaption>
             </figure>
+<p>Double ξ from 5 to 10. Loss on the orange curve halves, while the blue floor falls to roughly a quarter of its former value. The symmetric design captures only part of the benefit that better materials might offer. The gap poses a design question. How can we keep forward light out of the lossy region while still routing reflections away?</p>
 <details><summary>Model and equation</summary>
 <p>In this passive linear model, ξ compares nonreciprocal coupling with loss in the same region. Forward and reverse transmission amplitudes obey</p>
 <p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
 <p>The blue curve follows from this inequality. At fixed isolation and large ξ, the bound falls as 1/ξ² while loss in the symmetric interferometer falls as 1/ξ.</p></details>
 </section>
-<section id="takeaways"><h2>Change just one thing</h2>
-<p id="limit">Return to the first experiment. Select one ring, open the settings and raise only the mode count. Watch the band, then raise the isolation target. How much bandwidth would you trade to let less light return?</p>
-<p><a href="#regimes">Back to the first experiment ↑</a></p></section>
+<section id="takeaways">
+<h2>What would you change first?</h2>
+<p id="limit">If protection fails just off center, I would look for gaps between resonances. If one pass already suffices, I would check phase errors across the band. If isolation holds everywhere but the output is dim, I would compare the loss with the floor for that material before choosing between a new material and a new path.</p>
+<p><a href="https://www.nature.com/articles/nphoton.2013.185">Further reading · What is an optical isolator? ↗</a>　<a href="#regimes">Back to the spectrum ↑</a></p>
+</section>
+
 <nav class="chapter-turn" aria-label="Related pages">
             <a href="en-metamaterials.html">← Metamaterials overview</a>
             <a href="en-reports.html">All reports →</a>
@@ -247,6 +265,7 @@
   <script src="shore.js" defer></script>
   <script src="tide.js" defer></script>
   <script src="motion.js"></script>
+  <script src="spectrum.js?v=41bbbcef"></script>
   <script>
   (function () {
     const canvas = document.getElementById('regime-canvas');
@@ -296,7 +315,7 @@
       } else {
         badge.textContent = 'Lumped · A < A*';
         rdRegime.textContent = 'Lumped recirculating';
-        rdBW.textContent = bwNorm.toFixed(1) + ' Ω';
+        rdBW.textContent = bwNorm.toFixed(2);
         rdBot.textContent = 'Modes N × Ω';
       }
     }
@@ -394,7 +413,7 @@
         if (!compact) ctx.fillText(
           n === 1
             ? 'Single resonator: light loops to build phase split, capping bandwidth near 2Ω'
-            : `N = ${n} coupled rings: adding modes widens the flat isolation passband linearly`,
+            : `N = ${n} coupled rings with staggered resonances`,
           midX, 152
         );
         ctx.textAlign = 'left';
@@ -433,7 +452,7 @@
         if (!compact) ctx.fillText(`SINGLE-PASS TRAVELING-WAVE REGION (A / A* = ${state.a.toFixed(2)})`, midX, busY - 34);
         ctx.font = '500 11.5px -apple-system, sans-serif';
         ctx.fillStyle = muted;
-        if (!compact) ctx.fillText('One pass suffices: no resonator looping needed; dispersion and loss take over', midX, 152);
+        if (!compact) ctx.fillText('One pass suffices. Dispersion and loss now matter.', midX, 152);
         ctx.textAlign = 'left';
       }
 
@@ -507,68 +526,7 @@
       });
       ctx.textAlign = 'left';
 
-      const ixY = py0 + (state.ixDb / 42) * ph;
-      ctx.strokeStyle = coral;
-      ctx.globalAlpha = 0.55;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(px0, ixY);
-      ctx.lineTo(px1, ixY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = coral;
-      if (!compact) ctx.fillText(`Isolation target -${state.ixDb} dB`, px0 + 8, ixY - 5);
-
-      const ixLin = Math.pow(10, state.ixDb / 10);
-      const cStar = Math.PI / Math.acos(1 / Math.sqrt(ixLin));
-      const bwOmega = isDist ? Math.min(22, 11 + (state.a - 1.0) * 10.5) : Math.min(20, cStar * state.n);
-      const halfW = bwOmega / 2;
-      const order = isDist ? 6 : Math.min(10, state.n * 2);
-
-      const bxL = px0 + ((12 - halfW) / 24) * pw;
-      const bxR = px0 + ((12 + halfW) / 24) * pw;
-      ctx.fillStyle = isDark ? 'rgba(115,200,239,0.11)' : 'rgba(27,94,130,0.08)';
-      ctx.fillRect(bxL, py0, bxR - bxL, ph);
-
-      ctx.fillStyle = accent;
-      ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      if (!compact) ctx.fillText(
-        isDist ? 'Open distributed passband (dispersion/loss limited)' : `Usable isolation band B ≈ ${bwOmega.toFixed(1)} Ω`,
-        (bxL + bxR) / 2, py0 - 8
-      );
-      ctx.textAlign = 'left';
-
-      const samples = 180;
-      ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const f = -12 + (i / samples) * 24;
-        const u = Math.abs(f) / Math.max(0.5, halfW);
-        const notch = 1 / (1 + Math.pow(u, order));
-        const s12Db = -(state.ixDb + 5) * notch - 1.2;
-        const x = px0 + (i / samples) * pw;
-        const y = py0 + (Math.min(42, -s12Db) / 42) * ph;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = coral;
-      ctx.lineWidth = 2.1;
-      ctx.setLineDash([6, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const f = -12 + (i / samples) * 24;
-        const u = Math.abs(f) / Math.max(0.5, halfW * 1.12);
-        const roll = isDist ? 0.4 + 0.9 * Math.pow(Math.abs(f) / 12, 4) : 0.35 + 1.4 * (1 - 1 / (1 + Math.pow(u, order + 2)));
-        const x = px0 + (i / samples) * pw;
-        const y = py0 + (Math.min(42, roll) / 42) * ph;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      drawIsolationBand(ctx, { state, isDist, px0, py0, pw, ph, compact, accent, coral, isDark });
 
       ctx.font = '500 10.5px -apple-system, sans-serif';
       ctx.fillStyle = subtle;
@@ -586,7 +544,7 @@
         ctx.fillStyle = ink;
         ctx.fillText('Frequency →', W - 24, H - 6);
         ctx.textAlign = 'center';
-        ctx.fillText(isDist ? 'Single pass' : 'Isolation band', (bxL + bxR) / 2, spTop + 23);
+        ctx.fillText(isDist ? 'Single pass' : 'Isolation band', (px0 + px1) / 2, spTop + 23);
         ctx.textAlign = 'left';
       }
     }

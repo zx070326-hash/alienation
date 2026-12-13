@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>What does a blank result mean? — alienation</title>
-<meta name="description" content="Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?">
-<meta property="og:title" content="What does a blank result mean? — alienation">
-<meta property="og:description" content="Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?">
+<title>How do we know an agent’s new method is better? — alienation</title>
+<meta name="description" content="The old method solved eight of ten problems. A new one finished only six and got all six right. Put 80% and 100% next to each other and it looks like progress. What exactly did we compare?">
+<meta property="og:title" content="How do we know an agent’s new method is better? — alienation">
+<meta property="og:description" content="The old method solved eight of ten problems. A new one finished only six and got all six right. Put 80% and 100% next to each other and it looks like progress. What exactly did we compare?">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+<link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="site">
 <header>
 <a class="wordmark" href="en-index.html">alienation<span class="brand-dot">.</span></a>
-<nav aria-label="Main navigation"><a href="en-ideas.html">Ideas</a><a aria-current="page" href="en-projects.html">Projects</a><a href="en-reports.html">Reports</a><a href="en-playground.html">Playground</a><a href="en-about.html">About</a></nav>
+<nav aria-label="Main navigation"><a href="en-ideas.html">Ideas</a><a aria-current="page" href="en-projects.html">Projects</a><a href="en-reports.html">Reports</a><a href="https://zx070326-hash.github.io/notes/">Notes</a><a href="en-playground.html">Playground</a><a href="en-about.html">About</a></nav>
 <div class="controls">
 <a class="lang" href="zh-etalon.html" lang="zh" aria-label="阅读本页中文版">中文</a>
 <button class="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle light and dark theme" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -29,58 +29,89 @@
 <div class="book">
 <nav class="toc" aria-label="In this chapter">
 <ol>
-<li><a href="#plain">Three blanks</a></li>
-<li><a href="#figure">Handoff</a></li>
-<li><a href="#record">Three questions</a></li>
-<li><a href="#limit">Further reading</a></li>
+<li><a href="#plain">The denominator</a></li>
+<li><a href="#record">Three records</a></li>
+<li><a href="#figure">Research memory</a></li>
+<li><a href="#baseline">The baseline</a></li>
+<li><a href="#limit">Reading</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="projects">
 <p class="eyebrow">ETALON / Research memory</p>
-<h1>What does a blank result mean?</h1>
-<p class="lead">Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?</p>
+<h1>How do we know an agent’s new method is better?</h1>
+<p class="lead">The old method solved eight of ten problems. A new one finished only six and got all six right. Put 80% and 100% next to each other and it looks like progress. What exactly did we compare?</p>
 </div>
-
 <section id="plain">
+<h2>Four missing answers change the score</h2>
+<p>Suppose we care about how many of the same ten problems each method can eventually solve. The four slowest jobs are still running. Drop them, and the revision gets a shorter and possibly easier exam.</p>
+
+<figure class="trial" data-trial="coverage">
+<figcaption>A thought experiment with the same ten problems</figcaption>
+<div class="tally"><span>Baseline</span><div class="slots" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="no"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="no"></i></div><b>8 / 10</b></div>
+<div class="tally"><span>Revision</span><div class="slots" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i></div><b data-count>6 / 6</b></div>
+<p class="key"><i class="ok"></i>Correct <i class="no"></i>Incorrect <i class="wait"></i>Unfinished</p>
+<div class="choices" hidden>
+<label for="remaining">If the other four finish, how many more are correct?</label>
+<select id="remaining">
+<option value="-1">Leave them open</option>
+<option value="0">0 of 4</option><option value="1">1 of 4</option><option value="2">2 of 4</option><option value="3">3 of 4</option><option value="4">4 of 4</option>
+</select></div>
+<p class="finding" role="status">The final count could be anywhere from six to ten. The revision needs at least three more correct answers to beat eight.</p>
+</figure>
+<p>Now give both methods a morning deadline. The original delivered eight correct answers by then, the revision six. The timeouts count against delivery. They tell us nothing about whether the eventual answers would be correct.</p>
+<blockquote>A timeout answers a question about delivery. It leaves the proposed answer untested.</blockquote>
+</section>
+<section id="record">
+<h2>Why split a successful run into three decisions?</h2>
+<p>This is a problem for ETALON, a research environment for agents working on computer-aided drug design. New evidence can change the question midway through a project. The next session may then reuse a checked result to support a different claim.</p>
+<p>ETALON checks requirements before dispatch. It keeps distinct records of <strong>completion, verification and admission</strong>. Did the operation finish? Does its output pass the checks? And can this particular decision use that output?</p>
 <fieldset class="compare">
-<legend>What did the run record?</legend>
+<legend>Which action does the record support?</legend>
 <input type="radio" name="run" id="run-0" checked>
 <label for="run-0">Interrupted</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The upper path ends at a pause sign."><use href="sketches.svg?v=4e7d3a24#case0"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The upper path ends at a pause sign."><use href="sketches.svg?v=3d63cd20#case0"/></svg></div>
 <div><h3>Find the interruption</h3><p>The run stopped halfway. Keep the original question open and find the last completed step before resuming.</p></div>
 </div>
 <input type="radio" name="run" id="run-1">
 <label for="run-1">Unchecked</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The middle path ends at a clock."><use href="sketches.svg?v=4e7d3a24#case1"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The middle path ends at a clock."><use href="sketches.svg?v=3d63cd20#case1"/></svg></div>
 <div><h3>Check the output</h3><p>The process finished. Imagine the table has nine rows when you expected ten. Account for the missing row before using the result.</p></div>
 </div>
 <input type="radio" name="run" id="run-2">
 <label for="run-2">Negative</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The lower path ends at a minus sign."><use href="sketches.svg?v=4e7d3a24#case2"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The lower path ends at a minus sign."><use href="sketches.svg?v=3d63cd20#case2"/></svg></div>
 <div><h3>Keep the conditions attached</h3><p>The output passed its checks and fits the question. Record that nothing matched under these conditions. A change of conditions opens a new question.</p></div>
 </div>
 </fieldset>
+<p>Go back to those six problems. Even if every answer checks out, the record supports “all six completed answers were correct.” Feed “the new method is better” into the next plan and a questionable comparison has quietly become a premise.</p>
 </section>
 <section id="figure">
-<h2>A note for tomorrow</h2>
-<p>What interests me most about ETALON is the handoff. I remember why that cell is empty today. A colleague opening the file tomorrow has no such memory.</p>
-<blockquote>“The last step stopped. Earlier results are intact. Resume here.”</blockquote>
-<p>That single line changes the next action. It tells the next person which work they can keep and which question is still open.</p>
+<h2>Which conclusions need a second look?</h2>
+<p>A chat log can recover the sentence “we chose the revision.” Reconstructing the run behind it, the exclusions and the later decisions that relied on it takes more work.</p>
+<p>ETALON links evidence, judgments, experiments and results in a persistent research graph. Here is how that kind of link helps us revisit the ten-problem example.</p>
+<ol class="trail">
+<li><strong>Evidence</strong> Six jobs finished and all six passed. Keep the record.</li>
+<li><strong>Judgment to revisit</strong> “Better on the full set” depends on the missing four. Leave it open.</li>
+<li><strong>Decision downstream</strong> Before retiring the old method, preserve the baseline and complete the comparison.</li>
+</ol>
+<p>Once the links are explicit, a correction to the judgment can leave the valid evidence intact. Otherwise a memory system can make a mistake easier to reuse.</p>
 </section>
-<section id="record">
-<h2>Three questions for a result</h2>
-<p>ETALON separates three questions. Did the task finish? Did the output pass its checks? Can it support this particular decision?</p>
-<p>The last question is easy to skip. Even a complete, accurate table can lead you astray if it describes a different set of conditions.</p>
+<section id="baseline">
+<h2>Let the plan change. Keep the comparison fixed.</h2>
+<p>An agent allowed to choose a metric after seeing the result can always favor the latest change. Six successes invite a claim about accuracy. A faster run tomorrow might invite a switch to speed.</p>
+<p>ETALON compares proposed revisions against a frozen baseline under criteria set in advance. For our example, that means fixing the problems, deadline and treatment of timeouts before giving the agent room to try a new approach.</p>
+<p>That division of labor gives the researcher freedom to adapt while leaving the next person enough information to reconstruct the comparison.</p>
 </section>
-<section id="limit" class="further-reading">
-<h2>Keep reading</h2>
-<p><a href="https://doi.org/10.26434/chemrxiv.15011490/v1">ETALON paper ↗</a> <a href="https://github.com/AIB001/ETALON">Project code ↗</a></p>
+<section id="limit">
+<h2>Reading</h2>
+<p><a href="https://doi.org/10.26434/chemrxiv.15011490/v1">ETALON paper ↗</a> <a href="https://benchmark-radar.org/records/crossref/10.26434/chemrxiv.15011490/v1/">Abstract ↗</a></p>
 <details><summary>Related tools</summary><p><a href="https://github.com/AIB001/MolQuarry">MolQuarry</a> · <a href="https://github.com/AIB001/MolCascade">MolCascade</a> · <a href="https://github.com/AIB001/PRISM">PRISM</a></p></details>
 </section>
+
 <nav class="chapter-turn" aria-label="Chapters">
 <a href="en-dmgc.html">← Previous</a>
 <a href="en-projects.html">Contents →</a>
@@ -97,5 +128,6 @@
 <script src="motion.js" defer></script>
 <script src="shore.js" defer></script>
 <script src="tide.js" defer></script>
+<script src="comparisons.js?v=cf08bc7f" defer></script>
 </body>
 </html>

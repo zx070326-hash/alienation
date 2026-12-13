@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>What happens when heat reaches a seam? — alienation</title>
-<meta name="description" content="You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?">
-<meta property="og:title" content="What happens when heat reaches a seam? — alienation">
-<meta property="og:description" content="You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?">
+<title>Double the conductivity, get just a third more heat flow? — alienation</title>
+<meta name="description" content="Stack two solids between a hot plate and a cold plate held at fixed temperatures. Double the thermal conductivity of both solids while keeping thickness and contact unchanged. To predict the gain in heat flow, first locate the temperature drop.">
+<meta property="og:title" content="Double the conductivity, get just a third more heat flow? — alienation">
+<meta property="og:description" content="Stack two solids between a hot plate and a cold plate held at fixed temperatures. Double the thermal conductivity of both solids while keeping thickness and contact unchanged. To predict the gain in heat flow, first locate the temperature drop.">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+<link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="site">
 <header>
 <a class="wordmark" href="en-index.html">alienation<span class="brand-dot">.</span></a>
-<nav aria-label="Main navigation"><a href="en-ideas.html">Ideas</a><a aria-current="page" href="en-projects.html">Projects</a><a href="en-reports.html">Reports</a><a href="en-playground.html">Playground</a><a href="en-about.html">About</a></nav>
+<nav aria-label="Main navigation"><a href="en-ideas.html">Ideas</a><a aria-current="page" href="en-projects.html">Projects</a><a href="en-reports.html">Reports</a><a href="https://zx070326-hash.github.io/notes/">Notes</a><a href="en-playground.html">Playground</a><a href="en-about.html">About</a></nav>
 <div class="controls">
 <a class="lang" href="zh-dmgc.html" lang="zh" aria-label="阅读本页中文版">中文</a>
 <button class="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle light and dark theme" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -29,41 +29,65 @@
 <div class="book">
 <nav class="toc" aria-label="In this chapter">
 <ol>
-<li><a href="#plain">The seam</a></li>
-<li><a href="#tracks">Prediction</a></li>
-<li><a href="#method">Testing</a></li>
-<li><a href="#limit">Problems</a></li>
+<li><a href="#plain">Temperature drop</a></li>
+<li><a href="#tracks">Competing models</a></li>
+<li><a href="#method">Prediction</a></li>
+<li><a href="#limit">Reading</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="projects">
 <p class="eyebrow">DMGC / Materials</p>
-<h1>What happens when heat reaches a seam?</h1>
-<p class="lead">You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?</p>
+<h1>Double the conductivity, get just a third more heat flow?</h1>
+<p class="lead">Stack two solids between a hot plate and a cold plate held at fixed temperatures. Double the thermal conductivity of both solids while keeping thickness and contact unchanged. To predict the gain in heat flow, first locate the temperature drop.</p>
 </div>
-
-<section id="plain"><div id="question"><fieldset class="compare">
+<section id="plain">
+<h2>Half the temperature drop in a vanishingly thin seam</h2>
+<p id="question">Take a steady, one-dimensional example. The same amount of heat must cross each layer and the interface every second, or heat would accumulate somewhere. A larger thermal resistance therefore needs a larger temperature drop to carry the same flow.</p>
+<p>Give each solid one unit of resistance and the interface two. Across a total difference of 40 degrees, the temperature drops 10 degrees in the first solid, jumps by 20 at the seam and drops another 10 in the second. Improving both solids leaves that seam in place.</p>
+<figure class="trial" data-trial="heat">
+<figcaption>Fixed end temperatures · width shows each share of the temperature drop</figcaption>
+<div class="heat-label"><span>Left <b>25%</b></span><span>Interface <b>50%</b></span><span>Right <b>25%</b></span></div>
+<div class="heat-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="choices" hidden><label for="seam">Interface resistance　<output for="seam">2</output></label>
+<input type="range" id="seam" value="2" min="0" max="8" step="0.5"></div>
+<p class="finding" role="status">The interface takes 50% of the temperature drop. Doubling both conductivities raises heat flow to 1.33 times the original.</p>
+</figure>
+<p>Double both conductivities and each slab’s resistance halves. Total resistance falls from 4 to 3. With heat flow inversely proportional to that total, the gain is just one third. Move the slider to zero to recover the expected factor of two.</p>
+</section>
+<section id="tracks">
+<h2>Two explanations for one reading</h2>
+<p>A total resistance of 4 fits a second explanation equally well. Each solid might contribute 2 and the interface practically nothing. More precise measurements at that same thickness cannot separate the two explanations.</p>
+<blockquote>Halve both thicknesses at the same area, with unchanged material properties and contact. The first model predicts a total resistance of 3. The second predicts 2.</blockquote>
+<p>While bulk resistance scales linearly with thickness, the slope tracks the solids and the intercept captures all thickness-independent terms. Contacts with the measuring apparatus also contribute to that intercept. They need to be accounted for before attributing it to the buried interface.</p>
+</section>
+<section id="method">
+<h2>What sets the resistance of the seam?</h2>
+<p>The example treats interface resistance as an input. The DMGC heat-transport problem asks us to predict it. For lattice vibrations, energy transfer depends on the available vibrations across the seam and how strongly atoms on each side couple to one another.</p>
+<fieldset class="compare">
 <legend>Two questions about one seam</legend>
 <input type="radio" name="seam" id="seam-0" checked>
 <label for="seam-0">Heat flow</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Two lattices meet as vibrations cross the seam."><use href="sketches.svg?v=4e7d3a24#interface"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Two lattices meet as vibrations cross the seam."><use href="sketches.svg?v=3d63cd20#interface"/></svg></div>
 <div><h3>A vibration arrives</h3><p>Heat the left side. Some of the vibration reaching the seam crosses it and some returns. Predicting how much heat crosses means asking how the two sides connect.</p></div>
 </div>
 <input type="radio" name="seam" id="seam-1">
 <label for="seam-1">Process history</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Circles mark local environments along the seam."><use href="sketches.svg?v=4e7d3a24#process"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Circles mark local environments along the seam."><use href="sketches.svg?v=3d63cd20#process"/></svg></div>
 <div><h3>Give the same pair a different past</h3><p>Let one sample cool slowly and the other quickly. They can share a composition yet differ in the arrangement right at the seam. The material names leave out that history.</p></div>
 </div>
-</fieldset></div></section>
-<section id="tracks"><h2>Give the model a new case</h2>
-<p>Suppose two models explain the first sample equally well. One uses the material names. The other also uses the cooling history. A second sample with a different history could tell their predictions apart.</p></section>
-<section id="method"><h2>Write down the prediction first</h2>
-<p>Before opening the second result I write down what each model expects. If the prediction fails, I can go back to the specific assumption that led me there.</p>
-<details id="stage"><summary>How does this connect to DMGC?</summary>
-<p>P05 asks about heat transport across an interface. P02 asks how process history predicts electrical properties. P03 tests how well a faster approximation preserves accuracy across different quantum chemistry problems.</p></details></section>
-<section id="limit" class="further-reading"><h2>The original problems</h2><p><a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials ↗</a> <a href="https://discoveredmaterials.com/grand-challenges/official-rules">Rules ↗</a></p></section>
+</fieldset>
+
+<p>That suggests a useful test. Ask for a prediction, then change the local arrangement while keeping the same two materials. A model that knows only their names must repeat its prediction. A model that represents the interface has a chance to predict which way the result will move.</p><details id="stage"><summary>How does this connect to DMGC?</summary>
+<p>P05 asks about heat transport across an interface. P02 asks how process history predicts electrical properties. P03 tests how well a faster approximation preserves accuracy across different quantum chemistry problems.</p></details>
+</section>
+<section id="limit">
+<h2>Reading</h2>
+<p><a href="https://discoveredmaterials.com/grand-challenges/">DMGC problems ↗</a>　<a href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.94.025002">Review of thermal transport at interfaces ↗</a></p>
+</section>
+
 <nav class="chapter-turn" aria-label="Chapters">
 <a href="en-metamaterials.html">← Previous</a>
 <a href="en-etalon.html">Next · ETALON →</a>
@@ -80,5 +104,6 @@
 <script src="motion.js" defer></script>
 <script src="shore.js" defer></script>
 <script src="tide.js" defer></script>
+<script src="comparisons.js?v=cf08bc7f" defer></script>
 </body>
 </html>

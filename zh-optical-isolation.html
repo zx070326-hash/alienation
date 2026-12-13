@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>能让光只走单行道吗？ — alienation</title>
-  <meta name="description" content="激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？">
-  <meta property="og:title" content="能让光只走单行道吗？ — alienation">
-  <meta property="og:description" content="激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？">
+  <title>光隔离的带宽，究竟卡在哪里？ — alienation</title>
+  <meta name="description" content="假如激光器的波长稍微漂移，原本被挡住的反射光又回来了。哪怕在中心波长把回光再压低十倍，也可能无济于事。要保护激光器，得让一整段波长都过关。">
+  <meta property="og:title" content="光隔离的带宽，究竟卡在哪里？ — alienation">
+  <meta property="og:description" content="假如激光器的波长稍微漂移，原本被挡住的反射光又回来了。哪怕在中心波长把回光再压低十倍，也可能无济于事。要保护激光器，得让一整段波长都过关。">
   <meta property="og:type" content="article">
   <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+  <link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">跳转到主要内容</a>
@@ -23,6 +23,7 @@
         <a href="zh-ideas.html">想法</a>
         <a href="zh-projects.html">项目</a>
         <a aria-current="page" href="zh-reports.html">技术报告</a>
+        <a href="https://zx070326-hash.github.io/notes/">笔记</a>
         <a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a>
       </nav>
       <div class="controls">
@@ -37,29 +38,33 @@
       <div class="book">
         <nav class="toc" aria-label="本文目录">
           <ol>
-<li><a href="#plain">回光</a></li>
-<li><a href="#regimes">单环与五环</a></li>
-<li><a href="#loss-floor">损耗</a></li>
-<li><a href="#takeaways">再试一次</a></li>
+<li><a href="#plain">驻留时间</a></li>
+<li><a href="#regimes">模式与带宽</a></li>
+<li><a href="#delay-insight">单程门槛</a></li>
+<li><a href="#loss-floor">损耗下界</a></li>
+<li><a href="#takeaways">设计选择</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="reports">
 <p class="eyebrow">光学 / 交互实验</p>
-<h1>能让光只走单行道吗？</h1>
-<p class="lead">激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？</p>
+<h1>光隔离的带宽，究竟卡在哪里？</h1>
+<p class="lead">假如激光器的波长稍微漂移，原本被挡住的反射光又回来了。哪怕在中心波长把回光再压低十倍，也可能无济于事。要保护激光器，得让一整段波长都过关。</p>
 </div>
-
 <section id="plain">
-<p id="currency">想象两束光沿相反方向穿过同一段材料。假如它们每走一步只能积累一点点相位差，让它们在一个环里多走几圈，就有时间把这点差别放大。</p>
-<p><strong>环会挑选波长。</strong> 一圈回来，波峰刚好和下一次的波峰碰上，光才能一圈圈加强。波长偏一点，波峰就错开了。</p>
+<h2>多绕一圈，得到了什么？</h2>
+<p id="currency">先定一个目标。让相同功率的光分别从两端入射，正向透过的功率至少是反向的 100 倍。这就是 20 dB 隔离。把两个端口对调，普通的无源互易环在相同模式之间仍给出一样的透射。单靠绕圈，连第一步的方向差都得不到。</p>
+<p>现在给环加一段非互易材料，两个方向经过它时，积累的相位略有不同。每次经过再多攒一点，顺、逆时针的共振位置便有机会在各自的线宽上分辨开来。把工作波长放在其中一个共振附近，两个方向的透射就能拉开。</p>
+<p>代价也出在重复经过。波长一偏，每圈都会多出一点相位误差。光在环里留得越久，积累的误差就越大，能一圈圈同相叠加的波长范围就越窄。</p>
+<p>关键还在于，光停在哪里。沿用这个模型，在每个频率上，能积累多少方向差异，取决于<strong>非互易耦合速率 Ω 与光在活性区驻留时间的乘积</strong>。假如把环加长一倍，多出来的路全是普通波导，每圈经过活性材料的时间并没有变。只看总路程，就会高估这次改动的好处。</p>
+<blockquote>让光在同一个模式里多待一会儿，和让更多模式接力覆盖不同频率，是两种不同的设计选择。</blockquote>
 </section>
 <section id="regimes">
-<h2>多放几个环，会发生什么？</h2>
-<p>先点「单环」，记住下图浅蓝色带的宽度，再点「五环」。相邻的共振可以覆盖更宽的波段。</p>
+<h2>为什么五个模式能拓宽频带？</h2>
+<p>固定单程作用和 20 dB 目标，从「单环」切到「五环」。这里假设每个环贡献一个可独立调节的模式。把它们的共振错开，让一个模式快失效时，下一个恰好接上。调得太近，覆盖重叠。调得太远，中间漏出一段回光，连续带宽就断了。</p>
 <figure class="interactive-lab" id="lab-regime">
               <div class="lab-header">
-                <p class="lab-title">让光多绕几圈</p>
+                <p class="lab-title">驻留时间与带宽</p>
                 <span class="lab-badge" id="regime-badge">集总再循环区 · A &lt; A*</span>
               </div>
 
@@ -82,16 +87,16 @@
                   <strong id="rd-regime">集总再循环区</strong>
                 </div>
                 <div class="lab-readout">
-                  <span>无损紧常数 c* (T=1)</span>
+                  <span>无损模型系数 c* (T=1)</span>
                   <strong id="rd-cstar">2.14</strong>
                 </div>
                 <div class="lab-readout">
                   <span>带宽上限 B / Ω</span>
-                  <strong id="rd-bw">2.1 Ω</strong>
+                  <strong id="rd-bw">2.14</strong>
                 </div>
                 <div class="lab-readout">
                   <span>当前核心瓶颈</span>
-                  <strong id="rd-bottleneck">模数 N × Ω</strong>
+                  <strong id="rd-bottleneck">模式数 N × Ω</strong>
                 </div>
               </div>
 
@@ -101,7 +106,7 @@
                   <input id="sl-action" type="range" min="0.15" max="1.90" step="0.05" value="0.35">
                 </div>
                 <div class="lab-control">
-                  <label for="sl-modes">器件模数 N <output id="out-modes">1</output></label>
+                  <label for="sl-modes">器件模式数 N <output id="out-modes">1</output></label>
                   <input id="sl-modes" type="range" min="1" max="8" step="1" value="1">
                 </div>
                 <div class="lab-control">
@@ -111,15 +116,24 @@
               </div>
 
               </details>
-              <figcaption>看下方的频谱示意。蓝线是正向透射，橙色虚线是回光。浅蓝色带标出满足隔离要求的波段。</figcaption>
+              <figcaption>频谱示意图中，蓝实线表示去程，橙虚线表示回程。细虚线始终比去程低一个目标隔离度。橙线落到细线下方，浅蓝色带就从这里开始。</figcaption>
             </figure>
-<p>再试「单程」。如果光穿过一次就能积累足够的差别，设计就多了一种选择。接下来要问的是，在这段路上，有多少光被材料吸收了？</p>
-<details id="delay-insight"><summary>图里的阈值和延迟是什么意思？</summary>
-<p>模型用 A 表示光单程积累的作用量，A* 是达到目标所需的门槛。低于它时，共振可以增加驻留时间。除了增加模式数 N，还可以改变回光进入损耗通路的时刻，让不同路径上的波在不同频率下配合。</p></details>
+<p>在这幅图的理想模型里，单个模式能覆盖的归一化带宽上限约为 <strong>2.14</strong>，五个模式约为 <strong>10.68</strong>。图中按这个上限画出色带。若五个环都调到同一个频率，不能指望自动得到五倍带宽。</p>
+<details><summary>2.14 从哪里来？</summary>
+<p>用非互易耦合速率 Ω 作频率单位，B 是连续带宽，N 是独立模式数，I 是以 dB 表示的隔离目标。在依靠再循环、正向无损的模型中，图采用</p>
+<p class="formula-line">B / Ω ≤ N π / arccos(10<sup>−I/20</sup>)</p>
+<p>20 dB 对应的振幅比为 0.1。代入后，每个模式的系数是 π / arccos(0.1) ≈ 2.136。实际频谱还取决于模式之间怎样耦合。</p></details>
+</section>
+<section id="delay-insight">
+<h2>什么时候可以不靠共振？</h2>
+<p>把单程积累的非互易作用记作 A，达到目标需要 A*。当 A 小于 A*，光要反复经过材料来补足差额。点「单程」，让 A 越过门槛。现在，沿着一条足够长的路径走一次也可能够用，模式数给出的那道带宽限制随之失去前提。</p>
+<p>这时要重新问，换一个频率，沿途积累的相位还合适吗？为了凑够作用量加长路径，又会吸收多少去程光？单程图里的边缘只示意这种滚降。</p>
+<p>还有一条容易忽略的路。通常我们只关心回光最后有没有被吸收。可在要求正向透射平坦的有限冲激响应网络里，<strong>回光何时到达损耗端口</strong>也限制着带宽。如果损耗端口没有延迟，哪怕放开端口对称性，每个模式能贡献的带宽仍受同一道上限约束。要越过这道上限，损耗路径本身就得有延迟。</p>
+<p>想象两路回光同时到达损耗端口。改变频率时，两路之间不会因为传播时间差而多出相位。让其中一路晚到 τ，相对相位就多出 ωτ。现在改变频率，相消的位置也会跟着移动。设计者由此多了一种安排干涉的方式。能否真正拓宽频带，还要看各条路径怎样配合。</p>
 </section>
 <section id="loss-floor">
-<h2>拦住回光，去程还剩多少光？</h2>
-<p>固定隔离要求，拖动材料品质因子。两条色带分别画出对称结构能保留的光功率，以及模型允许的上限。换一种结构，还有多少改进空间？</p>
+<h2>同一块材料，去程能留下多少光？</h2>
+<p>固定 20 dB 隔离，把材料品质 ξ 设为 5。ξ 越大，材料每付出同样的损耗，能产生的方向差异就越大。图中对称干涉仪的估算损耗约为 0.64 dB，送出 100 份光，约有 86 份通过。模型给出的最低损耗约为 0.035 dB，对应最多约 99 份通过。</p>
 <figure class="interactive-lab" id="lab-loss">
               <div class="lab-header">
                 <p class="lab-title">有多少光能留下来？</p>
@@ -198,7 +212,7 @@
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>普适最小插损 IL_min</span>
-                  <strong id="rd-il-uni">0.036 dB</strong>
+                  <strong id="rd-il-uni">0.035 dB</strong>
                 </div>
                 <div class="lab-readout">
                   <span>对称 MZI 插损下限</span>
@@ -206,7 +220,7 @@
                 </div>
                 <div class="lab-readout">
                   <span>损耗与下界之比</span>
-                  <strong id="rd-ratio">17.7×</strong>
+                  <strong id="rd-ratio">18.0×</strong>
                 </div>
                 <div class="lab-readout">
                   <span>当前品质因子 ξ</span>
@@ -228,14 +242,18 @@
 
               <figcaption>蓝线是模型给出的损耗下界，橙线是一种对称结构的损耗。两条线隔得越远，结构选择就越值得研究。</figcaption>
             </figure>
+<p>再把 ξ 从 5 拉到 10。橙线上的损耗大约减半，蓝线却降到原来的四分之一。这说明，在材料变好时，对称结构利用这份改进的速度，跟不上理论下界下降的速度。两条线之间还有一个开放问题，怎样安排路径，才能让去程更少地进入有损区域，同时仍把回光引走？</p>
 <details><summary>展开模型和公式</summary>
 <p>ξ 衡量非互易作用相对于伴随损耗的强弱。对这里的无源线性共址损耗模型，正反向透射振幅满足</p>
 <p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
 <p>蓝线由这个不等式求出。固定隔离度、ξ 足够大时，下界按 1/ξ² 下降，图中对称干涉仪的损耗按 1/ξ 下降。</p></details>
 </section>
-<section id="takeaways"><h2>再试一次，只改一个条件</h2>
-<p id="limit">回到第一个实验，选「单环」，展开参数，只增加模式数。观察蓝色带，再提高目标隔离度。你愿意用多宽的一段波长，换回更少的反射？</p>
-<p><a href="#regimes">回到第一个实验 ↑</a></p></section>
+<section id="takeaways">
+<h2>下一步，先改哪个量？</h2>
+<p id="limit">如果中心波长已经过关，稍微失谐就漏光，我会先看相邻模式之间有没有空隙。若单程作用已经足够，我会把模式数放到一边，去看不同频率的相位误差。若整段隔离都过关，去程却太暗，我会把损耗和同一材料的下界放在一起，再决定该换材料，还是该改光路。</p>
+<p><a href="https://www.nature.com/articles/nphoton.2013.185">延伸阅读 · 如何判断光隔离 ↗</a>　<a href="#regimes">回到频谱 ↑</a></p>
+</section>
+
 <nav class="chapter-turn" aria-label="相关页面">
             <a href="zh-metamaterials.html">← 超材料总览</a>
             <a href="zh-reports.html">技术报告列表 →</a>
@@ -261,6 +279,7 @@
   <script src="shore.js" defer></script>
   <script src="tide.js" defer></script>
   <script src="motion.js"></script>
+  <script src="spectrum.js?v=41bbbcef"></script>
   <script>
   (function () {
     // =========================================================================
@@ -316,8 +335,8 @@
       } else {
         badge.textContent = '集总再循环区 · A < A*';
         rdRegime.textContent = '集总再循环区';
-        rdBW.textContent = bwNorm.toFixed(1) + ' Ω';
-        rdBot.textContent = '模数 N × Ω';
+        rdBW.textContent = bwNorm.toFixed(2);
+        rdBot.textContent = '模式数 N × Ω';
       }
     }
 
@@ -430,7 +449,7 @@
         if (!compact) ctx.fillText(
           n === 1
             ? '单腔再循环：光在微环内绕圈攒相移，隔离带很窄（≈ 2Ω）'
-            : `N = ${n} 耦合微环阵列：每增加一个模式，平坦隔离带宽线性拓宽`,
+            : `N = ${n} 耦合微环阵列：错开共振，让相邻频率也能达到目标`,
           midX, 152
         );
         ctx.textAlign = 'left';
@@ -552,79 +571,8 @@
       });
       ctx.textAlign = 'left';
 
-      // Target isolation threshold line (-ixDb)
-      const ixY = py0 + (state.ixDb / 42) * ph;
-      ctx.strokeStyle = coral;
-      ctx.globalAlpha = 0.55;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(px0, ixY);
-      ctx.lineTo(px1, ixY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = coral;
-      if (!compact) ctx.fillText(`隔离目标 -${state.ixDb} dB`, px0 + 8, ixY - 5);
+      drawIsolationBand(ctx, { state, isDist, px0, py0, pw, ph, compact, accent, coral, isDark });
 
-      // Compute effective half-bandwidth in normalized frequency detuning delta in [-12, 12] (units of Omega)
-      const ixLin = Math.pow(10, state.ixDb / 10);
-      const cStar = Math.PI / Math.acos(1 / Math.sqrt(ixLin));
-      const bwOmega = isDist
-        ? Math.min(22, 11 + (state.a - 1.0) * 10.5)
-        : Math.min(20, cStar * state.n);
-      const halfW = bwOmega / 2;
-      const order = isDist ? 6 : Math.min(10, state.n * 2);
-
-      // Shaded usable isolation passband
-      const bxL = px0 + ((12 - halfW) / 24) * pw;
-      const bxR = px0 + ((12 + halfW) / 24) * pw;
-      ctx.fillStyle = isDark ? 'rgba(115,200,239,0.11)' : 'rgba(27,94,130,0.08)';
-      ctx.fillRect(bxL, py0, bxR - bxL, ph);
-
-      // Bracket label for bandwidth B
-      ctx.fillStyle = accent;
-      ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      if (!compact) ctx.fillText(
-        isDist ? `有效带宽大幅敞开（受色散/损耗滚降）` : `有效带宽 B ≈ ${bwOmega.toFixed(1)} Ω`,
-        (bxL + bxR) / 2, py0 - 8
-      );
-      ctx.textAlign = 'left';
-
-      // Plot |S12(w)|^2 (coral dashed) and |S21(w)|^2 (accent solid)
-      const samples = 180;
-      ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const f = -12 + (i / samples) * 24;
-        const u = Math.abs(f) / Math.max(0.5, halfW);
-        // Butterworth-like isolation notch depth centered at 0
-        const notch = 1 / (1 + Math.pow(u, order));
-        const s12Db = -(state.ixDb + 5) * notch - 1.2;
-        const x = px0 + (i / samples) * pw;
-        const y = py0 + (Math.min(42, -s12Db) / 42) * ph;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = coral;
-      ctx.lineWidth = 2.1;
-      ctx.setLineDash([6, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const f = -12 + (i / samples) * 24;
-        const u = Math.abs(f) / Math.max(0.5, halfW * 1.12);
-        const roll = isDist ? 0.4 + 0.9 * Math.pow(Math.abs(f) / 12, 4) : 0.35 + 1.4 * (1 - 1 / (1 + Math.pow(u, order + 2)));
-        const s21Db = -roll;
-        const x = px0 + (i / samples) * pw;
-        const y = py0 + (Math.min(42, -s21Db) / 42) * ph;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      // X-axis label
       ctx.font = '500 10.5px -apple-system, "PingFang SC", sans-serif';
       ctx.fillStyle = subtle;
       ctx.textAlign = 'center';
@@ -641,7 +589,7 @@
         ctx.fillStyle = ink;
         ctx.fillText('频率 →', W - 24, H - 6);
         ctx.textAlign = 'center';
-        ctx.fillText(isDist ? '单程' : '隔离带宽', (bxL + bxR) / 2, spTop + 23);
+        ctx.fillText(isDist ? '单程' : '隔离带宽', (px0 + px1) / 2, spTop + 23);
         ctx.textAlign = 'left';
       }
     }

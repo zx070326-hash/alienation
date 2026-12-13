@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>换一种排列，波会怎么走？ — alienation</title>
-<meta name="description" content="一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？">
-<meta property="og:title" content="换一种排列，波会怎么走？ — alienation">
-<meta property="og:description" content="一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？">
+<title>同样的软硬两层，换个方向能差多少？ — alienation</title>
+<meta name="description" content="软的材料和硬的材料各占一半，硬的那种弹性模量是软的十倍。把同一叠薄片转过九十度，再沿原方向压一次。只在纸上算一算，整体的弹性模量就能相差三倍多。">
+<meta property="og:title" content="同样的软硬两层，换个方向能差多少？ — alienation">
+<meta property="og:description" content="软的材料和硬的材料各占一半，硬的那种弹性模量是软的十倍。把同一叠薄片转过九十度，再沿原方向压一次。只在纸上算一算，整体的弹性模量就能相差三倍多。">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=6b053561">
-<link rel="stylesheet" href="stories.css?v=7d7e8f22">
+<link rel="stylesheet" href="assets-style.css?v=60681469">
+<link rel="stylesheet" href="stories.css?v=005e62f5">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">跳转到主要内容</a>
 <div class="site">
 <header>
 <a class="wordmark" href="index.html">alienation<span class="brand-dot">.</span></a>
-<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a aria-current="page" href="zh-projects.html">项目</a><a href="zh-reports.html">技术报告</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
+<nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a aria-current="page" href="zh-projects.html">项目</a><a href="zh-reports.html">技术报告</a><a href="https://zx070326-hash.github.io/notes/">笔记</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
 <div class="controls">
 <a class="lang" href="en-metamaterials.html" lang="en" aria-label="Read this page in English">EN</a>
 <button class="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -29,50 +29,70 @@
 <div class="book">
 <nav class="toc" aria-label="本章目录">
 <ol>
-<li><a href="#plain">四个视角</a></li>
-<li><a href="#question">怎么判断</a></li>
-<li><a href="#stage">下一步</a></li>
+<li><a href="#plain">两种受力</a></li>
+<li><a href="#question">结构极限</a></li>
+<li><a href="#stage">波的路径</a></li>
 </ol>
 </nav>
 <article class="chapter essay">
 <div class="page-heading" data-coast="projects">
 <p class="eyebrow">超材料 / 波动调控</p>
-<h1>换一种排列，波会怎么走？</h1>
-<p class="lead">一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？</p>
+<h1>同样的软硬两层，换个方向能差多少？</h1>
+<p class="lead">软的材料和硬的材料各占一半，硬的那种弹性模量是软的十倍。把同一叠薄片转过九十度，再沿原方向压一次。只在纸上算一算，整体的弹性模量就能相差三倍多。</p>
 </div>
-
-<section id="plain"><div id="map"><fieldset class="compare">
+<section id="plain">
+<h2>谁承担力，谁承担变形？</h2>
+<p id="map">用一个一维弹性模型，把软层模量记作 1，硬层记作 10，先忽略侧向变形。沿着层面压，刚性压板让两层一起缩短同样的比例。硬层承担的力是软层的十倍，平均应力由硬层主导，等效模量是 (1 + 10) / 2 = <strong>5.50</strong>。</p>
+<p>换成垂直层面压，同一股力依次穿过硬层和软层。现在两层承受相同的应力，软层的变形是硬层的十倍。总缩短量由软层主导，这一次要平均的是柔度，也就是模量的倒数。</p>
+<figure class="trial" data-trial="layers">
+<figcaption>等体积双层的等效模量，以软层为单位</figcaption>
+<div class="modulus"><span>沿层面</span><i></i><b>5.50</b></div>
+<div class="modulus"><span>穿过层面</span><i></i><b>1.82</b></div>
+<div class="choices" hidden><label for="contrast">硬层模量　<output for="contrast">10</output></label>
+<input type="range" id="contrast" min="1" max="40" step="1" value="10"></div>
+<p class="finding" role="status">沿层面压，等效模量是垂直层面压的 3.03 倍。</p>
+</figure>
+<p>最值得试的是把硬层从 10 调到 40。沿层面的模量从 5.50 跳到 20.50，垂直层面却只从 1.82 变到 1.95。即使硬层完全不动，软层仍占总厚度的一半，整体模量最多只能到 2。</p>
+</section>
+<section id="question">
+<h2>找到一种结构，离极限还有多远？</h2>
+<p>如果只在垂直层面的方向上搜索，试过再多种硬材料，也很容易以为 2 是这对材料的极限。转动薄片就能推翻这个判断。那个上限跟着一种特定的受力方式走，改变了力通过结构的路径，平均的量就变了。</p>
+<details id="method"><summary>把两条曲线写成公式</summary><p>硬层模量为 k，软层模量为 1，体积分数各半。同应变时取算术平均 (1 + k) / 2，同应力时取调和平均 2k / (1 + k)。后者也等于 2 − 2 / (1 + k)，所以随 k 增大趋近于 2。</p>
+<p><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/01%3A_Tensile_Response_of_Materials/1.03%3A_Introduction_to_Composites">复合材料力学导读 ↗</a></p></details>
+</section>
+<section id="stage">
+<h2>波也有自己的路径</h2>
+<p id="limit">同样的追问也适用于波。一个环能把回光挡住，却只能覆盖很窄的频带。这个限制来自材料本身，还是来自让光反复绕同一个环的选择？</p>
+<fieldset class="compare">
 <legend>换个角度看结构</legend>
 <input type="radio" name="path" id="path-0" checked>
 <label for="path-0">一个方向</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="去程穿过，回光从侧路离开"><use href="sketches.svg?v=4e7d3a24#light"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="去程穿过，回光从侧路离开"><use href="sketches.svg?v=3d63cd20#light"/></svg></div>
 <div><h3>回来的光去哪儿？</h3><p>激光照到物体上，往往有一部分反射回来。隔离器让出去的光顺利通过，把回光引向另一条路。难题是让许多波长同时这样走。</p></div>
 </div>
 <input type="radio" name="path" id="path-1">
 <label for="path-1">一叠薄层</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="交替薄层在竖直方向受力"><use href="sketches.svg?v=4e7d3a24#layers"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="交替薄层在竖直方向受力"><use href="sketches.svg?v=3d63cd20#layers"/></svg></div>
 <div><h3>把层转个方向</h3><p>想象压一摞软硬交替的薄片。沿层面压和垂直层面压，薄片分担载荷的方式会变。材料的种类没变，整体的弹性却可以改变。</p></div>
 </div>
 <input type="radio" name="path" id="path-2">
 <label for="path-2">一段时间</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两条曲线的周期不同"><use href="sketches.svg?v=4e7d3a24#clock"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两条曲线的周期不同"><use href="sketches.svg?v=3d63cd20#clock"/></svg></div>
 <div><h3>材料在变，波能跟上吗？</h3><p>让材料随时间变化，就多了一个可以调的节奏。我想知道，当这个节奏越来越快，能量在哪一步开始来不及交换。</p></div>
 </div>
 <input type="radio" name="path" id="path-3">
 <label for="path-3">一股热流</label>
 <div class="outcome">
-<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="薄层透过光并向上辐射热量"><use href="sketches.svg?v=4e7d3a24#heat"/></svg></div>
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="薄层透过光并向上辐射热量"><use href="sketches.svg?v=3d63cd20#heat"/></svg></div>
 <div><h3>从一个波长走向一整段</h3><p>热物体向外辐射，也会吸收外来的光。对非互易结构，我想问的是，发射与吸收的方向差别能维持多宽的频段？</p></div>
 </div>
-</fieldset></div></section>
-<section id="question"><h2>找到一种做法之后</h2>
-<p>假设有一层结构，刚好把一个波长的回光引开。它回答了「能做到吗」。把波长稍微挪开，效果还在吗？这才是我想继续追的部分。</p>
-<details id="method"><summary>为什么一次失败很难说明极限？</summary><p>一种构造成功，足以说明这件事可以做到。一次失败只排除了这次尝试。要说整类结构都做不到，还得找出它们共同受什么约束。</p></details></section>
-<section id="stage"><h2>再换一个波长</h2><p id="limit">在光隔离实验里，先看一个环能照顾多宽的波段，再试试五个环。观察中间那段浅蓝色的区域。</p>
-<p><a href="zh-optical-isolation.html#regimes">进入光隔离实验 →</a></p></section>
+</fieldset>
+<p><a href="zh-optical-isolation.html#regimes">进入光隔离实验 →</a></p>
+</section>
+
 <nav class="chapter-turn" aria-label="前后章">
 <a href="zh-projects.html">← 目录</a>
 <a href="zh-dmgc.html">下一章 · DMGC →</a>
@@ -89,5 +109,6 @@
 <script src="motion.js" defer></script>
 <script src="shore.js" defer></script>
 <script src="tide.js" defer></script>
+<script src="comparisons.js?v=cf08bc7f" defer></script>
 </body>
 </html>

@@ -154,3 +154,101 @@ html:lang(en) .essay .outcome h3 { font-size: 35px; }
 .essay .lab-tab { transition: border-color .16s; }
 .essay .lab-motion { margin-top: 6px; }
 .essay .lab-tabs { padding-bottom: 5px; }
+
+/* Worked comparisons with a readable initial state even without scripts. */
+.essay .trial {
+  margin: 1.7em 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--accent-border);
+  border-radius: 18px;
+  background: linear-gradient(130deg, var(--surface), var(--plate-bg));
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.trial figcaption { text-wrap: balance; margin: 0 0 20px; color: var(--ink); font-size: 16px; font-weight: 600; }
+.tally, .modulus {
+  display: grid;
+  grid-template-columns: 5em minmax(0,1fr) 4em;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  margin-block: 14px;
+}
+.tally b, .modulus b { text-align: right; }
+.slots { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: clamp(3px,.5vw,8px); }
+.slots i, .key i {
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  aspect-ratio: 1;
+  background: #157269;
+  color: white;
+  font: 600 16px/1 system-ui, sans-serif;
+}
+.trial .ok::before { content: "✓"; }
+.trial .no { background: #b54b31; }
+.trial .no::before { content: "×"; }
+.trial .wait { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.trial .wait::before { content: "?"; }
+.essay .trial .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 0; font-size: 13px; }
+.trial .key i { width: 16px; font-size: 12px; }
+.key i:not(:first-child) { margin-left: .5em; }
+.choices:not([hidden]) {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 15px;
+}
+.trial select {
+  padding: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+}
+.trial input { cursor: pointer; accent-color: var(--accent); height: 36px; flex: 1 1 14em; min-width: 0; margin: 0; }
+.trial output { color: var(--accent); font-weight: bold; }
+.essay .trial .finding {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+}
+.heat-label { display: flex; justify-content: space-between; gap: 5px; margin-bottom: 10px; font-size: 14px; }
+.heat-label span { display: flex; flex-wrap: wrap; align-items: center; column-gap: 5px; justify-content: center; }
+.heat-label span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: #37769a; }
+.heat-label span:nth-child(2)::before { background: #ce623d; }
+.heat-label span:last-child::before { background: #27867e; }
+@media (max-width: 480px) {
+  .heat-label { font-size: 12px; }
+  .heat-label b { flex: 100%; text-align: center; }
+}
+.heat-bar { display: flex; height: 40px; border-radius: 6px; overflow: hidden; }
+.heat-bar i { flex: 1; background: #37769a; }
+.heat-bar i:nth-child(2) { flex-grow: var(--seam, 2); background: repeating-linear-gradient(120deg,#ce623d 0 6px,#dc7955 6px 8px); }
+.heat-bar i:last-child { background: #27867e; }
+.modulus i { background: var(--accent); width: 26.83%; height: 25px; border-radius: 0 5px 5px 0; }
+.modulus + .modulus i { background: #ce623d; width: 8.87%; }
+.essay .trail { list-style: none; padding: 0; counter-reset: step; margin: 1.8em 0; }
+.trail li { counter-increment: step; position: relative; padding: 0 0 24px 46px; line-height: 1.8; }
+.trail li:last-child { padding-bottom: 0; }
+.trail li strong { display: block; color: var(--accent); }
+.trail li::before { content: counter(step); display: grid; place-items: center; width: 29px; height: 29px; background: var(--accent); color: var(--accent-ink); position: absolute; left: 0; border-radius: 100%; }
+.trail li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 29px; bottom: 0; border-left: 1px solid var(--accent-border); }
+@media (max-width: 620px) {
+  .tally { grid-template-columns: 1fr auto; gap: 7px; }
+  .slots { grid-column: 1 / -1; grid-row: 2; }
+  .slots i { font-size: 14px; }
+  .modulus { gap: 6px; grid-template-columns: 4.5em minmax(0,1fr) 3em; }
+  .essay .trial .key { font-size: 12px; gap: 3px; }
+}
