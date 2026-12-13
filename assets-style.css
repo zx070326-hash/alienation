@@ -42,7 +42,7 @@
 /* Only short labels and headings use these local Chinese subsets. */
 @font-face {
   font-family: "Long Cang";
-  src: url("assets-fonts/long-cang.woff2") format("woff2");
+  src: url("assets-fonts/long-cang.woff2?v=bf969825") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -999,18 +999,14 @@ html:lang(zh) footer p:not(#dash-foot-note) {
 }
 .contents a::after {
   content: "";
-  background: linear-gradient(transparent 25%, #041127ec);
+  background: linear-gradient(transparent 12%, #04112785 52%, #041127f5);
   z-index: -1;
 }
 .contents a:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent); }
 .contents span { font: 400 34px/1 var(--script); position: absolute; left: 20px; top: 14px; }
-.contents strong { grid-column: 1/-1; font: 500 20px/1.4 var(--title); }
+.contents strong { grid-column: 1/-1; text-shadow: 0 1px 5px #041127; }
 .contents em { font-size: 13px; font-style: normal; color: #d7e8ff; }
 html:lang(en) .contents a { padding-top: 64px; }
-html:lang(en) .contents a::after {
-  background: linear-gradient(transparent 12%, #04112785 52%, #041127f5);
-}
-html:lang(en) .contents strong { text-shadow: 0 1px 5px #041127; }
 
 /* Project Card Grid */
 .card-grid {
@@ -2043,18 +2039,37 @@ abbr.term {
   transform: translateY(-1px);
 }
 
-/* One hand for English card titles, with a smaller scale on narrow tiles. */
-html:lang(en) :is(
+/* Shared card hierarchy. Latin names keep their script in Chinese titles. */
+html:lang(en) {
+  --card-face: var(--script);
+  --card-size: clamp(33px, 3.3vw, 42px);
+  --tile-size: clamp(30px, 2.8vw, 36px);
+  --note-size: 30px;
+  --card-leading: 1.15;
+}
+html:lang(zh) {
+  --card-face: "Breakwater Script", var(--brush);
+  --card-size: clamp(27px, 2.5vw, 33px);
+  --tile-size: clamp(24px, 2.2vw, 29px);
+  --note-size: 24px;
+  --card-leading: 1.3;
+}
+.contents, .study { --card-title-size: var(--tile-size); }
+.about-note, .brief-grid, .insight-card { --card-title-size: var(--note-size); }
+html:is(:lang(zh), :lang(en)) :is(
   .entry-row h2, .project-card h2, .play-card h2, .contents strong, .study h3,
   .record > h2, .prose h2, .about-note h2, .chapter .brief-grid h2, .insight-card h3
 ) {
-  font: 400 var(--card-title-size, clamp(33px, 3.3vw, 42px))/1.15 var(--script);
+  font: 400 var(--card-title-size, var(--card-size))/var(--card-leading) var(--card-face);
   letter-spacing: normal;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.contents, .study { --card-title-size: clamp(30px, 2.8vw, 36px); }
-.about-note, .brief-grid, .insight-card { --card-title-size: 30px; }
+html:lang(zh) .play-card { --card-title-size: clamp(24px, 2.3vw, 29px); }
+@media (max-width: 380px) {
+  html:lang(zh) :is(.play-card, .entry-row) { --card-title-size: max(22px, 7vw); }
+}
+.title-phrase { display: inline-block; max-width: 100%; }
 
 /* The same pigment, hull, particles and pause state as the home cover. */
 #tide {width:100%;height:100%;display:block}
