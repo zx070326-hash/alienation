@@ -9,15 +9,15 @@
 <meta property="og:title" content="项目 — alienation">
 <meta property="og:description" content="已公开的仓库、预印本和演示。状态按公开记录标注。">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css">
+<link rel="stylesheet" href="assets-style.css?v=f6405df2">
 </head>
 <body>
 <a class="skip" href="#main">跳转到主要内容</a>
 <div class="site">
 <header>
-<a class="wordmark" href="zh-index.html">alienation<span class="brand-dot">.</span></a>
+<a class="wordmark" href="index.html">alienation<span class="brand-dot">.</span></a>
 <nav aria-label="主导航"><a href="zh-ideas.html">想法</a><a aria-current="page" href="zh-projects.html">项目</a><a href="zh-reports.html">技术报告</a><a href="zh-playground.html">好玩</a><a href="zh-about.html">关于</a></nav>
 <div class="controls">
 <a class="lang" href="en-projects.html" lang="en" aria-label="Read this page in English">EN</a>
@@ -25,15 +25,15 @@
 </div>
 </header>
 <main id="main">
-<section class="page-heading">
+<section class="page-heading" data-coast="projects">
 <p class="eyebrow">PROJECTS / alienation</p>
-<h1>项目</h1>
+<h1 class="section-name">项目</h1>
 <p class="intro">让智能体真正进入计算与验证闭环的一些实践。先是三篇深度笔记，后面是开源仓库与预印本；标着「暂停」只是最近没有新提交。</p>
 </section>
 <nav class="contents" aria-label="可阅读的章节">
-<a href="zh-metamaterials.html"><span>01</span><strong>超材料与波动调控</strong><em>进行中</em></a>
-<a href="zh-dmgc.html"><span>02</span><strong>DMGC 材料大挑战</strong><em>进行中</em></a>
-<a href="zh-etalon.html"><span>03</span><strong>ETALON</strong><em>预印本</em></a>
+<a href="zh-metamaterials.html"><canvas data-drawing="wave" aria-hidden="true"></canvas><span>01</span><strong>超材料与波动调控</strong><em>进行中</em></a>
+<a href="zh-dmgc.html"><canvas data-drawing="lattice" aria-hidden="true"></canvas><span>02</span><strong>DMGC 材料大挑战</strong><em>进行中</em></a>
+<a href="zh-etalon.html"><canvas data-drawing="orbit" aria-hidden="true"></canvas><span>03</span><strong>ETALON</strong><em>预印本</em></a>
 </nav>
 <div class="card-grid">
 <article class="project-card">
@@ -124,13 +124,19 @@
 </ol>
 </section>
 <p class="source-note">前两章只写方向，图上标了「示意」，没有数值。DMGC 的题号和 Open 来自 Discovered Materials 的公开列表。ETALON 的日期来自 ChemRxiv 页眉和 AIB001 的公开仓库。TherapyMind 的版本来自仓库里的 CITATION.cff。awm-site 是上游站点的分叉，所以没有列入。</p>
-<a class="text-link back" href="zh-index.html">← 回到首页</a>
+<a class="text-link back" href="index.html">← 回到首页</a>
 </main>
 <footer>
-<div><a class="footer-brand" href="zh-index.html">alienation.</a><p>保持距离，保持好奇。</p></div>
+<div><a class="footer-brand" href="index.html">alienation.</a><p>保持距离，保持好奇。</p></div>
 <div class="footer-right"><span>© 2026 alienation</span><div class="legal"><a href="dashboard/" title="个人记事。页面仍是公开的，口令只是一层轻量门。" rel="nofollow">个人</a></div><a href="en-projects.html" lang="en">English edition <span aria-hidden="true">↗</span></a></div>
 </footer>
 </div>
-<script src="assets-app.js" defer></script>
+<script src="assets-app.js?v=1aa2c202" defer></script>
+<script src="motion.js" defer></script>
+<script src="sailboat.js" defer></script>
+<script src="sea-motion.js" defer></script>
+<script src="shore.js" defer></script>
+<script src="tide.js" defer></script>
+<script src="illustrations.js" defer></script>
 </body>
 </html>

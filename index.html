@@ -4,29 +4,138 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>alienation — AI4Sci、AutoResearch 与交互笔记</title>
-  <meta name="description" content="alienation 的双语个人空间：AI-Native、AI4Sci、AutoResearch，记录问题、系统与交互式技术笔记。">
-  <meta property="og:title" content="alienation — AI4Sci &amp; AutoResearch">
-  <meta property="og:description" content="保持距离，保持好奇。AI4Sci、AutoResearch 与交互式技术笔记。">
+  <title>alienation. · AI4Sci &amp; AutoResearch</title>
+  <meta name="description" content="alienation 的个人网站，记录想法、项目推进与技术报告。">
+  <meta property="og:title" content="alienation. · AI4Sci &amp; AutoResearch">
+  <meta property="og:description" content="alienation 的个人网站，记录想法、项目推进与技术报告。">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css">
+  <link rel="stylesheet" href="assets-style.css?v=f6405df2">
+  <link rel="preload" href="assets-fonts/breakwater-script-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css">
 </head>
-<body class="gateway">
-  <main>
-    <a class="wordmark" href="zh-index.html">alienation<span class="brand-dot">.</span></a>
-    <p class="eyebrow"><span class="small-dot"></span>AI-NATIVE · AI4SCI · AUTORESEARCH</p>
-    <h1>保持好奇。<br><span lang="en">Stay curious.</span></h1>
-    <p>AI4Sci、AutoResearch，与一些值得推演的事。<br><span lang="en">AI4Sci, AutoResearch, and interactive notes on how things work.</span></p>
-    <div class="hero-actions">
-      <a class="button" href="zh-index.html" lang="zh-CN">中文 <span aria-hidden="true">→</span></a>
-      <a class="text-link" href="en-index.html" lang="en">English <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="gateway-foot">
-      <span>浙大竺可桢学院 · AI4Sci &amp; AutoResearch</span>
-      <a href="https://github.com/zx070326-hash">GitHub ↗</a>
+<body class="home">
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="mast">
+    <a href="index.html" aria-label="alienation · 首页"><svg class="sail" aria-hidden="true" viewBox="0 0 54 46" fill="currentColor"><path d="M27 2C25 13 19 24 6 32c7-2 13-3 21-2zM30 8v22c5 0 11 2 15 3C39 26 34 17 30 8Z"/><path d="M2 36q12-5 25-1t25-1M10 41q7-3 17-1t17-1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+    <nav id="navigation" aria-label="主导航">
+        <a href="zh-ideas.html">想法</a>
+        <a href="zh-projects.html">项目</a>
+        <a href="zh-reports.html">技术报告</a>
+        <a href="zh-playground.html">好玩</a>
+        <a href="zh-about.html">关于</a>
+      </nav>
+      <div class="controls">
+        <a class="lang" href="en-index.html" lang="en" aria-label="Read this page in English">EN</a>
+        <button class="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4m10.6-10.6 1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单" hidden><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.6"><path d="M2 7h18M2 15h18"/></svg></button>
+      </div>
+  </header>
+  <main id="main">
+    <section class="horizon" aria-labelledby="name">
+      <div class="wash" aria-hidden="true">
+        <canvas id="tide"></canvas>
+        <canvas class="foam"></canvas>
+        <canvas class="skiff"></canvas>
+      </div>
+      <div class="identity">
+        <p class="overline" lang="en"><i></i> AI4Sci <span>✦</span> AutoResearch</p>
+        <h1 id="name" class="signature" lang="en">alienation<span>.</span></h1>
+        <p class="biography">浙大竺可桢学院在读，探索 AI 与科学发现。<br>当 AI 学会质疑自己的假设，科研会怎样改变？</p>
+        <div class="hero-actions">
+          <a class="discover" href="#notebook">探索研究 <span aria-hidden="true">↓</span></a>
+          <a class="social" href="https://github.com/zx070326-hash">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="waterline">
+        <span class="motto" lang="en">Somewhere between an idea &amp; the horizon.</span>
+        <div class="helm" hidden>
+          <button type="button" class="turn" aria-label="帆船调头" title="帆船调头" aria-describedby="steer-keys" aria-keyshortcuts="ArrowLeft ArrowRight">
+            <svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+              <path d="M9 8H21a6 6 0 0 1 0 12h-6M14 3 9 8l5 5"/>
+              <path d="M10 20H6" opacity=".6"/>
+            </svg>
+          </button>
+          <span>轻点海面，指引白帆</span>
+          <span class="key-help" id="steer-keys">左右方向键控制航向，回车键调头</span>
+        </div>
+        <button id="motion" type="button" hidden data-play="播放海浪" data-stop="暂停海浪">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="play" fill="currentColor" d="M7 4l13 8-13 8Z"/></svg>
+        </button>
+      </div>
+    </section>
+    <div class="shelf">
+      <section id="notebook" aria-labelledby="selection">
+        <div class="collection">
+          <div><p class="overline" lang="en"><i></i>Selected work</p><h2 id="selection">精选研究</h2></div>
+          <a href="zh-projects.html">全部项目 ↗</a>
+        </div>
+        <div class="studies">
+          <a class="study" href="zh-optical-isolation.html">
+            <div class="illustration wave"><canvas data-drawing="wave" aria-hidden="true"></canvas><span>01</span></div>
+            <p class="category">光学 · 交互实验</p>
+            <h3>光的单行道 <span aria-hidden="true">↗</span></h3>
+            <p>光在微环里多绕几圈，能让更多波长的光只向一个方向通过吗？</p>
+          </a>
+          <a class="study" href="zh-etalon.html">
+            <div class="illustration orbit"><canvas data-drawing="orbit" aria-hidden="true"></canvas><span>02</span></div>
+            <p class="category">AI 智能体 · 预印本</p>
+            <h3>ETALON <span aria-hidden="true">↗</span></h3>
+            <p>计算还没跑完，还是跑完却没找到结果？智能体能分清这两种情况吗？</p>
+          </a>
+          <a class="study" href="zh-dmgc.html">
+            <div class="illustration lattice"><canvas data-drawing="lattice" aria-hidden="true"></canvas><span>03</span></div>
+            <p class="category">材料物理 · 研究札记</p>
+            <h3>两种材料的交界处 <span aria-hidden="true">↗</span></h3>
+            <p>热如何穿过两块固体之间的接缝？从一道材料大挑战的问题说起。</p>
+          </a>
+        </div>
+      </section>
+      <section class="experiment" aria-labelledby="interference">
+        <div>
+          <p class="overline" lang="en"><i></i>Wave lab</p>
+          <h2 id="interference">当两列波相遇</h2>
+          <p>两列振幅和频率都相同的波，叠在一起会怎样？拖动相位差，看看什么时候它们会完全抵消。</p>
+          <a href="zh-optical-isolation.html#regimes">进入光隔离实验 ↗</a>
+        </div>
+        <div class="instrument">
+          <svg viewBox="0 0 500 180" aria-hidden="true">
+            <path d="M0 90H500 M125 0V180M250 0V180M375 0V180" stroke="currentColor" opacity=".15" stroke-dasharray="3 5"/>
+            <path id="wave-a"/><path id="wave-b"/><path id="sum"/>
+          </svg>
+          <div class="legend"><span>A</span><span>B</span><span>A + B</span></div>
+          <label for="phase">相位差 <output for="phase" id="degrees"></output></label>
+          <input type="range" min="0" max="360" step="1" value="60" id="phase">
+          <div class="amplitude">合成振幅（单列波振幅为 1） <output for="phase" id="amplitude"></output></div>
+        </div>
+      </section>
+      <section class="further">
+        <p class="overline" lang="en"><i></i>Elsewhere</p>
+        <h2>好问题，通常比标准答案活得更久。</h2>
+        <div><a href="zh-ideas.html">开放问题 ↗</a><a href="zh-reports.html">技术报告 ↗</a><a href="zh-playground.html">好玩的实验 ↗</a><a href="zh-about.html">关于我 ↗</a></div>
+      </section>
+      <footer>
+      <div>
+        <a class="footer-brand" href="index.html">alienation.</a>
+        <p>保持距离，保持好奇。</p>
+      </div>
+      <div class="footer-right">
+        <span>© 2026 alienation</span>
+        <div class="legal"><a href="dashboard/" title="个人记事。页面仍是公开的，口令只是一层轻量门。" rel="nofollow">个人</a></div>
+        <a href="en-index.html" lang="en">English edition <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
     </div>
   </main>
+  <script src="assets-app.js?v=1aa2c202" defer></script>
+  <script src="illustrations.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="coast.js" defer></script>
+  <script src="sailboat.js" defer></script>
+  <script src="sea-motion.js" defer></script>
+  <script src="tide.js" defer></script>
 </body>
 </html>

@@ -72,3 +72,29 @@ if (themeButton) {
     syncIcon();
   });
 }
+
+// Reuse the primary links, including their language and section selection.
+(() => {
+  const links = document.querySelectorAll('header > nav > a');
+  const footer = document.querySelector('footer');
+  if (!footer || links.length !== 5) return;
+  const route = document.createElement('nav');
+  route.className = 'passage';
+  route.setAttribute('aria-label',document.documentElement.lang==='en' ? 'Explore sections' : '栏目航线');
+  route.innerHTML = `<svg aria-hidden="true" viewBox="0 0 500 22" preserveAspectRatio="none" fill="none" stroke="currentColor">
+    <path d="M5 11 Q25 4 50 5 C90 5 115 17 150 17 S215 6 250 6 S311 16 350 16 S412 5 450 5 Q473 5 495 12" opacity=".55"/>
+    <path d="M0 17 Q30 6 67 11 T153 21 C201 21 208 9 250 11 S321 21 350 20 S421 1 500 18" opacity=".23"/>
+  </svg>`;
+  const heights = [5,17,6,16,5];
+  links.forEach((source,i) => {
+    const link = source.cloneNode(true);
+    link.style.setProperty('--level',(20+heights[i])+'px');
+    if (link.hasAttribute('aria-current')) {
+      link.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 32 30" aria-hidden="true" fill="currentColor">
+        <path d="M15 1Q12 12 3 21L15 19ZM17 5V19L28 21Q19 12 17 5ZM1 23Q16 21 31 23L26 27H6Z"/>
+      </svg>`);
+    }
+    route.appendChild(link);
+  });
+  footer.querySelector('.footer-right').before(route);
+})();

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Playground — alienation</title>
-  <meta name="description" content="A playful showcase by alienation: AI-generated videos, live physics labs, robot arenas, and fun side builds.">
+  <meta name="description" content="A playful showcase by alienation: live physics labs, robot arenas, and fun side builds.">
   <meta property="og:title" content="Playground — alienation">
-  <meta property="og:description" content="AI videos, interactive experiments, and fun side projects beyond papers.">
+  <meta property="og:description" content="Interactive experiments, and fun side projects beyond papers.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css">
+  <link rel="stylesheet" href="assets-style.css?v=f6405df2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -34,61 +34,19 @@
     </header>
 
     <main id="main">
-      <section class="page-heading">
+      <section class="page-heading" data-coast="playground">
         <p class="eyebrow">PLAYGROUND / FUN STUFF</p>
-        <h1>Playground</h1>
-        <p class="intro">Everything built purely because it looked too fun not to try — AI videos, interactive physics toys, vision-bot arenas, and random creative detours outside serious papers.</p>
+        <h1 class="section-name">Playground</h1>
+        <p class="intro">Try the optics lab or take a break on a real-time ocean.</p>
       </section>
 
       <div class="filter-bar" role="group" aria-label="Filter showcase">
         <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-pill" type="button" data-filter="video" aria-pressed="false">AI Videos</button>
         <button class="filter-pill" type="button" data-filter="interactive" aria-pressed="false">Interactive</button>
         <button class="filter-pill" type="button" data-filter="toy" aria-pressed="false">Fun Builds</button>
       </div>
 
       <section class="play-grid" aria-label="Creative showcase">
-        <article class="play-card" data-category="video">
-          <div class="play-media">
-            <div class="play-placeholder">
-              <div class="play-icon-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 6.5v11l9.5-5.5Z" fill="currentColor"/></svg>
-              </div>
-              <span>AI Video Slot #01 · Ready for YouTube / Bilibili embed or local MP4</span>
-            </div>
-          </div>
-          <div class="play-body">
-            <div class="play-meta-row">
-              <span class="row-number">01</span>
-              <span class="row-status">AI Video · Ready</span>
-            </div>
-            <h2>AI Short Film #01</h2>
-            <p>Reserved cinema slot for AI-generated videos — drop in an embed link or local MP4 and it plays right here in widescreen.</p>
-            <div class="card-links">
-              <a href="en-about.html">About</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="play-card" data-category="video">
-          <div class="play-media">
-            <div class="play-placeholder">
-              <div class="play-icon-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 6.5v11l9.5-5.5Z" fill="currentColor"/></svg>
-              </div>
-              <span>AI Video Slot #02 · 16:9 adaptive light/dark frame</span>
-            </div>
-          </div>
-          <div class="play-body">
-            <div class="play-meta-row">
-              <span class="row-number">02</span>
-              <span class="row-status">AI Video · Ready</span>
-            </div>
-            <h2>AI Short Film #02</h2>
-            <p>A second screening slot for generative video reels, science animations, or multimodal visual experiments.</p>
-          </div>
-        </article>
-
         <article class="play-card" data-category="interactive">
           <div class="play-media">
             <svg viewBox="0 0 480 270" width="100%" height="100%" role="img" aria-label="Optical isolation live wave simulator preview">
@@ -105,10 +63,10 @@
           </div>
           <div class="play-body">
             <div class="play-meta-row">
-              <span class="row-number">03</span>
+              <span class="row-number">01</span>
               <span class="row-status">Live · Interactive</span>
             </div>
-            <h2>Optical One-Way Street · Wave &amp; Spectrum Lab</h2>
+            <h2>Optical One-Way Street&nbsp;· Wave &amp; Spectrum Lab</h2>
             <p>A 60fps interactive sandbox for nonreciprocal optical isolators — drag ring count and single-pass action to watch light loop and passbands widen live.</p>
             <div class="card-links">
               <a href="en-optical-isolation.html">Play with it ↗</a>
@@ -132,7 +90,7 @@
           </div>
           <div class="play-body">
             <div class="play-meta-row">
-              <span class="row-number">04</span>
+              <span class="row-number">02</span>
               <span class="row-status">Fun Build · Open Source</span>
             </div>
             <h2>Armor Duel Laboratory</h2>
@@ -157,19 +115,73 @@
           </div>
           <div class="play-body">
             <div class="play-meta-row">
-              <span class="row-number">05</span>
+              <span class="row-number">03</span>
               <span class="row-status">WebGL · 3D Scene</span>
             </div>
-            <h2>The 3D Sailboat &amp; Dolphin on Home</h2>
-            <p>A procedural Three.js ocean living right on the homepage — rolling waves, a gently rocking sailboat, a leaping dolphin, and passing gulls.</p>
+            <h2>A sailboat and a dolphin</h2>
+            <p>A procedural Three.js ocean in miniature — rolling waves, a gently rocking sailboat, a leaping dolphin, and passing gulls.</p>
             <div class="card-links">
-              <a href="en-index.html">Visit the ocean ↗</a>
+              <button class="launch-sea" aria-haspopup="dialog">Open seascape ↗</button>
             </div>
           </div>
         </article>
       </section>
 
       <a class="text-link back" href="en-index.html">← Back to home</a>
+    <dialog class="sea-dialog" aria-label="A sailboat and a dolphin">
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <figure class="ocean-card">
+          <div class="ocean-top">
+            <span class="ocean-edition">A LITTLE VOYAGE</span>
+            <span class="ocean-star" aria-hidden="true">✧</span>
+          </div>
+          <div class="ocean-stage">
+            <svg class="ocean-fallback" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white sailboat on a blue sea">
+              <defs>
+                <radialGradient id="sunGlowEn" cx="74%" cy="22%" r="55%">
+                  <stop offset="0%" stop-color="#9ad8f5" stop-opacity="0.32"/>
+                  <stop offset="55%" stop-color="#9ad8f5" stop-opacity="0.10"/>
+                  <stop offset="100%" stop-color="#9ad8f5" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="seaBackEn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3c8eb5" stop-opacity="0.48"/>
+                  <stop offset="100%" stop-color="#1a4e6d" stop-opacity="0.92"/>
+                </linearGradient>
+                <linearGradient id="seaFrontEn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#53a9cf" stop-opacity="0.68"/>
+                  <stop offset="100%" stop-color="#133a54" stop-opacity="0.96"/>
+                </linearGradient>
+                <linearGradient id="sailMainEn" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#dfecf5"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="460" fill="url(#sunGlowEn)"/>
+              <path d="M0 305 Q150 282 300 302 T600 296 L600 460 L0 460 Z" fill="url(#seaBackEn)"/>
+              <path d="M0 332 Q120 314 250 332 T520 326 Q565 322 600 330 L600 460 L0 460 Z" fill="url(#seaFrontEn)"/>
+              <path d="M72 346 q46-12 92 0 m170 16 q56-14 112-2 m-310 30 q42-10 84 0" fill="none" stroke="#d8f2ff" stroke-opacity="0.52" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M214 316 l158-12 -34 32 -96-4 Z" fill="#9c543e"/>
+              <path d="M222 316 l142-10 -6 8 -130 6 Z" fill="#c77a5f" opacity="0.65"/>
+              <path d="M284 306 V128" stroke="#6c5040" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M278 144 L190 295 L278 288 Z" fill="#eef5fa"/>
+              <path d="M292 150 L392 284 L292 290 Z" fill="url(#sailMainEn)"/>
+              <path d="M412 314 c10-25 28-33 49-23 l15 4 -9 7 -19-3 c-11 2-18 12-22 21 l-7-5 -14 8 3-11 Z" fill="#6f9fb3"/>
+              <path d="M438 294 l-5-17 14 11" fill="#528296"/>
+              <path d="M402 330 q22-9 44 0" fill="none" stroke="#e5f7ff" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M398 110 q13-13 25 0 q13-13 25 0" fill="none" stroke="#6c9cb5" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+              <path d="M462 142 q9-9 18 0 q9-9 18 0" fill="none" stroke="#6c9cb5" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+            <canvas class="ocean-canvas" role="img" aria-label="A live 3D seascape: white-capped waves, a detailed sailboat, a leaping dolphin, and passing gulls"></canvas>
+          </div>
+          <figcaption class="ocean-caption">
+            <div>
+              <span class="ocean-caption-en" lang="en">Somewhere, between<br>an idea &amp; the horizon.</span>
+              <p>A little room to drift, and a horizon to test.</p>
+            </div>
+            <button class="ocean-toggle" type="button" hidden aria-label="Pause ocean animation" aria-pressed="false" data-pause="Pause ocean animation" data-play="Play ocean animation"><span aria-hidden="true">Ⅱ</span></button>
+          </figcaption>
+        </figure>
+      </dialog>
     </main>
 
     <footer>
@@ -185,9 +197,23 @@
     </footer>
   </div>
 
-  <script src="assets-app.js" defer></script>
+  <script src="assets-app.js?v=1aa2c202" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="sailboat.js" defer></script>
+  <script src="sea-motion.js" defer></script>
+  <script src="shore.js" defer></script>
+  <script src="tide.js" defer></script>
   <script>
   (function () {
+    const scene = document.querySelector('.sea-dialog');
+    document.querySelector('.launch-sea').addEventListener('click', () => {
+      scene.showModal();
+      if (!document.querySelector('script[src="assets-ocean.js"]')) {
+        const script = document.createElement('script');
+        script.src = 'assets-ocean.js';
+        document.body.appendChild(script);
+      }
+    });
     const pills = [...document.querySelectorAll('.filter-pill')];
     const cards = [...document.querySelectorAll('.play-card')];
     pills.forEach((pill) => {

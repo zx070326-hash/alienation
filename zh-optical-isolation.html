@@ -9,15 +9,15 @@
   <meta property="og:title" content="光的单行道，究竟要用什么「货币」来买带宽？ — alienation">
   <meta property="og:description" content="用实时波动动画与交互式频谱实验，直观拆解非互易光隔离器的带宽货币、阈值相变与共址损耗地板。">
   <meta property="og:type" content="article">
-  <link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css">
+  <link rel="stylesheet" href="assets-style.css?v=f6405df2">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">跳转到主要内容</a>
   <div class="site">
     <header>
-      <a class="wordmark" href="zh-index.html">alienation<span class="brand-dot">.</span></a>
+      <a class="wordmark" href="index.html">alienation<span class="brand-dot">.</span></a>
       <nav aria-label="主导航">
         <a href="zh-ideas.html">想法</a>
         <a href="zh-projects.html">项目</a>
@@ -47,7 +47,7 @@
         </nav>
 
         <article class="chapter">
-          <div class="page-heading">
+          <div class="page-heading" data-coast="reports">
             <p class="eyebrow">ESSAY · 2026-11-26 · 交互式技术笔记</p>
             <h1>光的单行道，究竟要用什么「货币」来买带宽？</h1>
             <p class="lead">激光器对反射回来的光向来毫无耐心。可常规光学偏偏恪守互易性——去路畅通，来路同样畅通。不靠笨重磁铁给光修一条宽带单行道，物理到底在收哪一笔税？</p>
@@ -118,6 +118,7 @@
                 <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">跨过 A* 单程分布式</button>
               </div>
 
+              <button type="button" class="lab-motion" data-play="播放模拟" data-stop="暂停模拟" hidden></button>
               <div class="lab-stage">
                 <canvas id="regime-canvas" width="760" height="340" aria-label="实时动画：正向与反向光脉冲通过光隔离器及实时频谱响应"></canvas>
               </div>
@@ -311,7 +312,7 @@
 
     <footer>
       <div>
-        <a class="footer-brand" href="zh-index.html">alienation.</a>
+        <a class="footer-brand" href="index.html">alienation.</a>
         <p>保持距离，保持好奇。</p>
       </div>
       <div class="footer-right">
@@ -322,7 +323,10 @@
     </footer>
   </div>
 
-  <script src="assets-app.js" defer></script>
+  <script src="assets-app.js?v=1aa2c202" defer></script>
+  <script src="shore.js" defer></script>
+  <script src="tide.js" defer></script>
+  <script src="motion.js"></script>
   <script>
   (function () {
     // =========================================================================
@@ -350,7 +354,6 @@
     };
 
     const state = { a: 0.35, n: 1, ixDb: 20, t: 0 };
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -718,16 +721,14 @@
     syncReadouts();
     drawLab1();
 
-    if (!reduceMotion) {
-      let last = 0;
-      function tick(ts) {
-        if (last) state.t += Math.min((ts - last) / 1000, 0.05);
-        last = ts;
-        if (!document.hidden) drawLab1();
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
+    bindMotion(canvas, document.querySelector('.lab-motion'), 'optics-paused', dt => {
+      state.t += dt;
+      drawLab1();
+    });
+    new MutationObserver(drawLab1).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawLab1);
 
     // =========================================================================
     // Lab 2: Colocated Loss Landscape + Interactive Scrub + Power Survival Bars

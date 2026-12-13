@@ -9,9 +9,9 @@
   <meta property="og:title" content="What Currency Buys Bandwidth for an Optical One-Way Street? — alienation">
   <meta property="og:description" content="Live wave animation, interactive spectrum, and colocated loss landscape for nonreciprocal optical isolators.">
   <meta property="og:type" content="article">
-  <link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css">
+  <link rel="stylesheet" href="assets-style.css?v=f6405df2">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">Skip to main content</a>
@@ -47,7 +47,7 @@
         </nav>
 
         <article class="chapter">
-          <div class="page-heading">
+          <div class="page-heading" data-coast="reports">
             <p class="eyebrow">ESSAY · 26 NOV 2026 · INTERACTIVE TECHNICAL NOTE</p>
             <h1>What Currency Buys Bandwidth for an Optical One-Way Street?</h1>
             <p class="lead">On-chip lasers have zero patience for back-reflections. Ordinary optics, meanwhile, insists on reciprocity — whatever goes forward can come right back. Building a broadband one-way street without bulky magnets turns out to be a surprisingly sharp accounting problem.</p>
@@ -117,6 +117,7 @@
                 <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">Distributed pass (A &gt; A*)</button>
               </div>
 
+              <button type="button" class="lab-motion" data-play="Play simulation" data-stop="Pause simulation" hidden></button>
               <div class="lab-stage">
                 <canvas id="regime-canvas" width="760" height="340" aria-label="Live animation of forward and backward optical pulses and real-time spectrum"></canvas>
               </div>
@@ -306,7 +307,10 @@
     </footer>
   </div>
 
-  <script src="assets-app.js" defer></script>
+  <script src="assets-app.js?v=1aa2c202" defer></script>
+  <script src="shore.js" defer></script>
+  <script src="tide.js" defer></script>
+  <script src="motion.js"></script>
   <script>
   (function () {
     const canvas = document.getElementById('regime-canvas');
@@ -331,7 +335,6 @@
     };
 
     const state = { a: 0.35, n: 1, ixDb: 20, t: 0 };
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
     function syncReadouts() {
@@ -660,16 +663,14 @@
     syncReadouts();
     drawLab1();
 
-    if (!reduceMotion) {
-      let last = 0;
-      function tick(ts) {
-        if (last) state.t += Math.min((ts - last) / 1000, 0.05);
-        last = ts;
-        if (!document.hidden) drawLab1();
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
+    bindMotion(canvas, document.querySelector('.lab-motion'), 'optics-paused', dt => {
+      state.t += dt;
+      drawLab1();
+    });
+    new MutationObserver(drawLab1).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawLab1);
 
     // Lab 2
     const svgLoss = document.getElementById('loss-svg');

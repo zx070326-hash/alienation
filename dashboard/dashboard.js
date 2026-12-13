@@ -42,7 +42,7 @@
       htmlLang: "zh-CN",
       title: "个人记录 — alienation",
       home: "札记",
-      homeHref: "../zh-index.html",
+      homeHref: "../index.html",
       lang: "EN",
       lock: "锁定",
       kicker: "个人 / 并非保密",

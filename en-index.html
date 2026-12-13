@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>A personal notebook — alienation</title>
+  <title>alienation. · AI4Sci &amp; AutoResearch</title>
   <meta name="description" content="A personal space by alienation for ideas, projects in progress, and technical writing.">
-  <meta property="og:title" content="A personal notebook — alienation">
+  <meta property="og:title" content="alienation. · AI4Sci &amp; AutoResearch">
   <meta property="og:description" content="A personal space by alienation for ideas, projects in progress, and technical writing.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css">
+  <link rel="stylesheet" href="assets-style.css?v=f6405df2">
+  <link rel="preload" href="assets-fonts/breakwater-script-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to main content</a>
-  <div class="site">
-    <header>
-      <a class="wordmark" href="en-index.html">alienation<span class="brand-dot">.</span></a>
-      <nav aria-label="Main navigation">
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="en-index.html" aria-label="alienation · Home"><svg class="sail" aria-hidden="true" viewBox="0 0 54 46" fill="currentColor"><path d="M27 2C25 13 19 24 6 32c7-2 13-3 21-2zM30 8v22c5 0 11 2 15 3C39 26 34 17 30 8Z"/><path d="M2 36q12-5 25-1t25-1M10 41q7-3 17-1t17-1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+    <nav id="navigation" aria-label="Main navigation">
         <a href="en-ideas.html">Ideas</a>
         <a href="en-projects.html">Projects</a>
         <a href="en-reports.html">Reports</a>
@@ -26,174 +27,97 @@
         <a href="en-about.html">About</a>
       </nav>
       <div class="controls">
-        <a class="lang" href="zh-index.html" lang="zh" aria-label="阅读本页中文版">中文</a>
+        <a class="lang" href="index.html" lang="zh" aria-label="阅读本页中文版">中文</a>
         <button class="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle light and dark theme" hidden>
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4m10.6-10.6 1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu" hidden><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.6"><path d="M2 7h18M2 15h18"/></svg></button>
       </div>
-    </header>
-
-    <main id="main">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="small-dot"></span>AI-NATIVE · AI4SCI · AUTORESEARCH</p>
-          <h1>Stay curious.<br><em>See how far AI can push science.</em></h1>
-          <p class="intro">I’m alienation, an AI-Native researcher at Chu Kochen Honors College, Zhejiang University — focused on AI4Sci and AutoResearch, and convinced AGI is on its way. Questions worth pulling apart, working systems, and interactive notes you can test yourself.</p>
-          <div class="hero-actions">
-            <a class="button" href="#notebook">Browse index <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="en-about.html">About alienation <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-meta">
-            <span>Chu Kochen Honors College, ZJU</span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <span>Believing in AGI</span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <a href="https://github.com/zx070326-hash">GitHub ↗</a>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <a href="en-optical-isolation.html">Optical Isolation Lab ↗</a>
-          </div>
+  </header>
+  <main id="main">
+    <section class="horizon" aria-labelledby="name">
+      <div class="wash" aria-hidden="true">
+        <canvas id="tide"></canvas>
+        <canvas class="foam"></canvas>
+        <canvas class="skiff"></canvas>
+      </div>
+      <div class="identity">
+        <p class="overline" lang="en"><i></i> AI4Sci <span>✦</span> AutoResearch</p>
+        <h1 id="name" class="signature" lang="en">alienation<span>.</span></h1>
+        <p class="biography">I study at Chu Kochen Honors College, Zhejiang University. What changes when AI can propose a hypothesis and try to prove it wrong?</p>
+        <div class="hero-actions">
+          <a class="discover" href="#notebook">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="social" href="https://github.com/zx070326-hash">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-
-        <figure class="ocean-card">
-          <div class="ocean-top">
-            <span class="ocean-edition">A LITTLE VOYAGE</span>
-            <span class="ocean-star" aria-hidden="true">✧</span>
-          </div>
-          <div class="ocean-stage">
-            <svg class="ocean-fallback" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white sailboat on a blue sea">
-              <defs>
-                <radialGradient id="sunGlowEn" cx="74%" cy="22%" r="55%">
-                  <stop offset="0%" stop-color="#9ad8f5" stop-opacity="0.32"/>
-                  <stop offset="55%" stop-color="#9ad8f5" stop-opacity="0.10"/>
-                  <stop offset="100%" stop-color="#9ad8f5" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="seaBackEn" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#3c8eb5" stop-opacity="0.48"/>
-                  <stop offset="100%" stop-color="#1a4e6d" stop-opacity="0.92"/>
-                </linearGradient>
-                <linearGradient id="seaFrontEn" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#53a9cf" stop-opacity="0.68"/>
-                  <stop offset="100%" stop-color="#133a54" stop-opacity="0.96"/>
-                </linearGradient>
-                <linearGradient id="sailMainEn" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#dfecf5"/>
-                </linearGradient>
-              </defs>
-              <rect width="600" height="460" fill="url(#sunGlowEn)"/>
-              <path d="M0 305 Q150 282 300 302 T600 296 L600 460 L0 460 Z" fill="url(#seaBackEn)"/>
-              <path d="M0 332 Q120 314 250 332 T520 326 Q565 322 600 330 L600 460 L0 460 Z" fill="url(#seaFrontEn)"/>
-              <path d="M72 346 q46-12 92 0 m170 16 q56-14 112-2 m-310 30 q42-10 84 0" fill="none" stroke="#d8f2ff" stroke-opacity="0.52" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M214 316 l158-12 -34 32 -96-4 Z" fill="#9c543e"/>
-              <path d="M222 316 l142-10 -6 8 -130 6 Z" fill="#c77a5f" opacity="0.65"/>
-              <path d="M284 306 V128" stroke="#6c5040" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M278 144 L190 295 L278 288 Z" fill="#eef5fa"/>
-              <path d="M292 150 L392 284 L292 290 Z" fill="url(#sailMainEn)"/>
-              <path d="M412 314 c10-25 28-33 49-23 l15 4 -9 7 -19-3 c-11 2-18 12-22 21 l-7-5 -14 8 3-11 Z" fill="#6f9fb3"/>
-              <path d="M438 294 l-5-17 14 11" fill="#528296"/>
-              <path d="M402 330 q22-9 44 0" fill="none" stroke="#e5f7ff" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M398 110 q13-13 25 0 q13-13 25 0" fill="none" stroke="#6c9cb5" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
-              <path d="M462 142 q9-9 18 0 q9-9 18 0" fill="none" stroke="#6c9cb5" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+      </div>
+      <div class="waterline">
+        <span class="motto" lang="en">Somewhere between an idea &amp; the horizon.</span>
+        <div class="helm" hidden>
+          <button type="button" class="turn" aria-label="Turn the boat around" title="Turn the boat around" aria-describedby="steer-keys" aria-keyshortcuts="ArrowLeft ArrowRight">
+            <svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+              <path d="M9 8H21a6 6 0 0 1 0 12h-6M14 3 9 8l5 5"/>
+              <path d="M10 20H6" opacity=".6"/>
             </svg>
-            <canvas class="ocean-canvas" role="img" aria-label="A live 3D seascape: white-capped waves, a detailed sailboat, a leaping dolphin, and passing gulls"></canvas>
-          </div>
-          <figcaption class="ocean-caption">
-            <div>
-              <span class="ocean-caption-en" lang="en">Somewhere, between<br>an idea &amp; the horizon.</span>
-              <p>A little room to drift, and a horizon to test.</p>
-            </div>
-            <button class="ocean-toggle" type="button" hidden aria-label="Pause ocean animation" aria-pressed="false" data-pause="Pause ocean animation" data-play="Play ocean animation"><span aria-hidden="true">Ⅱ</span></button>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="index-section" id="notebook">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">THE INDEX</span>
-            <h2>Index</h2>
-          </div>
-          <p>Questions, systems, and interactive notes.</p>
+          </button>
+          <span>Tap the water to steer</span>
+          <span class="key-help" id="steer-keys">Use the arrow keys to steer or Enter to turn around</span>
         </div>
-        <div class="index-list">
-          <a class="index-row" href="en-ideas.html">
-            <span class="row-number">01</span>
-            <div class="row-heading">
-              <h3 class="with-icon"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-mark"/></svg>Ideas</h3>
-              <span>IDEAS</span>
-            </div>
-            <p>Open questions surfaced during research — unsettled, and worth a second look.</p>
-            <span class="row-status">Open questions</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
+        <button id="motion" type="button" hidden data-play="Play waves" data-stop="Pause waves">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="play" fill="currentColor" d="M7 4l13 8-13 8Z"/></svg>
+        </button>
+      </div>
+    </section>
+    <div class="shelf">
+      <section id="notebook" aria-labelledby="selection">
+        <div class="collection">
+          <div><p class="overline"><i></i>Research notebook</p><h2 id="selection">Selected work</h2></div>
+          <a href="en-projects.html">All projects ↗</a>
+        </div>
+        <div class="studies">
+          <a class="study" href="en-optical-isolation.html">
+            <div class="illustration wave"><canvas data-drawing="wave" aria-hidden="true"></canvas><span>01</span></div>
+            <p class="category">Optics · Interactive lab</p>
+            <h3>A one-way street for light <span aria-hidden="true">↗</span></h3>
+            <p>Can a longer trip around a ring let more wavelengths travel in just one direction?</p>
           </a>
-          <a class="index-row" href="en-projects.html">
-            <span class="row-number">02</span>
-            <div class="row-heading">
-              <h3 class="with-icon"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-layers"/></svg>Projects</h3>
-              <span>PROJECTS</span>
-            </div>
-            <p>Bringing agents into verifiable scientific loops, from drug discovery to wave physics.</p>
-            <span class="row-status">3 chapters + repos</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
+          <a class="study" href="en-etalon.html">
+            <div class="illustration orbit"><canvas data-drawing="orbit" aria-hidden="true"></canvas><span>02</span></div>
+            <p class="category">AI agents · Preprint</p>
+            <h3>ETALON <span aria-hidden="true">↗</span></h3>
+            <p>Can a research agent tell an unfinished calculation from a negative result?</p>
           </a>
-          <a class="index-row" href="en-reports.html">
-            <span class="row-number">03</span>
-            <div class="row-heading">
-              <h3 class="with-icon"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-book"/></svg>Reports</h3>
-              <span>REPORTS</span>
-            </div>
-            <p>Physics and architectures written clearly, paired with live interactive experiments.</p>
-            <span class="row-status">Interactive labs</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="index-row" href="en-playground.html">
-            <span class="row-number">04</span>
-            <div class="row-heading">
-              <h3 class="with-icon"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-wave"/></svg>Playground</h3>
-              <span>PLAYGROUND</span>
-            </div>
-            <p>Side artifacts worth keeping beyond papers: AI videos, visual experiments, and toys.</p>
-            <span class="row-status">AI videos · labs</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
+          <a class="study" href="en-dmgc.html">
+            <div class="illustration lattice"><canvas data-drawing="lattice" aria-hidden="true"></canvas><span>03</span></div>
+            <p class="category">Materials · Notebook</p>
+            <h3>Where two materials meet <span aria-hidden="true">↗</span></h3>
+            <p>How does heat cross the boundary between two solids? A question from the materials grand challenges.</p>
           </a>
         </div>
       </section>
-
-      <section class="record" aria-labelledby="home-record">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">SELECTED WORK</span>
-            <h2 id="home-record">Recent work</h2>
-          </div>
-          <p>Public milestones and interactive notes you can inspect directly.</p>
+      <section class="experiment" aria-labelledby="interference">
+        <div>
+          <p class="overline"><i></i>Try it yourself</p>
+          <h2 id="interference">When waves meet</h2>
+          <p>Two waves have the same amplitude and frequency. Change their phase difference to find the point where they cancel each other out.</p>
+          <a href="en-optical-isolation.html#regimes">Open the optical isolation lab ↗</a>
         </div>
-        <div class="stat-row">
-          <div class="stat">
-            <b>2 Nov 2026</b>
-            <span>ETALON preprint posted on ChemRxiv (3 co-first authors), an agentic harness for drug design.</span>
-          </div>
-          <div class="stat">
-            <b>3 modules</b>
-            <span>MolQuarry (evidence), MolCascade (screening), PRISM (physics) — each usable standalone.</span>
-          </div>
-          <div class="stat">
-            <b>4 wave tracks</b>
-            <span>Optical isolation, laminates, time-varying media, and thermal radiation — distilled into live notes.</span>
-          </div>
+        <div class="instrument">
+          <svg viewBox="0 0 500 180" aria-hidden="true">
+            <path d="M0 90H500 M125 0V180M250 0V180M375 0V180" stroke="currentColor" opacity=".15" stroke-dasharray="3 5"/>
+            <path id="wave-a"/><path id="wave-b"/><path id="sum"/>
+          </svg>
+          <div class="legend"><span>A</span><span>B</span><span>A + B</span></div>
+          <label for="phase">Phase difference <output for="phase" id="degrees"></output></label>
+          <input type="range" min="0" max="360" step="1" value="60" id="phase">
+          <div class="amplitude">Resulting amplitude (each input = 1) <output for="phase" id="amplitude"></output></div>
         </div>
-        <p class="source-note">See the <a href="en-etalon.html">ETALON chapter</a>, or test the first live simulation in the <a href="en-optical-isolation.html">Optical Isolation essay</a>.</p>
       </section>
-
-      <aside class="closing">
-        <p class="eyebrow">NOTE</p>
+      <section class="further">
+        <p class="overline"><i></i>More to explore</p>
         <h2>Good questions tend to outlive tidy answers.</h2>
-        <p>Working results sit here alongside unfinished derivations. I care less about polished finality than whether an idea still holds once you pull it apart.</p>
-      </aside>
-
-      <script src="assets-ocean.js" defer></script>
-    </main>
-
-    <footer>
+        <div><a href="en-ideas.html">Open questions ↗</a><a href="en-reports.html">Reports ↗</a><a href="en-playground.html">Playground ↗</a><a href="en-about.html">About me ↗</a></div>
+      </section>
+      <footer>
       <div>
         <a class="footer-brand" href="en-index.html">alienation.</a>
         <p>Keep some distance. Stay curious.</p>
@@ -201,10 +125,17 @@
       <div class="footer-right">
         <span>© 2026 alienation</span>
         <div class="legal"><a href="dashboard/" title="Personal notes. The page stays public. The passphrase is only a light gate." rel="nofollow">Me</a></div>
-        <a href="zh-index.html" lang="zh">中文版 <span aria-hidden="true">↗</span></a>
+        <a href="index.html" lang="zh">中文版 <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
-  </div>
-  <script src="assets-app.js" defer></script>
+    </div>
+  </main>
+  <script src="assets-app.js?v=1aa2c202" defer></script>
+  <script src="illustrations.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="coast.js" defer></script>
+  <script src="sailboat.js" defer></script>
+  <script src="sea-motion.js" defer></script>
+  <script src="tide.js" defer></script>
 </body>
 </html>

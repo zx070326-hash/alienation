@@ -9,9 +9,9 @@
 <meta property="og:title" content="Projects — alienation">
 <meta property="og:description" content="Public repositories, a preprint, and demos. Status follows the public record.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css">
+<link rel="stylesheet" href="assets-style.css?v=f6405df2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -25,15 +25,15 @@
 </div>
 </header>
 <main id="main">
-<section class="page-heading">
+<section class="page-heading" data-coast="projects">
 <p class="eyebrow">PROJECTS / alienation</p>
-<h1>Projects</h1>
+<h1 class="section-name">Projects</h1>
 <p class="intro">Systems where agents actually run simulations, check math, and push bounds. Three readable deep-dives up top, followed by open-source repos and preprints.</p>
 </section>
 <nav class="contents" aria-label="Chapters to read">
-<a href="en-metamaterials.html"><span>01</span><strong>Metamaterials and wave control</strong><em>In progress</em></a>
-<a href="en-dmgc.html"><span>02</span><strong>DMGC materials challenges</strong><em>In progress</em></a>
-<a href="en-etalon.html"><span>03</span><strong>ETALON</strong><em>Preprint</em></a>
+<a href="en-metamaterials.html"><canvas data-drawing="wave" aria-hidden="true"></canvas><span>01</span><strong>Metamaterials and wave control</strong><em>In progress</em></a>
+<a href="en-dmgc.html"><canvas data-drawing="lattice" aria-hidden="true"></canvas><span>02</span><strong>DMGC materials challenges</strong><em>In progress</em></a>
+<a href="en-etalon.html"><canvas data-drawing="orbit" aria-hidden="true"></canvas><span>03</span><strong>ETALON</strong><em>Preprint</em></a>
 </nav>
 <div class="card-grid">
 <article class="project-card">
@@ -131,6 +131,12 @@
 <div class="footer-right"><span>© 2026 alienation</span><div class="legal"><a href="dashboard/" title="Personal notes. The page stays public. The passphrase is only a light gate." rel="nofollow">Me</a></div><a href="zh-projects.html" lang="zh">中文版 <span aria-hidden="true">↗</span></a></div>
 </footer>
 </div>
-<script src="assets-app.js" defer></script>
+<script src="assets-app.js?v=1aa2c202" defer></script>
+<script src="motion.js" defer></script>
+<script src="sailboat.js" defer></script>
+<script src="sea-motion.js" defer></script>
+<script src="shore.js" defer></script>
+<script src="tide.js" defer></script>
+<script src="illustrations.js" defer></script>
 </body>
 </html>
