@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>DMGC 材料大挑战 — alienation</title>
-<meta name="description" content="Discovered Materials 公开挑战里的三条：界面热输运、界面电学，以及交换关联泛函的速度与精度。进行中的计算笔记，不是实验，也不是已验证的解答。">
-<meta property="og:title" content="DMGC 材料大挑战 — alienation">
-<meta property="og:description" content="三条公开难题的阅读笔记。没有提交结果，没有新的实验数据。">
+<title>两种材料碰在一起，热就能过去吗？ — alienation</title>
+<meta name="description" content="手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？">
+<meta property="og:title" content="两种材料碰在一起，热就能过去吗？ — alienation">
+<meta property="og:description" content="手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+<link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">跳转到主要内容</a>
@@ -28,112 +29,41 @@
 <div class="book">
 <nav class="toc" aria-label="本章目录">
 <ol>
-<li><a href="#plain">先读</a></li>
-<li><a href="#question">问题</a></li>
-<li><a href="#tracks">三条题</a></li>
-<li><a href="#method">方法</a></li>
-<li><a href="#stage">阶段</a></li>
-<li><a href="#limit">局限</a></li>
+<li><a href="#plain">接缝</a></li>
+<li><a href="#tracks">预测</a></li>
+<li><a href="#method">检验</a></li>
+<li><a href="#limit">原题</a></li>
 </ol>
 </nav>
-<article class="chapter">
+<article class="chapter essay">
 <div class="page-heading" data-coast="projects">
-<p class="eyebrow">CHAPTER / 进行中</p>
-<h1>DMGC，材料大挑战</h1>
-<p class="lead">Discovered Materials 把一批放了很久的材料问题公开出来，并写成可以对答案的题。这一章只写其中三题，以及自查的方式。不报告分数。</p>
+<p class="eyebrow">DMGC / 材料物理</p>
+<h1>两种材料碰在一起，热就能过去吗？</h1>
+<p class="lead">手里拿着两块固体，各自的导热能力都知道。把它们贴紧，还差一个信息才能判断热走得多快。它们究竟是怎样接触的？</p>
 </div>
-<section id="plain">
-<aside class="brief" aria-label="给非本行读者">
-<p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>一句话看懂</p>
-<p class="brief-one">两种材料碰到一起时，热和电不一定同样过得去；算得准的办法又常常很慢。这一章读的是三道仍标着 Open 的公开题，不报分数。</p>
-<div class="brief-grid">
-<div>
-<h2>为什么重要，难在哪</h2>
-<p><abbr class="term" title="两种材料碰到一起的那一层">界面</abbr>上的性质往往跟怎么做出来有关，不是材料天生的一个数。又快又准如果只能二选一，题目就还开着。一次计算对不上，只说明这个模型站不住。</p>
+
+<section id="plain"><div id="question"><fieldset class="compare">
+<legend>同一道接缝，换一个问题</legend>
+<input type="radio" name="seam" id="seam-0" checked>
+<label for="seam-0">热怎样过去</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两块点阵在中线相遇，振动穿过接缝"><use href="sketches.svg?v=4e7d3a24#interface"/></svg></div>
+<div><h3>从左边传来的振动</h3><p>把左边加热。振动传到接缝，有一部分传过去，有一部分折回。想预测有多少热能过去，得知道两侧在接缝处怎样接上。</p></div>
 </div>
-<div>
-<h2>我做了什么</h2>
-<p>三题的阅读，以及先写下来、再封存、再评估、再修订的自查顺序。有的模型已经搁下。搁下的是哪一个、差了多少，这里不写。</p>
+<input type="radio" name="seam" id="seam-1">
+<label for="seam-1">工艺留下什么</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="接缝处的一列位置被圈出，代表不同的局部环境"><use href="sketches.svg?v=4e7d3a24#process"/></svg></div>
+<div><h3>给同一对材料换一段过去</h3><p>让一块样品慢慢冷却，另一块更快冷却。它们的成分可以一样，接缝处的局部排列却可能不同。只读材料名称，就漏掉了这段历史。</p></div>
 </div>
-</div>
-</aside>
-<div class="stat-row" aria-label="公开列表上的三题">
-<div class="stat"><b>P05</b><span>界面上的热。公开列表标为 Open。</span></div>
-<div class="stat"><b>P02</b><span>工艺留下的电学。公开列表标为 Open。</span></div>
-<div class="stat"><b>P03</b><span>又快又准。公开列表标为 Open。</span></div>
-</div>
-<p class="source-note">题号和 Open 来自 <a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials 公开列表</a>。这里没有分数、误差或奖金。那些不是这一页的结果。</p>
-</section>
-<section id="question">
-<h2>问题</h2>
-<p>公开列表把这些题称为仍未解决、但可以核验。笔记覆盖其中三题：界面上的热，工艺历史留下的电学性质，以及交换关联泛函的速度与精度。列表里还有别的题，这一章不展开。</p>
-<p class="card-links"><a href="https://discoveredmaterials.com/grand-challenges/">公开题目列表</a><a href="https://discoveredmaterials.com/grand-challenges/official-rules">规则</a></p>
-</section>
-<section id="tracks">
-<h2>三条题</h2>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 168" role="img" aria-labelledby="if-t if-d">
-<title id="if-t">两种材料相接，热与电过界的方式不同</title>
-<desc id="if-d">左右两块材料在锯齿界面相遇。热用波浪虚线，在界面附近散开。电用直线和正号，穿过界面。原理示意，不是测量的热流或电流。</desc>
-<rect x="16" y="36" width="120" height="88" fill="none" stroke="currentColor"/>
-<g fill="currentColor"><circle cx="40" cy="58" r="1.2"/><circle cx="64" cy="58" r="1.2"/><circle cx="88" cy="58" r="1.2"/><circle cx="40" cy="82" r="1.2"/><circle cx="64" cy="82" r="1.2"/><circle cx="88" cy="82" r="1.2"/></g>
-<text x="48" y="114" font-size="13">甲</text>
-<path d="M136 36 l10 14 -10 14 10 14 -10 14 10 14 -10 18" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="146" y="36" width="120" height="88" fill="none" stroke="currentColor"/>
-<g stroke="currentColor" stroke-width=".7"><line x1="164" y1="46" x2="176" y2="114"/><line x1="188" y1="46" x2="200" y2="114"/><line x1="212" y1="46" x2="224" y2="114"/><line x1="236" y1="46" x2="248" y2="114"/></g>
-<text x="188" y="114" font-size="13">乙</text>
-<path d="M70 28 q20 8 40 0 t30 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>
-<path d="M128 22 l6 4 -8 2" fill="none" stroke="currentColor"/>
-<path d="M150 24 q-8 6 -4 12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/>
-<text x="78" y="16" font-size="12">热</text>
-<line x1="48" y1="148" x2="200" y2="148" stroke="currentColor" stroke-width="1.4"/>
-<path d="M196 142 l10 6 -10 6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="210" y="152" font-size="12">电 +</text>
-</svg>
-<figcaption><span class="fig-no">图 1</span>波浪虚线是热，直线是电。同一条界面，两者不必同样通过。原理示意，非实验数据。</figcaption>
-</figure>
-<h3>P05，界面上的热</h3>
-<p>固体碰在一起的地方，热不一定过得去。器件想省电、少发热，就得明白这个界面。公开题要的是能预测的理解，不是再引用一句「界面很重要」。我的笔记是计算和阅读，不是新测的热导数据。</p>
-<h3>P02，工艺留下的电学</h3>
-<p>半导体界面的电学性质，不是一块材料天生就有的数。它和怎么生长、怎么冷却、怎么退火有关。题目问的是：只给工艺历史，能不能把后来的电学性质预测出来。预测如果换一种工艺就垮，这个模型就不能算站住。</p>
-<h3>P03，又快又准</h3>
-<p>量子化学里，算得准的办法往往很慢。交换关联泛函是密度泛函理论里用来补上电子相互作用的那一块。公开题问的是：反应能、过渡态和电子转移，能否在低得多的代价下仍然算得准。若准和快只能二选一，这道题就还开着。</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 132" role="img" aria-labelledby="ac-t ac-d">
-<title id="ac-t">细而慢，与粗而快，中间是未解的问题</title>
-<desc id="ac-d">左边许多短线，标为细。右边少数长线，标为粗。中间是一个问号。没有坐标，没有数值曲线。</desc>
-<g stroke="currentColor" stroke-width="1.2">
-<line x1="28" y1="28" x2="28" y2="46"/><line x1="40" y1="24" x2="40" y2="50"/><line x1="52" y1="30" x2="52" y2="48"/><line x1="64" y1="22" x2="64" y2="52"/><line x1="76" y1="32" x2="76" y2="50"/><line x1="88" y1="26" x2="88" y2="48"/>
-</g>
-<text x="36" y="74" font-size="13">细</text>
-<text x="28" y="94" font-size="12">步多</text>
-<g stroke="currentColor" stroke-width="2.2">
-<line x1="214" y1="24" x2="214" y2="56"/>
-<line x1="238" y1="30" x2="238" y2="56"/>
-<line x1="262" y1="20" x2="262" y2="56"/>
-</g>
-<text x="224" y="74" font-size="13">粗</text>
-<text x="214" y="94" font-size="12">步少</text>
-<text x="148" y="52" font-size="22">?</text>
-<text x="132" y="112" font-size="12">能否兼得</text>
-</svg>
-<figcaption><span class="fig-no">图 2</span>左边步子多，右边步子少。问号不是一条拟合曲线。原理示意，非实验数据。</figcaption>
-</figure>
-</section>
-<section id="method">
-<h2>方法</h2>
-<p>自查有一个顺序。先把说法写下来，这是预注册。再封存，避免一边看结果一边改口。然后才评估。评估不过，就修订，或者明确搁下。</p>
-<p>已经有计算模型对不上，被搁下了。还留着的模型也没有定论。搁下的是哪一个、差了多少，这里不写。否则这一页就变成还没准备公开的结果表。</p>
-</section>
-<section id="stage">
-<h2>现在到哪</h2>
-<p>三条都还在改。工作是理论、计算和对公开文献的阅读，不是新的实验测量，也不是一份已经提交并被接受的解答。</p>
-<p>计算失败和实验失败不是一回事。一次计算对不上，只说明这个模型或这次设置站不住。它不能被写成「材料本身不行」，也不能被写成「实验已经证实」。</p>
-</section>
-<section id="limit">
-<h2>这一章不能当成什么</h2>
-<aside class="limit"><p>不能当成获奖、突破，或者某组界面、某个泛函已经胜出。题目来自公开页面。我自己的角色只是：这三条的笔记是我在写的。数值、被封存的预测和具体模型都不在这一章里。</p></aside>
-</section>
+</fieldset></div></section>
+<section id="tracks"><h2>给模型一道它没见过的题</h2>
+<p>假设两个模型都能解释第一块样品。一个只看材料的名字，另一个还看它怎么冷却。换一块冷却过程不同的样品，才有机会看出谁抓住了关键。</p></section>
+<section id="method"><h2>先写预测，再看答案</h2>
+<p>我会在打开第二份结果之前，写下两个模型各自预期会发生什么。等看到差异，再回头找哪条假设需要改。这样，即使猜错，也知道自己学到了什么。</p>
+<details id="stage"><summary>这和 DMGC 的三道题有什么关系？</summary>
+<p>P05 问界面怎样传热。P02 问能否从工艺历史预测界面的电学性质。P03 则把同样的检验思路带到量子计算里，问更快的近似能在多种化学问题上保留多少精度。</p></details></section>
+<section id="limit" class="further-reading"><h2>三道原题</h2><p><a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials ↗</a> <a href="https://discoveredmaterials.com/grand-challenges/official-rules">规则 ↗</a></p></section>
 <nav class="chapter-turn" aria-label="前后章">
 <a href="zh-metamaterials.html">← 上一章</a>
 <a href="zh-etalon.html">下一章 · ETALON →</a>

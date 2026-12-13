@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>DMGC, materials grand challenges — alienation</title>
-<meta name="description" content="Three open Discovered Materials challenges: interface heat transport, interface electrical properties, and the speed–accuracy of exchange-correlation functionals. Notes in progress, not an experiment and not a verified solution.">
-<meta property="og:title" content="DMGC, materials grand challenges — alienation">
-<meta property="og:description" content="Reading notes on three public problems. No submitted score and no new experiment.">
+<title>What happens when heat reaches a seam? — alienation</title>
+<meta name="description" content="You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?">
+<meta property="og:title" content="What happens when heat reaches a seam? — alienation">
+<meta property="og:description" content="You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+<link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">Skip to main content</a>
@@ -28,106 +29,41 @@
 <div class="book">
 <nav class="toc" aria-label="In this chapter">
 <ol>
-<li><a href="#plain">In short</a></li>
-<li><a href="#question">Question</a></li>
-<li><a href="#tracks">Three problems</a></li>
-<li><a href="#method">Method</a></li>
-<li><a href="#stage">Stage</a></li>
-<li><a href="#limit">Limits</a></li>
+<li><a href="#plain">The seam</a></li>
+<li><a href="#tracks">Prediction</a></li>
+<li><a href="#method">Testing</a></li>
+<li><a href="#limit">Problems</a></li>
 </ol>
 </nav>
-<article class="chapter">
+<article class="chapter essay">
 <div class="page-heading" data-coast="projects">
-<p class="eyebrow">CHAPTER / IN PROGRESS</p>
-<h1>DMGC, the materials challenges</h1>
-<p class="lead">Discovered Materials has published a set of long-standing materials problems and written them so that an answer can be checked. This chapter covers three of them, and the way the notes check themselves. It does not report a score.</p>
+<p class="eyebrow">DMGC / Materials</p>
+<h1>What happens when heat reaches a seam?</h1>
+<p class="lead">You know how well each of two solids conducts heat. Press them together and a new question appears. How exactly do their surfaces meet?</p>
 </div>
-<section id="plain">
-<aside class="brief" aria-label="For a reader outside the field">
-<p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>In one sentence</p>
-<p class="brief-one">When two materials meet, heat and electricity need not cross the same way, and an accurate calculation is often slow. This chapter reads three problems the public list still marks Open. It does not report a score.</p>
-<div class="brief-grid">
-<div>
-<h2>Why it matters, and what is hard</h2>
-<p>What happens at an <abbr class="term" title="The place where two materials meet">interface</abbr> often depends on how the materials were made, not on one number the material is born with. If fast and accurate cannot be had together, the problem stays open. A calculation that misses means that model did not hold.</p>
+
+<section id="plain"><div id="question"><fieldset class="compare">
+<legend>Two questions about one seam</legend>
+<input type="radio" name="seam" id="seam-0" checked>
+<label for="seam-0">Heat flow</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Two lattices meet as vibrations cross the seam."><use href="sketches.svg?v=4e7d3a24#interface"/></svg></div>
+<div><h3>A vibration arrives</h3><p>Heat the left side. Some of the vibration reaching the seam crosses it and some returns. Predicting how much heat crosses means asking how the two sides connect.</p></div>
 </div>
-<div>
-<h2>What I did</h2>
-<p>A reading of the three problems, and a check that writes the claim, seals it, evaluates it, then revises. Some models have been set aside. Which one, and by how much, is not written here.</p>
+<input type="radio" name="seam" id="seam-1">
+<label for="seam-1">Process history</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="Circles mark local environments along the seam."><use href="sketches.svg?v=4e7d3a24#process"/></svg></div>
+<div><h3>Give the same pair a different past</h3><p>Let one sample cool slowly and the other quickly. They can share a composition yet differ in the arrangement right at the seam. The material names leave out that history.</p></div>
 </div>
-</div>
-</aside>
-<div class="stat-row" aria-label="Three problems on the public list">
-<div class="stat"><b>P05</b><span>Heat at an interface. The public list marks it Open.</span></div>
-<div class="stat"><b>P02</b><span>Electrical behavior left by processing. Marked Open.</span></div>
-<div class="stat"><b>P03</b><span>Fast and accurate together. Marked Open.</span></div>
-</div>
-<p class="source-note">The numbers and the word Open come from the <a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials public list</a>. This page has no score, no error, and no prize. Those are not results of this page.</p>
-</section>
-<section id="question">
-<h2>The question</h2>
-<p>The public list calls these problems still unsolved, and posed so that an answer can be checked. The notes cover three: heat at an interface, electrical behavior left by a process history, and the speed and accuracy of an exchange-correlation functional. The list contains other problems. This chapter does not take them up.</p>
-<p class="card-links"><a href="https://discoveredmaterials.com/grand-challenges/">Public problem list</a><a href="https://discoveredmaterials.com/grand-challenges/official-rules">Rules</a></p>
-</section>
-<section id="tracks">
-<h2>Three problems</h2>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 168" role="img" aria-labelledby="if-t if-d">
-<title id="if-t">Heat and charge need not cross an interface the same way</title>
-<desc id="if-d">Two materials meet at a jagged boundary. Heat is a wavy dashed line that scatters near the boundary. Charge is a straight arrow with a plus that crosses. Schematic, not a measured heat flow or current.</desc>
-<rect x="16" y="36" width="120" height="88" fill="none" stroke="currentColor"/>
-<g fill="currentColor"><circle cx="40" cy="58" r="1.2"/><circle cx="64" cy="58" r="1.2"/><circle cx="88" cy="58" r="1.2"/><circle cx="40" cy="82" r="1.2"/><circle cx="64" cy="82" r="1.2"/><circle cx="88" cy="82" r="1.2"/></g>
-<text x="36" y="114" font-size="13">Solid A</text>
-<path d="M136 36 l10 14 -10 14 10 14 -10 14 10 14 -10 18" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="146" y="36" width="120" height="88" fill="none" stroke="currentColor"/>
-<g stroke="currentColor" stroke-width=".7"><line x1="164" y1="46" x2="176" y2="114"/><line x1="188" y1="46" x2="200" y2="114"/><line x1="212" y1="46" x2="224" y2="114"/><line x1="236" y1="46" x2="248" y2="114"/></g>
-<text x="168" y="114" font-size="13">Solid B</text>
-<path d="M70 28 q20 8 40 0 t30 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>
-<path d="M128 22 l6 4 -8 2" fill="none" stroke="currentColor"/>
-<path d="M150 24 q-8 6 -4 12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/>
-<text x="78" y="16" font-size="12">Heat</text>
-<line x1="48" y1="148" x2="200" y2="148" stroke="currentColor" stroke-width="1.4"/>
-<path d="M196 142 l10 6 -10 6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="210" y="152" font-size="12">Charge +</text>
-</svg>
-<figcaption><span class="fig-no">Figure 1</span>The wavy dash is heat. The straight line is charge. They need not cross alike. Schematic, not experimental data.</figcaption>
-</figure>
-<h3>P05, heat at an interface</h3>
-<p>Where two solids meet, heat does not always cross. A device that wants to waste less energy has to understand that boundary. The public problem asks for a prediction, not another sentence saying that interfaces matter. My notes are calculation and reading. They are not a new measured thermal conductance.</p>
-<h3>P02, electricity left by the process</h3>
-<p>The electrical behavior of a semiconductor interface is not a number the material is born with. It depends on how the interface was grown, cooled, and annealed. The problem asks whether that later behavior can be predicted from the process history alone. A model that falls over when the process changes has not held.</p>
-<h3>P03, fast and accurate</h3>
-<p>In quantum chemistry, an accurate method is often a slow one. An exchange-correlation functional is the piece of density-functional theory that stands in for how electrons interact. The public problem asks whether reaction energies, transition states, and electron transfer can stay accurate at a much lower cost. If accurate and fast remain a choice, the problem is still open.</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 132" role="img" aria-labelledby="ac-t ac-d">
-<title id="ac-t">Fine and slow, coarse and fast, and an open question between them</title>
-<desc id="ac-d">Many short strokes on the left are marked fine. A few long strokes on the right are marked coarse. A question mark sits between them. There are no axes and no numeric curve.</desc>
-<g stroke="currentColor" stroke-width="1.2"><line x1="28" y1="28" x2="28" y2="46"/><line x1="40" y1="24" x2="40" y2="50"/><line x1="52" y1="30" x2="52" y2="48"/><line x1="64" y1="22" x2="64" y2="52"/><line x1="76" y1="32" x2="76" y2="50"/><line x1="88" y1="26" x2="88" y2="48"/></g>
-<text x="36" y="74" font-size="13">Fine</text>
-<text x="24" y="94" font-size="12">Many steps</text>
-<g stroke="currentColor" stroke-width="2.2"><line x1="214" y1="24" x2="214" y2="56"/><line x1="238" y1="30" x2="238" y2="56"/><line x1="262" y1="20" x2="262" y2="56"/></g>
-<text x="220" y="74" font-size="13">Coarse</text>
-<text x="208" y="94" font-size="12">Few steps</text>
-<text x="148" y="52" font-size="22">?</text>
-<text x="118" y="116" font-size="12">Can both be had?</text>
-</svg>
-<figcaption><span class="fig-no">Figure 2</span>More strokes on the left, fewer on the right. The question mark is not a fitted curve. Schematic, not experimental data.</figcaption>
-</figure>
-</section>
-<section id="method">
-<h2>Method</h2>
-<p>The check has an order. Write the claim first. That is the preregistration. Seal it, so the wording cannot be edited while looking at the outcome. Only then evaluate. If the evaluation fails, revise the claim, or set it aside in so many words.</p>
-<p>Some computed models have already failed to match and have been set aside. The ones still in play are not settled. Which model, and by how much, is not written here. That would turn this page into a results table that is not ready to be public.</p>
-</section>
-<section id="stage">
-<h2>Where it is</h2>
-<p>All three problems are still being revised. The work is theory, calculation, and reading of the public literature. It is not a new measurement, and it is not a solution that has been submitted and accepted.</p>
-<p>A failed calculation and a failed experiment are different. A calculation that does not match means that model, or that setup, did not hold. It is not evidence that the material itself cannot work, and it is not an experimental confirmation.</p>
-</section>
-<section id="limit">
-<h2>What this chapter is not</h2>
-<aside class="limit"><p>It is not a prize, a breakthrough, or a winning interface or functional. The problems come from a public page. My part is only this: the notes on these three are mine. Numbers, sealed predictions, and the specific models stay out of the chapter.</p></aside>
-</section>
+</fieldset></div></section>
+<section id="tracks"><h2>Give the model a new case</h2>
+<p>Suppose two models explain the first sample equally well. One uses the material names. The other also uses the cooling history. A second sample with a different history could tell their predictions apart.</p></section>
+<section id="method"><h2>Write down the prediction first</h2>
+<p>Before opening the second result I write down what each model expects. If the prediction fails, I can go back to the specific assumption that led me there.</p>
+<details id="stage"><summary>How does this connect to DMGC?</summary>
+<p>P05 asks about heat transport across an interface. P02 asks how process history predicts electrical properties. P03 tests how well a faster approximation preserves accuracy across different quantum chemistry problems.</p></details></section>
+<section id="limit" class="further-reading"><h2>The original problems</h2><p><a href="https://discoveredmaterials.com/grand-challenges/">Discovered Materials ↗</a> <a href="https://discoveredmaterials.com/grand-challenges/official-rules">Rules ↗</a></p></section>
 <nav class="chapter-turn" aria-label="Chapters">
 <a href="en-metamaterials.html">← Previous</a>
 <a href="en-etalon.html">Next · ETALON →</a>

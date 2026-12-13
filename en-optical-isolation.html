@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>What Currency Buys Bandwidth for an Optical One-Way Street? — alienation</title>
-  <meta name="description" content="An interactive essay with live wave-propagation and spectrum labs exploring optical isolator bandwidth limits, the A* threshold, loss-port delay, and the 1/ξ² vs 1/ξ loss floor.">
-  <meta property="og:title" content="What Currency Buys Bandwidth for an Optical One-Way Street? — alienation">
-  <meta property="og:description" content="Live wave animation, interactive spectrum, and colocated loss landscape for nonreciprocal optical isolators.">
+  <title>Can light travel down a one-way street? — alienation</title>
+  <meta name="description" content="Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?">
+  <meta property="og:title" content="Can light travel down a one-way street? — alienation">
+  <meta property="og:description" content="Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?">
   <meta property="og:type" content="article">
   <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+  <link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">Skip to main content</a>
@@ -36,92 +37,45 @@
       <div class="book">
         <nav class="toc" aria-label="Table of contents">
           <ol>
-            <li><a href="#plain">Core idea</a></li>
-            <li><a href="#currency">The currency</a></li>
-            <li><a href="#regimes">Lab 1 · Waves &amp; spectrum</a></li>
-            <li><a href="#delay-insight">Loss-port delay</a></li>
-            <li><a href="#loss-floor">Lab 2 · Loss floor</a></li>
-            <li><a href="#takeaways">Takeaways</a></li>
-            <li><a href="#limit">Scope</a></li>
-          </ol>
-        </nav>
+<li><a href="#plain">Reflections</a></li>
+<li><a href="#regimes">One ring or five</a></li>
+<li><a href="#loss-floor">Loss</a></li>
+<li><a href="#takeaways">One more test</a></li>
+</ol>
+</nav>
+<article class="chapter essay">
+<div class="page-heading" data-coast="reports">
+<p class="eyebrow">Optics / Interactive</p>
+<h1>Can light travel down a one-way street?</h1>
+<p class="lead">Shine a laser at a pane of glass and a little light comes straight back. Can we keep the way out clear and give the reflection a different exit?</p>
+</div>
 
-        <article class="chapter">
-          <div class="page-heading" data-coast="reports">
-            <p class="eyebrow">ESSAY · 26 NOV 2026 · INTERACTIVE TECHNICAL NOTE</p>
-            <h1>What Currency Buys Bandwidth for an Optical One-Way Street?</h1>
-            <p class="lead">On-chip lasers have zero patience for back-reflections. Ordinary optics, meanwhile, insists on reciprocity — whatever goes forward can come right back. Building a broadband one-way street without bulky magnets turns out to be a surprisingly sharp accounting problem.</p>
-          </div>
-
-          <section id="plain">
-            <aside class="brief" aria-label="In one minute">
-              <p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>In one minute</p>
-              <p class="brief-one">Nonreciprocal bandwidth can only be bought with two currencies: <strong>mode count N</strong> in the lumped recirculating regime, or <strong>single-pass action crossing a threshold A*</strong> in the distributed regime. Once you cross A*, <strong>dispersion and colocated loss</strong> take over.</p>
-              <div class="brief-grid">
-                <div>
-                  <h2>Why it matters</h2>
-                  <p>Ordinary optics obeys <abbr class="term" title="Light travels from A to B with the exact same efficiency as from B back to A">reciprocity</abbr>. Breaking symmetry across a wide band without bulky magnets starts with knowing which tax physics is actually charging.</p>
-                </div>
-                <div>
-                  <h2>What is inside</h2>
-                  <p>Skip the tedious derivations — explore a <strong>live animated wave &amp; spectrum lab</strong> and an <strong>interactive loss-floor landscape</strong> to build immediate physical intuition.</p>
-                </div>
-              </div>
-            </aside>
-
-            <div class="stat-row" aria-label="Three core scaling anchors">
-              <div class="stat">
-                <b>B ≤ c* · N · Ω</b>
-                <span>Lumped recirculating ceiling: bandwidth scales with mode count N times TR-odd frequency Ω (ideal c* = 2).</span>
-              </div>
-              <div class="stat">
-                <b>A ≥ A*</b>
-                <span>Above the single-pass threshold, nonreciprocity stops capping bandwidth; dispersion and loss take over.</span>
-              </div>
-              <div class="stat">
-                <b>0.888 / ξ² dB</b>
-                <span>Universal insertion-loss floor at 20 dB isolation — compared to 3.19 / ξ dB for a symmetric MZI.</span>
-              </div>
-            </div>
-          </section>
-
-          <section id="currency">
-            <h2>1. The real currency is frequency-wise Ω × dwell time</h2>
-            <p>A common intuition is that broadband nonreciprocity is capped by total spectral weight. Exact accounting reveals something sharper: at each frequency ω, the separation Φ(ω) between the scattering matrix S and its transpose Sᵀ is bounded by the <strong>time-reversal-odd frequency Ω multiplied by the active dwell time trQₐ</strong>.</p>
-
-            <div class="insight-card">
-              <h3>An intuitive mental model: earning a phase split</h3>
-              <p>Picture forward and backward pulses racing in opposite directions along an active track: <strong>Ω is the differential rate</strong>, and <strong>trQₐ is how long light stays inside</strong>. When a single pass is too short (A &lt; A*), light must <strong>loop inside a resonator</strong> to accumulate enough split — immediately trading away bandwidth.</p>
-            </div>
-
-            <p>That hard threshold <strong>A*</strong> splits linear nonreciprocal isolators into two distinct worlds:</p>
-            <ul>
-              <li><strong>Lumped / recirculating regime (A &lt; A*)</strong>: one pass is not enough, so light recirculates. Bandwidth is bought strictly with <strong>mode count N</strong> via <code>B ≤ c* · N · Ω</code>.</li>
-              <li><strong>Single-pass / distributed regime (A ≥ A*)</strong>: one pass earns the full split. Nonreciprocal physics stops capping bandwidth; instead, <strong>nonreciprocal dispersion, reciprocal dispersion, and colocated loss</strong> dominate.</li>
-            </ul>
-          </section>
-
-          <section id="regimes">
-            <h2>2. Live Lab 1: Watch light cross the A* threshold</h2>
-            <p>Below, <strong>cerulean pulses</strong> show forward light and <strong>warm coral pulses</strong> show unwanted back-reflections. Switch presets or drag the sliders to watch the resonator array and the <strong>live S₂₁ / S₁₂ spectrum</strong> respond in real time.</p>
-
-            <figure class="interactive-lab" id="lab-regime">
+<section id="plain">
+<p id="currency">Imagine two beams crossing the same material in opposite directions. If each pass builds only a tiny phase difference, a ring gives them more passes to accumulate it.</p>
+<p><strong>A ring is picky about wavelength.</strong> When a crest returns in step with the next crest, the wave builds up. Shift the wavelength a little and the crests start missing each other.</p>
+</section>
+<section id="regimes">
+<h2>What changes with more rings?</h2>
+<p>Start with one ring. Notice the width of the pale blue band, then select five rings. Nearby resonances can cover a wider band together.</p>
+<figure class="interactive-lab" id="lab-regime">
               <div class="lab-header">
-                <p class="lab-title">Live Wave &amp; Spectrum Simulator · Lumped vs. Distributed</p>
+                <p class="lab-title">Give light more time</p>
                 <span class="lab-badge" id="regime-badge">Lumped · A &lt; A*</span>
               </div>
 
               <div class="lab-tabs" role="group" aria-label="Device presets">
-                <button class="lab-tab" type="button" data-preset="cavity" aria-pressed="true">Single ring (narrowband)</button>
-                <button class="lab-tab" type="button" data-preset="delay" aria-pressed="false">5-ring coupled array (N=5)</button>
-                <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">Distributed pass (A &gt; A*)</button>
+                <button class="lab-tab" type="button" data-preset="cavity" aria-pressed="true">One ring</button>
+                <button class="lab-tab" type="button" data-preset="delay" aria-pressed="false">Five rings</button>
+                <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">Single pass</button>
               </div>
 
               <button type="button" class="lab-motion" data-play="Play simulation" data-stop="Pause simulation" hidden></button>
+              <p class="observation" aria-live="polite" id="observation"></p>
               <div class="lab-stage">
                 <canvas id="regime-canvas" width="760" height="340" aria-label="Live animation of forward and backward optical pulses and real-time spectrum"></canvas>
               </div>
 
+              <details class="parameters"><summary>Adjust settings and inspect values</summary>
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>Active regime</span>
@@ -156,29 +110,19 @@
                 </div>
               </div>
 
-              <figcaption><span class="fig-no">Lab 1</span>Top: animated optical pulse propagation through coupled rings or a traveling-wave strip. Bottom: live transmission <code>|S₂₁|²</code> (blue) and leakage <code>|S₁₂|²</code> (coral dashed), with the shaded passband marking usable isolation bandwidth (tight constant <code>c* = π / arccos(IX⁻¹/²)</code>; distributed roll-off schematic).</figcaption>
+              </details>
+              <figcaption>In the lower sketch, blue shows forward transmission and dashed orange shows returning light. The shaded band meets the isolation target.</figcaption>
             </figure>
-          </section>
-
-          <section id="delay-insight">
-            <h2>3. A counter-intuitive lever: give the loss port delay</h2>
-            <p>In a lumped isolator, it feels natural to dump rejected backward power into an instantaneous absorber. Yet exact network analysis shows the opposite:</p>
-            <ul>
-              <li>For every <strong>FIR network with a zero-delay loss port</strong> (even without port symmetry), per-mode bandwidth cannot surpass the flat two-stage bound <code>c_flat</code>.</li>
-              <li>To surpass <code>c_flat</code>, <strong>the loss port itself must carry delay</strong> — routing rejected backward power through a delayed auxiliary path frees phase budget for flatter forward transmission.</li>
-            </ul>
-            <p>That also explains why simply cascading single-mode magneto-optic rings hits a hard <code>2Ω</code> wall: approaching the ceiling calls for <strong>multimode delay lines paired with delayed loss paths</strong>, not endlessly cranking up one cavity’s Q-factor.</p>
-          </section>
-
-          <section id="loss-floor">
-            <h2>4. The unavoidable tax: 1/ξ² vs. 1/ξ under colocated loss</h2>
-            <p>Even above A* with flat dispersion, real nonreciprocal media carry <strong>colocated optical loss</strong>. Let <strong>ξ</strong> denote the ratio of nonreciprocal strength to loss. Every passive linear device obeys one universal inequality:</p>
-            <p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
-            <p>At 20 dB isolation, this sets an absolute floor of <strong>0.888 / ξ² dB</strong>, while a symmetric Mach–Zehnder interferometer (MZI) decays only linearly as <strong>3.19 / ξ dB</strong>. Hover directly across the chart below (or drag the sliders) to feel how much laser power architecture alone can save.</p>
-
-            <figure class="interactive-lab" id="lab-loss">
+<p>Now try a single pass. If one trip produces enough separation, the design can dispense with repeated trips. The next question is how much light the material absorbs along the way.</p>
+<details id="delay-insight"><summary>What do the threshold and delay mean?</summary>
+<p>Here A measures the action accumulated in a single pass. A* is the threshold for the target. Below it, resonance buys time. Alongside the mode count N, a designer can vary the delay on the loss path to change how waves combine across frequencies.</p></details>
+</section>
+<section id="loss-floor">
+<h2>What does the forward beam lose?</h2>
+<p>Keep the isolation target fixed and drag the material quality slider. The bars compare a symmetric design with the best transmission allowed by the bound for that same material.</p>
+<figure class="interactive-lab" id="lab-loss">
               <div class="lab-header">
-                <p class="lab-title">Colocated Loss Floor &amp; Power Survival · Universal 1/ξ² vs. MZI 1/ξ</p>
+                <p class="lab-title">How much light gets through?</p>
                 <span class="lab-badge" id="loss-badge">20 dB isolation · Hover chart to probe</span>
               </div>
 
@@ -222,20 +166,21 @@
               <div class="power-compare">
                 <div>
                   <div class="power-item-head">
-                    <span>Optimal topology power survival (1/ξ²)</span>
+                    <span>Power at the model limit</span>
                     <strong id="pw-uni-label">99.2%</strong>
                   </div>
                   <div class="power-track"><div class="power-fill" id="pw-uni-bar" style="width:99.2%"></div></div>
                 </div>
                 <div>
                   <div class="power-item-head">
-                    <span>Symmetric MZI power survival (1/ξ)</span>
+                    <span>Power in a symmetric design</span>
                     <strong id="pw-mzi-label">86.3%</strong>
                   </div>
                   <div class="power-track"><div class="power-fill is-muted" id="pw-mzi-bar" style="width:86.3%"></div></div>
                 </div>
               </div>
 
+              <details class="parameters"><summary>Inspect the loss values</summary>
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>Universal min. IL</span>
@@ -255,6 +200,7 @@
                 </div>
               </div>
 
+              </details>
               <div class="lab-controls">
                 <div class="lab-control">
                   <label for="sl-xi">Material quality factor ξ <output id="out-xi">5.0</output></label>
@@ -266,27 +212,17 @@
                 </div>
               </div>
 
-              <figcaption><span class="fig-no">Lab 2</span>The blue curve solves the exact passive scattering inequality live in your browser; the shaded band between coral and blue shows insertion loss reclaimed purely by moving away from symmetric-dwell MZI architectures.</figcaption>
+              <figcaption>Blue marks the lower bound in the model. Orange shows loss in a symmetric design. A wide gap gives a reason to investigate other designs.</figcaption>
             </figure>
-          </section>
-
-          <section id="takeaways">
-            <h2>5. Three lessons beyond photonics</h2>
-            <ol>
-              <li><strong>Identify the true currency before tuning parameters</strong>: Knowing whether you sit below or above A* immediately tells you whether to buy more modes or switch paradigms.</li>
-              <li><strong>Boundary ports are hidden design degrees of freedom</strong>: Treating the loss port as a delayed auxiliary channel — not an instantaneous dump — unlocks bandwidth beyond <code>c_flat</code>.</li>
-              <li><strong>Architecture can rewrite the scaling law itself (1/ξ → 1/ξ²)</strong>: Breaking a symmetric-dwell assumption can cut loss by an order of magnitude without waiting for a 10× better material.</li>
-            </ol>
-          </section>
-
-          <section id="limit">
-            <h2>Scope and notes</h2>
-            <aside class="limit">
-              <p>This is an interactive technical essay distilled from ongoing nonreciprocal wave-control research — not a peer-reviewed journal paper, and it omits unpublished candidate recipes or fabricated device claims. Lab 1’s wave animation and distributed roll-off illustrate the mechanism; Lab 2’s universal curve is computed live from the passive scattering inequality.</p>
-            </aside>
-          </section>
-
-          <nav class="chapter-turn" aria-label="Related pages">
+<details><summary>Model and equation</summary>
+<p>In this passive linear model, ξ compares nonreciprocal coupling with loss in the same region. Forward and reverse transmission amplitudes obey</p>
+<p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
+<p>The blue curve follows from this inequality. At fixed isolation and large ξ, the bound falls as 1/ξ² while loss in the symmetric interferometer falls as 1/ξ.</p></details>
+</section>
+<section id="takeaways"><h2>Change just one thing</h2>
+<p id="limit">Return to the first experiment. Select one ring, open the settings and raise only the mode count. Watch the band, then raise the isolation target. How much bandwidth would you trade to let less light return?</p>
+<p><a href="#regimes">Back to the first experiment ↑</a></p></section>
+<nav class="chapter-turn" aria-label="Related pages">
             <a href="en-metamaterials.html">← Metamaterials overview</a>
             <a href="en-reports.html">All reports →</a>
           </nav>
@@ -330,7 +266,7 @@
 
     const presets = {
       cavity: { a: 0.35, n: 1, ix: 20 },
-      delay: { a: 0.68, n: 5, ix: 20 },
+      delay: { a: 0.35, n: 5, ix: 20 },
       dist: { a: 1.40, n: 4, ix: 20 }
     };
 
@@ -347,11 +283,15 @@
       const bwNorm = cStar * n;
       const isDist = a >= 1.0;
 
+      document.getElementById('observation').textContent = isDist
+        ? 'One pass is enough. Absorption and differences in speed across wavelengths now matter.'
+        : n === 1 ? 'One ring favors a narrow band. Compare the pale blue strip below with the five-ring setting.'
+        : 'With ' + n + ' modes, the shaded band in this model is ' + n + ' times as wide as for one mode at the same target.';
       rdC.textContent = cStar.toFixed(2);
       if (isDist) {
         badge.textContent = 'Distributed · A ≥ A*';
         rdRegime.textContent = 'Single-pass distributed';
-        rdBW.textContent = 'NR ceiling lifted';
+        rdBW.textContent = 'Limited by dispersion and loss';
         rdBot.textContent = 'Dispersion + loss';
       } else {
         badge.textContent = 'Lumped · A < A*';
@@ -364,6 +304,7 @@
     function drawLab1() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = 760, H = 340;
+      const compact = canvas.clientWidth < 590;
       if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
         canvas.width = W * dpr;
         canvas.height = H * dpr;
@@ -371,6 +312,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const accent = cssVar('--accent') || '#1b5e82';
+      const ink = cssVar('--ink') || '#0f2030';
       const muted = cssVar('--muted') || '#4b6174';
       const subtle = cssVar('--subtle') || '#73889b';
       const line = cssVar('--line') || '#dde6ee';
@@ -391,11 +333,11 @@
 
       ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillStyle = subtle;
-      ctx.fillText('LIVE WAVE PROPAGATION', 16, 20);
+      if (!compact) ctx.fillText('LIVE WAVE PROPAGATION', 16, 20);
       ctx.fillStyle = accent;
-      ctx.fillText('● Forward S₂₁ (pass)', W - 292, 20);
+      if (!compact) ctx.fillText('● Forward S₂₁ (pass)', W - 292, 20);
       ctx.fillStyle = coral;
-      ctx.fillText('● Backward S₁₂ (blocked)', W - 154, 20);
+      if (!compact) ctx.fillText('● Backward S₁₂ (blocked)', W - 154, 20);
 
       const busY = 114, leftX = 36, rightX = W - 36, midX = W / 2;
       const isDist = state.a >= 1.0;
@@ -449,7 +391,7 @@
         ctx.font = '500 11.5px -apple-system, sans-serif';
         ctx.fillStyle = muted;
         ctx.textAlign = 'center';
-        ctx.fillText(
+        if (!compact) ctx.fillText(
           n === 1
             ? 'Single resonator: light loops to build phase split, capping bandwidth near 2Ω'
             : `N = ${n} coupled rings: adding modes widens the flat isolation passband linearly`,
@@ -488,10 +430,10 @@
         ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.fillStyle = accent;
         ctx.textAlign = 'center';
-        ctx.fillText(`SINGLE-PASS TRAVELING-WAVE REGION (A / A* = ${state.a.toFixed(2)})`, midX, busY - 34);
+        if (!compact) ctx.fillText(`SINGLE-PASS TRAVELING-WAVE REGION (A / A* = ${state.a.toFixed(2)})`, midX, busY - 34);
         ctx.font = '500 11.5px -apple-system, sans-serif';
         ctx.fillStyle = muted;
-        ctx.fillText('One pass suffices: no resonator looping needed; dispersion and loss take over', midX, 152);
+        if (!compact) ctx.fillText('One pass suffices: no resonator looping needed; dispersion and loss take over', midX, 152);
         ctx.textAlign = 'left';
       }
 
@@ -561,7 +503,7 @@
         ctx.setLineDash([]);
         ctx.fillStyle = subtle;
         ctx.textAlign = 'right';
-        ctx.fillText(db + ' dB', px0 - 8, y + 3.5);
+        if (!compact) ctx.fillText(db + ' dB', px0 - 8, y + 3.5);
       });
       ctx.textAlign = 'left';
 
@@ -576,7 +518,7 @@
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
       ctx.fillStyle = coral;
-      ctx.fillText(`Isolation target -${state.ixDb} dB`, px0 + 8, ixY - 5);
+      if (!compact) ctx.fillText(`Isolation target -${state.ixDb} dB`, px0 + 8, ixY - 5);
 
       const ixLin = Math.pow(10, state.ixDb / 10);
       const cStar = Math.PI / Math.acos(1 / Math.sqrt(ixLin));
@@ -592,7 +534,7 @@
       ctx.fillStyle = accent;
       ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(
+      if (!compact) ctx.fillText(
         isDist ? 'Open distributed passband (dispersion/loss limited)' : `Usable isolation band B ≈ ${bwOmega.toFixed(1)} Ω`,
         (bxL + bxR) / 2, py0 - 8
       );
@@ -631,8 +573,22 @@
       ctx.font = '500 10.5px -apple-system, sans-serif';
       ctx.fillStyle = subtle;
       ctx.textAlign = 'center';
-      ctx.fillText('Normalized frequency detuning (ω − ω₀) / Ω', (px0 + px1) / 2, spTop + spH - 8);
+      if (!compact) ctx.fillText('Normalized frequency detuning (ω − ω₀) / Ω', (px0 + px1) / 2, spTop + spH - 8);
       ctx.textAlign = 'left';
+      if (compact) {
+        // The caption and settings carry the detailed readouts at phone widths.
+        ctx.font = '600 25px -apple-system, sans-serif';
+        ctx.fillStyle = accent;
+        ctx.fillText('Forward →', 22, 34);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = coral;
+        ctx.fillText('← Return', W - 22, 34);
+        ctx.fillStyle = ink;
+        ctx.fillText('Frequency →', W - 24, H - 6);
+        ctx.textAlign = 'center';
+        ctx.fillText(isDist ? 'Single pass' : 'Isolation band', (bxL + bxR) / 2, spTop + 23);
+        ctx.textAlign = 'left';
+      }
     }
 
     function applyControls() {
@@ -667,6 +623,7 @@
       state.t += dt;
       drawLab1();
     });
+    new ResizeObserver(drawLab1).observe(canvas);
     new MutationObserver(drawLab1).observe(document.documentElement, {
       attributes: true, attributeFilter: ['data-theme']
     });

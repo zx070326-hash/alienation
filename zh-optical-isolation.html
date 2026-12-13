@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>光的单行道，究竟要用什么「货币」来买带宽？ — alienation</title>
-  <meta name="description" content="一篇带实时动画物理实验的技术随笔：线性非互易光隔离器的带宽极限、A* 阈值划分的两种机制，以及共址损耗下 1/ξ² 与 1/ξ 的结构分野。">
-  <meta property="og:title" content="光的单行道，究竟要用什么「货币」来买带宽？ — alienation">
-  <meta property="og:description" content="用实时波动动画与交互式频谱实验，直观拆解非互易光隔离器的带宽货币、阈值相变与共址损耗地板。">
+  <title>能让光只走单行道吗？ — alienation</title>
+  <meta name="description" content="激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？">
+  <meta property="og:title" content="能让光只走单行道吗？ — alienation">
+  <meta property="og:description" content="激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？">
   <meta property="og:type" content="article">
   <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
   <script src="assets-theme.js"></script>
-  <link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+  <link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
   <a class="skip" href="#main">跳转到主要内容</a>
@@ -36,93 +37,45 @@
       <div class="book">
         <nav class="toc" aria-label="本文目录">
           <ol>
-            <li><a href="#plain">核心结论</a></li>
-            <li><a href="#currency">带宽的货币</a></li>
-            <li><a href="#regimes">实验一 · 波动与频谱</a></li>
-            <li><a href="#delay-insight">损耗口延迟</a></li>
-            <li><a href="#loss-floor">实验二 · 损耗地板</a></li>
-            <li><a href="#takeaways">工程启发</a></li>
-            <li><a href="#limit">说明</a></li>
-          </ol>
-        </nav>
+<li><a href="#plain">回光</a></li>
+<li><a href="#regimes">单环与五环</a></li>
+<li><a href="#loss-floor">损耗</a></li>
+<li><a href="#takeaways">再试一次</a></li>
+</ol>
+</nav>
+<article class="chapter essay">
+<div class="page-heading" data-coast="reports">
+<p class="eyebrow">光学 / 交互实验</p>
+<h1>能让光只走单行道吗？</h1>
+<p class="lead">激光打在一块玻璃上，一部分光会原路返回。能不能让去程的光照常通过，给回来的光另找一个出口？</p>
+</div>
 
-        <article class="chapter">
-          <div class="page-heading" data-coast="reports">
-            <p class="eyebrow">ESSAY · 2026-11-26 · 交互式技术笔记</p>
-            <h1>光的单行道，究竟要用什么「货币」来买带宽？</h1>
-            <p class="lead">激光器对反射回来的光向来毫无耐心。可常规光学偏偏恪守互易性——去路畅通，来路同样畅通。不靠笨重磁铁给光修一条宽带单行道，物理到底在收哪一笔税？</p>
-          </div>
-
-          <section id="plain">
-            <aside class="brief" aria-label="一句话看懂">
-              <p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>一句话看懂</p>
-              <p class="brief-one">非互易光隔离器的带宽只能用两种「货币」去买：在集总区靠<strong>更多模式（模数 N）</strong>线性换带宽，或者让<strong>单程作用量跨过阈值 A*</strong>直接跳出非互易瓶颈；跨过去之后，真正接管天花板的是<strong>色散与共址损耗</strong>。</p>
-              <div class="brief-grid">
-                <div>
-                  <h2>为什么值得停下来看</h2>
-                  <p>常规光学服从<abbr class="term" title="光从 A 传到 B 的效率，与从 B 传回 A 完全相同">互易性</abbr>——你看得见镜子里的我，我就看得见你。想要打破对称又不牺牲带宽与透射率，必须先算清楚物理到底在收哪一笔税。</p>
-                </div>
-                <div>
-                  <h2>这篇笔记怎么读</h2>
-                  <p>跳过繁琐推导，直接用<strong>实时波动动画 + 动态频谱</strong>和<strong>可拖动损耗边界图</strong>，把「逐频货币」「阈值相变」「损耗口延迟」和「1/ξ² 地板」直观摆在眼前。</p>
-                </div>
-              </div>
-            </aside>
-
-            <div class="stat-row" aria-label="三个核心物理标度">
-              <div class="stat">
-                <b>B ≤ c* · N · Ω</b>
-                <span>集总再循环区上限：带宽由模数 N 与材料 TR-奇频率 Ω 共同封顶（理想常数 c* = 2）。</span>
-              </div>
-              <div class="stat">
-                <b>A ≥ A*</b>
-                <span>跨过单程作用量阈值后，非互易本身不再卡带宽，瓶颈移交给色散与共址损耗。</span>
-              </div>
-              <div class="stat">
-                <b>0.888 / ξ² dB</b>
-                <span>20 dB 隔离度下的普适插损地板——而对称干涉仪（MZI）只落在 3.19 / ξ dB。</span>
-              </div>
-            </div>
-          </section>
-
-          <section id="currency">
-            <h2>1. 打破对称的真正「货币」，不是谱权重</h2>
-            <p>直觉很容易把人带偏：既然光隔离需要把正向和反向拉开差异，那只要材料里有足够大的总色散或谱权重，带宽是不是就能无限拉宽？</p>
-            <p>仔细算账后会发现，物理认的不是笼统的谱权重，而是<strong>逐频的时间反演奇频率 Ω 乘以光在活性区里的驻留时间 trQₐ</strong>。在每一个频率 ω 上，正向与反向散射之间能转开的角度 Φ(ω)，都受制于光在非互易活性区里的累积作用量。</p>
-
-            <div class="insight-card">
-              <h3>一个直觉类比：给对向行驶的两束光「攒时差」</h3>
-              <p>把正向光和反向光想成在赛道上对向行驶的两辆车：材料给的 <strong>Ω 是差速</strong>，驻留时间 <strong>trQₐ 是待在赛道上的时长</strong>。如果单程太短（A &lt; A*），跑一趟拉不开足够差距，就只能靠<strong>绕圈再循环（谐振腔）</strong>硬凑时间——可一旦绕圈，谐振峰变尖，带宽立刻缩水。</p>
-            </div>
-
-            <p>因此，整个线性非互易器件空间被一道硬阈值 <strong>A*</strong> 切成了两个截然不同的世界：</p>
-            <ul>
-              <li><strong>集总 / 再循环区（A &lt; A*）</strong>：单趟不够，必须绕圈。此时拓宽带宽的唯一硬通货是<strong>模数 N</strong>（多级耦合微环或延迟线），严格服从 <code>B ≤ c* · N · Ω</code>。</li>
-              <li><strong>单程 / 分布式区（A ≥ A*）</strong>：单趟就足以彻底拉开正向与反向。从此非互易物理不再封顶带宽，真正卡脖子的是<strong>非互易色散、互易色散和共址损耗</strong>。</li>
-            </ul>
-          </section>
-
-          <section id="regimes">
-            <h2>2. 实时实验一：看光波如何跨过 A* 阈值</h2>
-            <p>在下面的实时模拟器里，<strong>青蓝色光脉冲</strong>代表正向入射光，<strong>暖珊瑚色脉冲</strong>代表需要拦截的反向回光。切换顶部预设或拖动滑块，直接观察微环阵列的波动行为，以及下方 <strong>S₂₁ / S₁₂ 实时频谱</strong>里可用隔离带宽如何变化。</p>
-
-            <figure class="interactive-lab" id="lab-regime">
+<section id="plain">
+<p id="currency">想象两束光沿相反方向穿过同一段材料。假如它们每走一步只能积累一点点相位差，让它们在一个环里多走几圈，就有时间把这点差别放大。</p>
+<p><strong>环会挑选波长。</strong> 一圈回来，波峰刚好和下一次的波峰碰上，光才能一圈圈加强。波长偏一点，波峰就错开了。</p>
+</section>
+<section id="regimes">
+<h2>多放几个环，会发生什么？</h2>
+<p>先点「单环」，记住下图浅蓝色带的宽度，再点「五环」。相邻的共振可以覆盖更宽的波段。</p>
+<figure class="interactive-lab" id="lab-regime">
               <div class="lab-header">
-                <p class="lab-title">实时波动与频谱模拟器 · 集总再循环 vs 单程分布式</p>
+                <p class="lab-title">让光多绕几圈</p>
                 <span class="lab-badge" id="regime-badge">集总再循环区 · A &lt; A*</span>
               </div>
 
               <div class="lab-tabs" role="group" aria-label="典型器件预设">
-                <button class="lab-tab" type="button" data-preset="cavity" aria-pressed="true">单谐振微环（窄带）</button>
-                <button class="lab-tab" type="button" data-preset="delay" aria-pressed="false">五环多模耦合（N=5）</button>
-                <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">跨过 A* 单程分布式</button>
+                <button class="lab-tab" type="button" data-preset="cavity" aria-pressed="true">单环</button>
+                <button class="lab-tab" type="button" data-preset="delay" aria-pressed="false">五环</button>
+                <button class="lab-tab" type="button" data-preset="dist" aria-pressed="false">单程</button>
               </div>
 
               <button type="button" class="lab-motion" data-play="播放模拟" data-stop="暂停模拟" hidden></button>
+              <p class="observation" aria-live="polite" id="observation"></p>
               <div class="lab-stage">
                 <canvas id="regime-canvas" width="760" height="340" aria-label="实时动画：正向与反向光脉冲通过光隔离器及实时频谱响应"></canvas>
               </div>
 
+              <details class="parameters"><summary>调节参数与查看读数</summary>
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>当前工作区</span>
@@ -157,31 +110,20 @@
                 </div>
               </div>
 
-              <figcaption><span class="fig-no">实验 1</span>上方为波导与谐振微环 / 行波区的实时光场示意；下方为对应归一化频谱：蓝色实线为正向透射 <code>|S₂₁|²</code>，珊瑚色虚线为反向泄漏 <code>|S₁₂|²</code>，浅蓝阴影区即满足目标隔离度的有效工作带宽（紧常数 <code>c* = π / arccos(IX⁻¹/²)</code>，分布区色散滚降为示意）。</figcaption>
+              </details>
+              <figcaption>看下方的频谱示意。蓝线是正向透射，橙色虚线是回光。浅蓝色带标出满足隔离要求的波段。</figcaption>
             </figure>
-          </section>
-
-          <section id="delay-insight">
-            <h2>3. 一个反直觉的杠杆：想超车，得给「损耗口」加延迟</h2>
-            <p>在集总区做设计，人们通常觉得负责吸掉反向光的损耗口越瞬时越好——反向光一过来就地消失，别添乱。但严格的线性网络定理给出了相反的结论：</p>
-            <ul>
-              <li>对于一切<strong>损耗口无延迟的 FIR 网络</strong>（哪怕不要求端口对称），每模带宽常数被严格锁死在平坦两级上限 <code>c_flat</code> 以内。</li>
-              <li>想突破 <code>c_flat</code>，<strong>损耗口本身就必须带有延迟</strong>——把被拦下的反向能量先送进带延迟的辅助通路「错峰耗散」，才能把宝贵的相位预算留给主通路的宽带平坦度。</li>
-            </ul>
-            <p>这也解释了为什么把单模磁光环简单串联往往死死撞在 <code>2Ω</code> 的墙上：真正逼近上限的，是用<strong>多模延迟线 + 带延迟损耗路径</strong>编织出的网络拓扑，而不是盲目拉高单个腔的 Q 值。</p>
-          </section>
-
-          <section id="loss-floor">
-            <h2>4. 逃不掉的税：共址损耗下 1/ξ² 与 1/ξ 的鸿沟</h2>
-            <p>即便单程作用量跨过了 A*、色散也压平了，真实材料里还有最后一位铁面裁判——<strong>共址损耗</strong>。几乎所有打破时间反演对称的真实机制，在给出非互易耦合的同时都会伴随吸收。</p>
-            <p>用无量纲品质因子 <strong>ξ</strong> 衡量「非互易强度 / 伴随损耗」。无论微纳结构设计得多精巧，任意无源线性器件都绕不开这条普适不等式：</p>
-            <p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
-            <p>在 20 dB 隔离度下，它给出了按 <strong>0.888 / ξ² dB</strong> 衰减的绝对插损地板；而最常见的对称驻留干涉仪（MZI），插损却只能按 <strong>3.19 / ξ dB</strong> 缓慢下降。把鼠标悬停在下图曲线上左右滑动（或拖动滑块），直接看<strong>结构本身就能省下多少激光功率</strong>。</p>
-
-            <figure class="interactive-lab" id="lab-loss">
+<p>再试「单程」。如果光穿过一次就能积累足够的差别，设计就多了一种选择。接下来要问的是，在这段路上，有多少光被材料吸收了？</p>
+<details id="delay-insight"><summary>图里的阈值和延迟是什么意思？</summary>
+<p>模型用 A 表示光单程积累的作用量，A* 是达到目标所需的门槛。低于它时，共振可以增加驻留时间。除了增加模式数 N，还可以改变回光进入损耗通路的时刻，让不同路径上的波在不同频率下配合。</p></details>
+</section>
+<section id="loss-floor">
+<h2>拦住回光，去程还剩多少光？</h2>
+<p>固定隔离要求，拖动材料品质因子。两条色带分别画出对称结构能保留的光功率，以及模型允许的上限。换一种结构，还有多少改进空间？</p>
+<figure class="interactive-lab" id="lab-loss">
               <div class="lab-header">
-                <p class="lab-title">共址损耗边界与激光透射留存 · 普适地板 1/ξ² vs 对称 MZI 1/ξ</p>
-                <span class="lab-badge" id="loss-badge">20 dB 隔离度 · 鼠标可在图上滑动探测</span>
+                <p class="lab-title">有多少光能留下来？</p>
+                <span class="lab-badge" id="loss-badge">移动光标或拖动下方滑块</span>
               </div>
 
               <div class="lab-stage">
@@ -238,20 +180,21 @@
               <div class="power-compare">
                 <div>
                   <div class="power-item-head">
-                    <span>最优拓扑正向功率留存（1/ξ² 地板）</span>
+                    <span>模型允许的透射功率上限</span>
                     <strong id="pw-uni-label">99.2%</strong>
                   </div>
                   <div class="power-track"><div class="power-fill" id="pw-uni-bar" style="width:99.2%"></div></div>
                 </div>
                 <div>
                   <div class="power-item-head">
-                    <span>对称 MZI 正向功率留存（1/ξ 地板）</span>
+                    <span>对称结构的透射功率</span>
                     <strong id="pw-mzi-label">86.3%</strong>
                   </div>
                   <div class="power-track"><div class="power-fill is-muted" id="pw-mzi-bar" style="width:86.3%"></div></div>
                 </div>
               </div>
 
+              <details class="parameters"><summary>查看损耗读数</summary>
               <div class="lab-readouts">
                 <div class="lab-readout is-highlight">
                   <span>普适最小插损 IL_min</span>
@@ -262,7 +205,7 @@
                   <strong id="rd-il-mzi">0.638 dB</strong>
                 </div>
                 <div class="lab-readout">
-                  <span>结构可省插损倍率</span>
+                  <span>损耗与下界之比</span>
                   <strong id="rd-ratio">17.7×</strong>
                 </div>
                 <div class="lab-readout">
@@ -271,6 +214,7 @@
                 </div>
               </div>
 
+              </details>
               <div class="lab-controls">
                 <div class="lab-control">
                   <label for="sl-xi">材料品质因子 ξ <output id="out-xi">5.0</output></label>
@@ -282,27 +226,17 @@
                 </div>
               </div>
 
-              <figcaption><span class="fig-no">实验 2</span>蓝线实时精确求解无源散射不等式，蓝橙过渡带即「单靠换掉对称拓扑就能赚回来的插损空间」。在现实常见的中等 ξ（如 ξ = 2–6）区间，架构差异就能把激光功率损耗拉低一个数量级。</figcaption>
+              <figcaption>蓝线是模型给出的损耗下界，橙线是一种对称结构的损耗。两条线隔得越远，结构选择就越值得研究。</figcaption>
             </figure>
-          </section>
-
-          <section id="takeaways">
-            <h2>5. 跳出光学：三条可以带走的启发</h2>
-            <ol>
-              <li><strong>先找到真正的硬通货，再谈优化</strong>：分不清自己卡在 A &lt; A* 还是 A ≥ A* 之前，盲目调参往往是在墙里打转；定位相变阈值，能立刻判断当下该堆资源还是换范式。</li>
-              <li><strong>被忽略的边界条件，常常就是破局自由度</strong>：把损耗端口当成「带延迟的辅助通路」而不是瞬时垃圾桶，恰恰打开了突破 <code>c_flat</code> 的门。</li>
-              <li><strong>好的架构能直接改写标度律（1/ξ → 1/ξ²）</strong>：材料很难一夜进步十倍，但从线性代价改写成平方代价，往往不需要新材料，只需要打破默认对称的架构惯性。</li>
-            </ol>
-          </section>
-
-          <section id="limit">
-            <h2>边界与说明</h2>
-            <aside class="limit">
-              <p>这是一篇基于非互易波动理论研究整理出的交互式技术随笔，不是同行评审期刊论文，也不涉及具体候选材料配方或实测器件。实验 1 的波动动画与分布区滚降用于直觉建立，实验 2 的普适曲线由无源散射不等式在浏览器端实时精确求解。</p>
-            </aside>
-          </section>
-
-          <nav class="chapter-turn" aria-label="相关页面">
+<details><summary>展开模型和公式</summary>
+<p>ξ 衡量非互易作用相对于伴随损耗的强弱。对这里的无源线性共址损耗模型，正反向透射振幅满足</p>
+<p class="formula-line">|S₂₁ − S₁₂|² ≤ 4 ξ² (1 − |S₂₁|²)(1 − |S₁₂|²)</p>
+<p>蓝线由这个不等式求出。固定隔离度、ξ 足够大时，下界按 1/ξ² 下降，图中对称干涉仪的损耗按 1/ξ 下降。</p></details>
+</section>
+<section id="takeaways"><h2>再试一次，只改一个条件</h2>
+<p id="limit">回到第一个实验，选「单环」，展开参数，只增加模式数。观察蓝色带，再提高目标隔离度。你愿意用多宽的一段波长，换回更少的反射？</p>
+<p><a href="#regimes">回到第一个实验 ↑</a></p></section>
+<nav class="chapter-turn" aria-label="相关页面">
             <a href="zh-metamaterials.html">← 超材料总览</a>
             <a href="zh-reports.html">技术报告列表 →</a>
           </nav>
@@ -349,7 +283,7 @@
 
     const presets = {
       cavity: { a: 0.35, n: 1, ix: 20 },
-      delay: { a: 0.68, n: 5, ix: 20 },
+      delay: { a: 0.35, n: 5, ix: 20 },
       dist: { a: 1.40, n: 4, ix: 20 }
     };
 
@@ -369,11 +303,15 @@
       const bwNorm = cStar * n;
       const isDist = a >= 1.0;
 
+      document.getElementById('observation').textContent = isDist
+        ? '单程的作用已经足够。现在要看材料会吸收多少光，以及不同波长的光走得有多快。'
+        : n === 1 ? '单环只覆盖一小段波长。记住下图浅蓝色带的宽度，再点「五环」。'
+        : '现在有 ' + n + ' 个模式。在相同隔离要求下，模型里的浅蓝色带是单个模式的 ' + n + ' 倍宽。';
       rdC.textContent = cStar.toFixed(2);
       if (isDist) {
         badge.textContent = '单程分布式区 · A ≥ A*';
         rdRegime.textContent = '单程分布式区';
-        rdBW.textContent = '非互易上限解除';
+        rdBW.textContent = '转由色散和损耗决定';
         rdBot.textContent = '色散 + 共址损耗';
       } else {
         badge.textContent = '集总再循环区 · A < A*';
@@ -386,6 +324,7 @@
     function drawLab1() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = 760, H = 340;
+      const compact = canvas.clientWidth < 590;
       if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
         canvas.width = W * dpr;
         canvas.height = H * dpr;
@@ -417,11 +356,11 @@
       // Subtle header tags inside top panel
       ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillStyle = subtle;
-      ctx.fillText('LIVE WAVE PROPAGATION', 16, 20);
+      if (!compact) ctx.fillText('LIVE WAVE PROPAGATION', 16, 20);
       ctx.fillStyle = accent;
-      ctx.fillText('● 正向光 S₂₁（通过）', W - 268, 20);
+      if (!compact) ctx.fillText('● 正向光 S₂₁（通过）', W - 268, 20);
       ctx.fillStyle = coral;
-      ctx.fillText('● 反向光 S₁₂（拦截）', W - 134, 20);
+      if (!compact) ctx.fillText('● 反向光 S₁₂（拦截）', W - 134, 20);
 
       const busY = 114;
       const leftX = 36, rightX = W - 36;
@@ -488,7 +427,7 @@
         ctx.font = '500 11.5px -apple-system, "PingFang SC", sans-serif';
         ctx.fillStyle = muted;
         ctx.textAlign = 'center';
-        ctx.fillText(
+        if (!compact) ctx.fillText(
           n === 1
             ? '单腔再循环：光在微环内绕圈攒相移，隔离带很窄（≈ 2Ω）'
             : `N = ${n} 耦合微环阵列：每增加一个模式，平坦隔离带宽线性拓宽`,
@@ -529,10 +468,10 @@
         ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.fillStyle = accent;
         ctx.textAlign = 'center';
-        ctx.fillText(`SINGLE-PASS TRAVELING-WAVE REGION (A / A* = ${state.a.toFixed(2)})`, midX, busY - 34);
+        if (!compact) ctx.fillText(`SINGLE-PASS TRAVELING-WAVE REGION (A / A* = ${state.a.toFixed(2)})`, midX, busY - 34);
         ctx.font = '500 11.5px -apple-system, "PingFang SC", sans-serif';
         ctx.fillStyle = muted;
-        ctx.fillText('单趟即完成非互易相移分离：无需谐振绕圈，隔离带大幅敞开', midX, 152);
+        if (!compact) ctx.fillText('单趟即完成非互易相移分离：无需谐振绕圈，隔离带大幅敞开', midX, 152);
         ctx.textAlign = 'left';
       }
 
@@ -609,7 +548,7 @@
         ctx.setLineDash([]);
         ctx.fillStyle = subtle;
         ctx.textAlign = 'right';
-        ctx.fillText(db + ' dB', px0 - 8, y + 3.5);
+        if (!compact) ctx.fillText(db + ' dB', px0 - 8, y + 3.5);
       });
       ctx.textAlign = 'left';
 
@@ -625,7 +564,7 @@
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
       ctx.fillStyle = coral;
-      ctx.fillText(`隔离目标 -${state.ixDb} dB`, px0 + 8, ixY - 5);
+      if (!compact) ctx.fillText(`隔离目标 -${state.ixDb} dB`, px0 + 8, ixY - 5);
 
       // Compute effective half-bandwidth in normalized frequency detuning delta in [-12, 12] (units of Omega)
       const ixLin = Math.pow(10, state.ixDb / 10);
@@ -646,7 +585,7 @@
       ctx.fillStyle = accent;
       ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(
+      if (!compact) ctx.fillText(
         isDist ? `有效带宽大幅敞开（受色散/损耗滚降）` : `有效带宽 B ≈ ${bwOmega.toFixed(1)} Ω`,
         (bxL + bxR) / 2, py0 - 8
       );
@@ -689,8 +628,22 @@
       ctx.font = '500 10.5px -apple-system, "PingFang SC", sans-serif';
       ctx.fillStyle = subtle;
       ctx.textAlign = 'center';
-      ctx.fillText('归一化频率失谐 (ω − ω₀) / Ω', (px0 + px1) / 2, spTop + spH - 8);
+      if (!compact) ctx.fillText('归一化频率失谐 (ω − ω₀) / Ω', (px0 + px1) / 2, spTop + spH - 8);
       ctx.textAlign = 'left';
+      if (compact) {
+        // The caption and settings carry the detailed readouts at phone widths.
+        ctx.font = '600 25px -apple-system, sans-serif';
+        ctx.fillStyle = accent;
+        ctx.fillText('去程 →', 22, 34);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = coral;
+        ctx.fillText('← 回光', W - 22, 34);
+        ctx.fillStyle = ink;
+        ctx.fillText('频率 →', W - 24, H - 6);
+        ctx.textAlign = 'center';
+        ctx.fillText(isDist ? '单程' : '隔离带宽', (bxL + bxR) / 2, spTop + 23);
+        ctx.textAlign = 'left';
+      }
     }
 
     function applyControls() {
@@ -725,6 +678,7 @@
       state.t += dt;
       drawLab1();
     });
+    new ResizeObserver(drawLab1).observe(canvas);
     new MutationObserver(drawLab1).observe(document.documentElement, {
       attributes: true, attributeFilter: ['data-theme']
     });

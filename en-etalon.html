@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>ETALON — alienation</title>
-<meta name="description" content="ETALON is a ChemRxiv preprint: a drug-design environment for a coding agent, with unfinished computations kept apart from negative results. Not peer reviewed.">
-<meta property="og:title" content="ETALON — alienation">
-<meta property="og:description" content="A reading page for the public preprint. The figures use only the ChemRxiv header and public repositories.">
+<title>What does a blank result mean? — alienation</title>
+<meta name="description" content="Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?">
+<meta property="og:title" content="What does a blank result mean? — alienation">
+<meta property="og:description" content="Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+<link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">Skip to main content</a>
@@ -28,76 +29,57 @@
 <div class="book">
 <nav class="toc" aria-label="In this chapter">
 <ol>
-<li><a href="#plain">In short</a></li>
-<li><a href="#record">Public record</a></li>
-<li><a href="#figure">How the record splits</a></li>
-<li><a href="#limit">Limits</a></li>
+<li><a href="#plain">Three blanks</a></li>
+<li><a href="#figure">Handoff</a></li>
+<li><a href="#record">Three questions</a></li>
+<li><a href="#limit">Further reading</a></li>
 </ol>
 </nav>
-<article class="chapter">
+<article class="chapter essay">
 <div class="page-heading" data-coast="projects">
-<p class="eyebrow">CHAPTER / PREPRINT</p>
-<h1>ETALON</h1>
-<p class="lead">A public paper on drug-design software. The agent may change the research route. The execution record still keeps “not finished” apart from “the molecule did not work.” It is a <abbr class="term" title="A public manuscript that a journal has not yet peer reviewed">preprint</abbr>, not a journal article.</p>
+<p class="eyebrow">ETALON / Research memory</p>
+<h1>What does a blank result mean?</h1>
+<p class="lead">Imagine leaving an agent a calculation overnight. In the morning the result cell is empty. Do you run it again or move on?</p>
 </div>
+
 <section id="plain">
-<aside class="brief" aria-label="For a reader outside the field">
-<p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>In one sentence</p>
-<p class="brief-one">When a coding agent does drug design, finished, checked, and unfavorable are three different notes. An unfinished run is not stored as a negative result.</p>
-<div class="brief-grid">
-<div>
-<h2>Why it matters, and what is hard</h2>
-<p>Drug design looks up evidence, screens molecules, and runs physical models at once. The route can change, and a computation often stops halfway. Writing that stop as “this molecule is useless” bends every later judgment.</p>
+<fieldset class="compare">
+<legend>What did the run record?</legend>
+<input type="radio" name="run" id="run-0" checked>
+<label for="run-0">Interrupted</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The upper path ends at a pause sign."><use href="sketches.svg?v=4e7d3a24#case0"/></svg></div>
+<div><h3>Find the interruption</h3><p>The run stopped halfway. Keep the original question open and find the last completed step before resuming.</p></div>
 </div>
-<div>
-<h2>My role</h2>
-<p>Co-first author (<abbr class="term" title="All three authors are marked with equal-contribution asterisks on the first page">equal contribution</abbr>) from Chu Kochen Honors College, Zhejiang University. The code is open-sourced in public repositories.</p>
+<input type="radio" name="run" id="run-1">
+<label for="run-1">Unchecked</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The middle path ends at a clock."><use href="sketches.svg?v=4e7d3a24#case1"/></svg></div>
+<div><h3>Check the output</h3><p>The process finished. Imagine the table has nine rows when you expected ten. Account for the missing row before using the result.</p></div>
 </div>
+<input type="radio" name="run" id="run-2">
+<label for="run-2">Negative</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="The lower path ends at a minus sign."><use href="sketches.svg?v=4e7d3a24#case2"/></svg></div>
+<div><h3>Keep the conditions attached</h3><p>The output passed its checks and fits the question. Record that nothing matched under these conditions. A change of conditions opens a new question.</p></div>
 </div>
-</aside>
-</section>
-<section id="record">
-<h2>What can be checked</h2>
-<p>Weight, on this page, means a record someone else can open. There is no citation count here, so none is shown. Each figure below can be matched to a source.</p>
-<div class="stat-row">
-<div class="stat"><b>2 Nov 2026</b><span>Preprint posted. The header says it has not been peer reviewed. License CC BY 4.0.</span></div>
-<div class="stat"><b>3 co-first</b><span>The first page marks all three authors as equal contributors.</span></div>
-<div class="stat"><b>3 systems</b><span>Usable on their own: evidence, screening and docking, generation and physical modeling.</span></div>
-<div class="stat"><b>4 repos</b><span>The code repositories named in the preprint. Each is Apache-2.0 on GitHub.</span></div>
-</div>
-<ol class="timeline">
-<li><time datetime="2026-10-30">30 Oct 2026</time><p>Latest public pushes of PRISM, MolCascade, and MolQuarry. Each repository is Apache-2.0.</p></li>
-<li><time datetime="2026-11-02">2 Nov 2026</time><p>The preprint is posted on ChemRxiv. Header: CC BY 4.0, not peer reviewed.</p></li>
-<li><time datetime="2026-11-05">5 Nov 2026</time><p>Latest public push of AIB001/ETALON. The description is “CADD Harness.” License Apache-2.0.</p></li>
-</ol>
-<p class="source-note">The date, the license, and “not peer reviewed” come from the <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15011490/v1">ChemRxiv preprint</a> (<a href="https://doi.org/10.26434/chemrxiv.15011490/v1">DOI</a>) and from the public repositories <a href="https://github.com/AIB001/ETALON">ETALON</a>, <a href="https://github.com/AIB001/PRISM">PRISM</a>, <a href="https://github.com/AIB001/MolCascade">MolCascade</a>, and <a href="https://github.com/AIB001/MolQuarry">MolQuarry</a>. A push is not assigned to one person.</p>
+</fieldset>
 </section>
 <section id="figure">
-<h2>How the record splits</h2>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 176" role="img" aria-labelledby="et-t et-d">
-<title id="et-t">Three scientific operations, and two separated records</title>
-<desc id="et-d">Three boxes on top are evidence, screening, and physics. Two boxes below are kept apart: unfinished on the left, negative on the right. A schematic, not a measured curve.</desc>
-<rect x="16" y="16" width="86" height="40" fill="none" stroke="currentColor"/>
-<text x="30" y="41" font-size="13">Evidence</text>
-<rect x="117" y="16" width="86" height="40" fill="none" stroke="currentColor"/>
-<text x="134" y="41" font-size="13">Screen</text>
-<rect x="218" y="16" width="86" height="40" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-<text x="238" y="41" font-size="13">Physics</text>
-<path d="M160 64 v22" stroke="currentColor" stroke-width="1.3"/>
-<path d="M154 80 l6 8 6 -8" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<rect x="28" y="108" width="110" height="44" fill="none" stroke="currentColor"/>
-<text x="46" y="135" font-size="13">Unfinished</text>
-<rect x="182" y="108" width="110" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-<text x="208" y="135" font-size="13">Negative</text>
-</svg>
-<figcaption><span class="fig-no">Fig. 1</span>The three cells are systems that can be used on their own. The lower two are kept apart: an unfinished run is not written as “the molecule failed.” Schematic, not experimental data.</figcaption>
-</figure>
-<p>The public names are MolQuarry, MolCascade, and PRISM. MolQuarry keeps chemical and biological evidence. MolCascade handles preparation, screening, and docking. PRISM handles generation and physical modeling. The execution layer checks an operation before it is sent, and the output keeps completion, verification, and admission as separate notes.</p>
+<h2>A note for tomorrow</h2>
+<p>What interests me most about ETALON is the handoff. I remember why that cell is empty today. A colleague opening the file tomorrow has no such memory.</p>
+<blockquote>“The last step stopped. Earlier results are intact. Resume here.”</blockquote>
+<p>That single line changes the next action. It tells the next person which work they can keep and which question is still open.</p>
 </section>
-<section id="limit">
-<h2>What this chapter is not</h2>
-<aside class="limit"><p>It is not a peer-reviewed paper, a clinical result, or a prize. The preprint header says the data may be preliminary. This page does not reprint the abstract, and it does not list ranks from the screening inside the paper.</p></aside>
+<section id="record">
+<h2>Three questions for a result</h2>
+<p>ETALON separates three questions. Did the task finish? Did the output pass its checks? Can it support this particular decision?</p>
+<p>The last question is easy to skip. Even a complete, accurate table can lead you astray if it describes a different set of conditions.</p>
+</section>
+<section id="limit" class="further-reading">
+<h2>Keep reading</h2>
+<p><a href="https://doi.org/10.26434/chemrxiv.15011490/v1">ETALON paper ↗</a> <a href="https://github.com/AIB001/ETALON">Project code ↗</a></p>
+<details><summary>Related tools</summary><p><a href="https://github.com/AIB001/MolQuarry">MolQuarry</a> · <a href="https://github.com/AIB001/MolCascade">MolCascade</a> · <a href="https://github.com/AIB001/PRISM">PRISM</a></p></details>
 </section>
 <nav class="chapter-turn" aria-label="Chapters">
 <a href="en-dmgc.html">← Previous</a>

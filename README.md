@@ -43,11 +43,11 @@ The home pages use `coast.css` for layout, `coast.js` for navigation and the int
 
 `motion.js` shares the sea pause preference between the cover and inner pages. The optics simulation has its own preference. Both respect reduced motion and stop offscreen. Playground loads the original Three.js seascape when the visitor opens the dialog.
 
-Keep a claim tied to a link that opens. The copy checked on 10 November 2026 used the ChemRxiv record for ETALON (DOI `10.26434/chemrxiv.15011490/v1`, posted 2 November 2026, not peer reviewed) and the public repositories under `zx070326-hash` and `AIB001`.
+For manual updates, follow [the editorial guide](BLOG.md). Run `python3 tools/blog.py queue` to see pending topics and `python3 tools/blog.py check` before preview. The queue lives in `watched-repos.json`. Keep private source mappings in the Git common directory. No scheduler is required.
 
 Shared styles live in `assets-style.css`. Body copy uses the system font stack. Chinese navigation, card titles and short section names use [Long Cang](https://github.com/google/fonts/tree/main/ofl/longcang). Longer headings pair [Noto Serif SC Medium](https://github.com/google/fonts/tree/main/ofl/notoserifsc) with Source Serif 4. The Chinese WOFF2 files are local subsets of the characters used in headings and controls. The corresponding SIL Open Font License files are in `assets-fonts/`. When adding new titles, extend the relevant subset for new characters or they will use the local fallback fonts.
 
-Icons are inline strokes in `assets-icons.svg`, drawn in `currentColor`, with no external icon font. The metamaterials and DMGC chapters are direction only: schematic figures are labeled as such, and they do not carry numbers, candidate systems, sealed checks, or links to private repositories. ETALON’s dates, equal-contribution line, three systems, CC BY 4.0, and the four Apache-2.0 repositories are taken from the public ChemRxiv preprint and the public GitHub repositories. Do not add citation counts, prize claims, or private-repo figures.
+The blog uses plates from `sketches.svg` and reading styles from `stories.css`. Native radio buttons and matching labels let readers compare scenarios with a keyboard or touch. The optical article preserves both continuous experiments. Keep model assumptions next to their figures and link to source material where relevant.
 
 `awm-site` is a fork of `Ephemeral6/awm-site`. Its public commits are from the upstream author, so it is not listed as a personal project.
 

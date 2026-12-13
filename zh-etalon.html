@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>ETALON — alienation</title>
-<meta name="description" content="ETALON 是一份 ChemRxiv 预印本：给编程智能体一套药物设计环境，并把没算完的计算和阴性结果分开记。尚未同行评审。">
-<meta property="og:title" content="ETALON — alienation">
-<meta property="og:description" content="公开预印本的阅读页。数字只来自 ChemRxiv 页眉和公开仓库。">
+<title>空白的结果，算一次失败吗？ — alienation</title>
+<meta name="description" content="假设你让智能体跑一晚计算。早晨打开表格，结果栏空着。只看这一格，怎么知道该按下重试，还是该换个方向？">
+<meta property="og:title" content="空白的结果，算一次失败吗？ — alienation">
+<meta property="og:description" content="假设你让智能体跑一晚计算。早晨打开表格，结果栏空着。只看这一格，怎么知道该按下重试，还是该换个方向？">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+<link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">跳转到主要内容</a>
@@ -28,76 +29,57 @@
 <div class="book">
 <nav class="toc" aria-label="本章目录">
 <ol>
-<li><a href="#plain">先读</a></li>
-<li><a href="#record">公开记录</a></li>
-<li><a href="#figure">怎么分开记</a></li>
-<li><a href="#limit">局限</a></li>
+<li><a href="#plain">三种空白</a></li>
+<li><a href="#figure">交接</a></li>
+<li><a href="#record">三个问题</a></li>
+<li><a href="#limit">延伸阅读</a></li>
 </ol>
 </nav>
-<article class="chapter">
+<article class="chapter essay">
 <div class="page-heading" data-coast="projects">
-<p class="eyebrow">CHAPTER / 预印本</p>
-<h1>ETALON</h1>
-<p class="lead">一份已经公开的药物设计文稿。智能体可以改研究路线，执行记录却把「没算完」和「分子不行」分开。它是<abbr class="term" title="已经公开、但还没有经过期刊同行评审的文稿">预印本</abbr>，还不是期刊论文。</p>
+<p class="eyebrow">ETALON / 研究记忆</p>
+<h1>空白的结果，算一次失败吗？</h1>
+<p class="lead">假设你让智能体跑一晚计算。早晨打开表格，结果栏空着。只看这一格，怎么知道该按下重试，还是该换个方向？</p>
 </div>
+
 <section id="plain">
-<aside class="brief" aria-label="给非本行读者">
-<p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>一句话看懂</p>
-<p class="brief-one">让会写代码的智能体做药物设计时，把算完、核对过、以及分子不行，分成三笔记。没算完，不能写成阴性结果。</p>
-<div class="brief-grid">
-<div>
-<h2>为什么重要，难在哪</h2>
-<p>药物设计要同时查证据、筛分子、做物理模型。路线可以改，计算却常常半路停下。把停下记成「这个分子没用」，后面的判断会跟着偏。</p>
+<fieldset class="compare">
+<legend>如果记录上写的是……</legend>
+<input type="radio" name="run" id="run-0" checked>
+<label for="run-0">中途停止</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="上方橙线停在暂停符号"><use href="sketches.svg?v=4e7d3a24#case0"/></svg></div>
+<div><h3>先找断点</h3><p>进度停在一半。眼下能确定的只有计算中断了。保留原来的问题，查清在哪一步停下，再从那里继续。</p></div>
 </div>
-<div>
-<h2>我做了什么</h2>
-<p>作为预印本三位<abbr class="term" title="三位作者旁都有星号，页下写 These authors contributed equally">共同一作</abbr>之一参与设计并搭建了这套研究环境，单位为浙大竺可桢学院。代码已开源在公开仓库里。</p>
+<input type="radio" name="run" id="run-1">
+<label for="run-1">等待核验</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="中间蓝线停在时钟"><use href="sketches.svg?v=4e7d3a24#case1"/></svg></div>
+<div><h3>先看输出能否信任</h3><p>程序跑到了结尾。比如，表里本该有十行，实际只写出了九行。先核对缺的那一行，再决定这份结果能用在哪里。</p></div>
 </div>
+<input type="radio" name="run" id="run-2">
+<label for="run-2">确认阴性</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="下方青线到达减号"><use href="sketches.svg?v=4e7d3a24#case2"/></svg></div>
+<div><h3>把条件和结论写在一起</h3><p>计算完成，输出核验通过，也适合回答眼前的问题。可以记下「在这次检查的范围内，没有找到」。下次换了条件，问题就重新打开。</p></div>
 </div>
-</aside>
-</section>
-<section id="record">
-<h2>能核对的分量</h2>
-<p>含金量在这里只指别人也能打开的记录。没有引用次数，这一页就不写引用。下面的数字都能在来源里对上。</p>
-<div class="stat-row">
-<div class="stat"><b>2026-11-02</b><span>预印本发布。页眉写明尚未同行评审，许可证 CC BY 4.0。</span></div>
-<div class="stat"><b>3 人共同一作</b><span>预印本首页标明三位作者贡献相同。</span></div>
-<div class="stat"><b>3 套</b><span>可单独使用：证据、筛选与对接、生成和物理建模。</span></div>
-<div class="stat"><b>4 库</b><span>预印本指向的代码仓库，GitHub 上均为 Apache-2.0。</span></div>
-</div>
-<ol class="timeline">
-<li><time datetime="2026-10-30">2026-10-30</time><p>PRISM、MolCascade、MolQuarry 三个公开仓库的最近推送。许可证均为 Apache-2.0。</p></li>
-<li><time datetime="2026-11-02">2026-11-02</time><p>ChemRxiv 发布预印本。页眉：CC BY 4.0，尚未同行评审。</p></li>
-<li><time datetime="2026-11-05">2026-11-05</time><p>AIB001/ETALON 最近一次公开推送。仓库说明是 CADD Harness，许可证 Apache-2.0。</p></li>
-</ol>
-<p class="source-note">日期、许可证和「尚未同行评审」来自 <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15011490/v1">ChemRxiv 预印本</a>（<a href="https://doi.org/10.26434/chemrxiv.15011490/v1">DOI</a>）以及 <a href="https://github.com/AIB001/ETALON">ETALON</a>、<a href="https://github.com/AIB001/PRISM">PRISM</a>、<a href="https://github.com/AIB001/MolCascade">MolCascade</a>、<a href="https://github.com/AIB001/MolQuarry">MolQuarry</a> 的公开仓库信息。不把某一次提交算到某一个人头上。</p>
+</fieldset>
 </section>
 <section id="figure">
-<h2>怎么分开记</h2>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 176" role="img" aria-labelledby="et-t et-d">
-<title id="et-t">三套科学操作，以及两条分开的记录</title>
-<desc id="et-d">上面三格分别是证据、筛选和物理。下面左右两格被空开：左边是未完成，右边是阴性。示意，不是测量曲线。</desc>
-<rect x="16" y="16" width="86" height="40" fill="none" stroke="currentColor"/>
-<text x="38" y="41" font-size="13">证据</text>
-<rect x="117" y="16" width="86" height="40" fill="none" stroke="currentColor"/>
-<text x="139" y="41" font-size="13">筛选</text>
-<rect x="218" y="16" width="86" height="40" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-<text x="240" y="41" font-size="13">物理</text>
-<path d="M160 64 v22" stroke="currentColor" stroke-width="1.3"/>
-<path d="M154 80 l6 8 6 -8" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<rect x="28" y="108" width="110" height="44" fill="none" stroke="currentColor"/>
-<text x="52" y="135" font-size="13">未完成</text>
-<rect x="182" y="108" width="110" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-<text x="214" y="135" font-size="13">阴性</text>
-</svg>
-<figcaption><span class="fig-no">图 1</span>三格是三套可单独使用的操作。下面两格被空开：没算完，不写进「分子不行」。示意，非实验数据。</figcaption>
-</figure>
-<p>三套的公开名字是 MolQuarry、MolCascade 和 PRISM。MolQuarry 管化学与生物证据，MolCascade 管准备、筛选与对接，PRISM 管生成和物理建模。执行层在派出计算之前先做检查，输出另记完成、核验和准入。</p>
+<h2>把这张表交给明天的自己</h2>
+<p>我在 ETALON 里最关心的是交接。今天我记得那格为什么空，明天换一个人、一段会话，这点记忆就消失了。</p>
+<blockquote>“最后一步中断，前面留下的结果还在。下次从这一步继续。”</blockquote>
+<p>这一行字改变了下一次行动。后来的人知道哪些工作可以接着用，也知道原来的问题还悬着。</p>
 </section>
-<section id="limit">
-<h2>这一章不能当成什么</h2>
-<aside class="limit"><p>不能当成已经同行评审的论文，也不能当成临床结果或获奖。预印本页眉写明数据可能仍是初步的。这里不转载摘要，也不列文中的筛选名次。</p></aside>
+<section id="record">
+<h2>一份结果要过三道关</h2>
+<p>在 ETALON 里，我会分开问三件事。任务跑完了吗？输出经得起核对吗？这份输出适合用来做眼前的决定吗？</p>
+<p>最后一问最容易被跳过。即使表格一行也没少，拿它回答另一个条件下的问题，仍然可能走错路。</p>
+</section>
+<section id="limit" class="further-reading">
+<h2>继续读</h2>
+<p><a href="https://doi.org/10.26434/chemrxiv.15011490/v1">ETALON 原文 ↗</a> <a href="https://github.com/AIB001/ETALON">项目代码 ↗</a></p>
+<details><summary>相关工具</summary><p><a href="https://github.com/AIB001/MolQuarry">MolQuarry</a> · <a href="https://github.com/AIB001/MolCascade">MolCascade</a> · <a href="https://github.com/AIB001/PRISM">PRISM</a></p></details>
 </section>
 <nav class="chapter-turn" aria-label="前后章">
 <a href="zh-dmgc.html">← 上一章</a>

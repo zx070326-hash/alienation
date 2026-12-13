@@ -1,0 +1,156 @@
+/* Editorial index. The illustration and title share one link target. */
+.stories { margin-bottom: 2rem; }
+.story {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32% 1fr;
+  gap: clamp(24px,4.2vw,64px);
+  padding-block: clamp(24px,3vw,42px);
+  border-top: 1px solid var(--line);
+}
+.story:last-child { border-bottom: 1px solid var(--line); }
+.story .eyebrow { margin: 0 0 11px; font-size: 12px; }
+.story h2 {
+  font: 400 clamp(29px, 2.85vw, 39px)/1.24 var(--card-face);
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+html:lang(en) .story h2 { font-size: clamp(36px, 3.4vw, 48px); }
+.story h2 a { color: inherit; }
+.story h2 a::after { content: ""; position: absolute; inset: 0; }
+.story:hover h2, .story:focus-within h2 { color: var(--accent); }
+.story p:not(.eyebrow) { font-size: 16px; color: var(--prose); max-width: 40em; line-height: 1.85; margin: 0; }
+.follow { display: inline-block; margin-top: 15px; color: var(--accent); font-size: 14px; font-weight: 550; }
+.plate {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 30% 15%,#075c833b,transparent 70%),
+    radial-gradient(ellipse at 85% 95%,#37337550,transparent 72%),
+    linear-gradient(#a4dafa0b 1px,transparent 1px) center / 24px 24px,
+    linear-gradient(90deg,#a4dafa0b 1px,transparent 1px) center / 24px 24px,
+    #081d35;
+  border-radius: 16px;
+  border: 1px solid #6497c840;
+  overflow: hidden;
+}
+.plate svg { display: block; width: 100%; height: auto; aspect-ratio: 480 / 268; }
+@media (prefers-reduced-motion:no-preference) {
+  .story .plate svg { transition: transform .45s ease-out; }
+  .story:hover .plate svg { transform: scale(1.04); }
+}
+/* Text columns stay narrower than the diagrams. */
+.essay { min-width: 0; padding-bottom: 32px; }
+.essay .page-heading h1 {
+  margin: 12px 0 20px;
+  font: 500 clamp(30px, 3.4vw, 47px)/1.35 var(--title);
+  text-wrap: balance;
+}
+html:lang(en) .essay .page-heading h1 { font-size: clamp(34px, 4vw, 54px); line-height: 1.13; }
+.essay .page-heading .lead { color: var(--ink); max-width: 38em; margin: 0; font-size: 19px; line-height: 1.8; }
+.essay section > p, .essay details > p { color: var(--prose); font-size: 17px; line-height: 1.95; max-width: 39em; }
+.essay section > h2 { margin: 2em 0 .65em; text-wrap: balance; }
+.essay section:first-of-type { margin-top: 8px; }
+.essay section > p a, .essay details a { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+.essay blockquote {
+  margin: 1.25em 0;
+  max-width: 33em;
+  padding: .35em 1em;
+  border-left: 2px solid var(--accent);
+  color: var(--accent);
+  font: 500 21px/1.7 var(--title);
+}
+.essay details { margin-block: 1.5em; border-block: 1px solid var(--line); }
+.essay summary { cursor: pointer; color: var(--accent); padding: 16px 0; font-weight: 550; }
+.essay summary::marker { font-size: .85em; }
+.essay .parameters { margin: 0; border-bottom: none; }
+.parameters summary { padding: 13px 20px; font-size: 14px; }
+.essay .lab-title { margin: 0; }
+.essay .formula-line { overflow-x: auto; font-size: 16px; }
+.essay .further-reading a { display: inline-block; margin-right: 1em; }
+.chapter.essay :is(section[id], details[id]) { scroll-margin-top: 72px; }
+/* Native radios offer arrow-key navigation with no runtime dependency. */
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.compare legend { font: 500 15px/1.6 var(--title); color: var(--muted); padding: 0 0 12px; }
+.compare input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.compare label {
+  cursor: pointer;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  min-height: 42px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.compare label:hover { background: var(--accent-soft); }
+.compare input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+.compare input:checked + label { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.compare input:checked + label + .outcome { display: grid; }
+.outcome {
+  display: none;
+  flex: 100%;
+  min-width: 0;
+  order: 1;
+  grid-template-columns: 53% 1fr;
+  align-items: center;
+  gap: 28px;
+  margin-top: 12px;
+}
+.essay .outcome h3 { margin: 0 0 8px; font: 400 28px/1.3 var(--card-face); letter-spacing: normal; }
+html:lang(en) .essay .outcome h3 { font-size: 35px; }
+.essay .outcome p { font-size: 16px; line-height: 1.8; color: var(--prose); margin: 0; }
+@media (max-width: 760px) {
+  .story { grid-template-columns: 1fr; gap: 12px; }
+  .story > div:not(.plate) { display: contents; }
+  .story .eyebrow { grid-row: 1; margin: 0; }
+  .story h2 { grid-row: 2; margin: 0; }
+  .story .follow { margin-top: 0; }
+  .story h2 a::after { z-index: 1; }
+  .story .plate svg { max-height: 220px; }
+  .outcome { grid-template-columns: 1fr; gap: 16px; }
+  .outcome .plate svg { max-height: 256px; }
+  .compare { gap: 6px; }
+  .compare label { font-size: 14px; padding: 6px 10px; }
+  .essay section > p, .essay details > p { font-size: 16px; }
+  .essay .page-heading .lead { font-size: 17px; }
+  .essay .chapter-turn { margin-top: 40px; }
+  .essay .lab-stage { padding-inline: 4px; }
+  .essay .lab-tabs { padding-inline: 10px; }
+  .essay .lab-tab { font-size: 14px; padding-inline: 10px; }
+}
+@media print {
+  .compare label, .compare input { display: none; }
+  .compare .outcome { display: grid; }
+  .plate { print-color-adjust: exact; }
+}
+
+.essay .observation {
+  color: var(--ink);
+  background: var(--accent-soft);
+  padding: 12px 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.essay .lab-header .lab-badge { font-size: 12px; }
+.essay .interactive-lab figcaption { font-size: 14px; }
+@media (max-width: 480px) {
+  .essay .lab-header { gap: 4px; }
+  .essay .lab-tabs { gap: 6px; }
+  .essay .lab-control label { flex-wrap: wrap; }
+}
+
+.essay .lab-tab { transition: border-color .16s; }
+.essay .lab-motion { margin-top: 6px; }
+.essay .lab-tabs { padding-bottom: 5px; }

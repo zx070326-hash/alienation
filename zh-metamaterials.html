@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>超材料与波动调控 — alienation</title>
-<meta name="description" content="四条还在进行的理论笔记：片上无磁光隔离、弹性层合极限、时变系统的反应瓶颈，以及宽带非互易热辐射。没有公开实验，也没有数值。">
-<meta property="og:title" content="超材料与波动调控 — alienation">
-<meta property="og:description" content="四条理论笔记的方向说明。未发表，无实验验证。">
+<title>换一种排列，波会怎么走？ — alienation</title>
+<meta name="description" content="一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？">
+<meta property="og:title" content="换一种排列，波会怎么走？ — alienation">
+<meta property="og:description" content="一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets-favicon.svg?v=f5bb33d7" type="image/svg+xml">
 <script src="assets-theme.js"></script>
-<link rel="stylesheet" href="assets-style.css?v=c65c3ff6">
+<link rel="stylesheet" href="assets-style.css?v=6b053561">
+<link rel="stylesheet" href="stories.css?v=7d7e8f22">
 </head>
 <body class="reading" data-reading>
 <a class="skip" href="#main">跳转到主要内容</a>
@@ -28,157 +29,50 @@
 <div class="book">
 <nav class="toc" aria-label="本章目录">
 <ol>
-<li><a href="#plain">先读</a></li>
-<li><a href="#question">问题</a></li>
-<li><a href="#map">四条线</a></li>
-<li><a href="#method">方法</a></li>
-<li><a href="#stage">阶段</a></li>
-<li><a href="#limit">局限</a></li>
+<li><a href="#plain">四个视角</a></li>
+<li><a href="#question">怎么判断</a></li>
+<li><a href="#stage">下一步</a></li>
 </ol>
 </nav>
-<article class="chapter">
+<article class="chapter essay">
 <div class="page-heading" data-coast="projects">
-<p class="eyebrow">CHAPTER / 进行中</p>
-<h1>超材料与波动调控</h1>
-<p class="lead">四条仍在进行的理论工作，问的是同一件事：结构怎样让波通过、停下，或只沿一个方向走。下面的图是原理示意，不是实验数据，也不是已经做成的器件。</p>
+<p class="eyebrow">超材料 / 波动调控</p>
+<h1>换一种排列，波会怎么走？</h1>
+<p class="lead">一摞薄片转个方向，手上感到的软硬可能就变了。我想知道，单靠结构的改变，能把材料的表现推多远？</p>
 </div>
-<section id="plain">
-<aside class="brief" aria-label="给非本行读者">
-<p class="brief-label"><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-help"/></svg>一句话看懂</p>
-<p class="brief-one">人造结构可以让波只走一条路，或在某一层停住。这一章问的是这种限制画在哪里。还不是成品，这一页也没有实验曲线。</p>
-<div class="brief-grid">
-<div>
-<h2>为什么重要，难在哪</h2>
-<p>芯片上不好放磁铁，光却常常两个方向都能走。层怎么叠、性质是否还在变、热往哪边走，会把「做得到」和「做不到」搅在一起。一次没算完，不能当成已经证明做不到。</p>
+
+<section id="plain"><div id="map"><fieldset class="compare">
+<legend>换个角度看结构</legend>
+<input type="radio" name="path" id="path-0" checked>
+<label for="path-0">一个方向</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="去程穿过，回光从侧路离开"><use href="sketches.svg?v=4e7d3a24#light"/></svg></div>
+<div><h3>回来的光去哪儿？</h3><p>激光照到物体上，往往有一部分反射回来。隔离器让出去的光顺利通过，把回光引向另一条路。难题是让许多波长同时这样走。</p></div>
 </div>
-<div>
-<h2>我做了什么</h2>
-<p>四条仍在进行的理论线，以及把构造和界限分开记的方法。数值、候选和封存的检验不在这里。旁边那份光热报告是另一件已暂停的计算交付。</p>
+<input type="radio" name="path" id="path-1">
+<label for="path-1">一叠薄层</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="交替薄层在竖直方向受力"><use href="sketches.svg?v=4e7d3a24#layers"/></svg></div>
+<div><h3>把层转个方向</h3><p>想象压一摞软硬交替的薄片。沿层面压和垂直层面压，薄片分担载荷的方式会变。材料的种类没变，整体的弹性却可以改变。</p></div>
 </div>
+<input type="radio" name="path" id="path-2">
+<label for="path-2">一段时间</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="两条曲线的周期不同"><use href="sketches.svg?v=4e7d3a24#clock"/></svg></div>
+<div><h3>材料在变，波能跟上吗？</h3><p>让材料随时间变化，就多了一个可以调的节奏。我想知道，当这个节奏越来越快，能量在哪一步开始来不及交换。</p></div>
 </div>
-</aside>
-<div class="lane" aria-label="四条线，示意">
-<figure><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-split"/></svg><figcaption>光，只放一个方向<br>示意</figcaption></figure>
-<figure><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-layers"/></svg><figcaption>层叠之后像什么<br>示意</figcaption></figure>
-<figure><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-clock"/></svg><figcaption>随时间变化的反应<br>示意</figcaption></figure>
-<figure><svg class="icon" aria-hidden="true"><use href="assets-icons.svg#i-heat"/></svg><figcaption>热，两个方向<br>示意</figcaption></figure>
+<input type="radio" name="path" id="path-3">
+<label for="path-3">一股热流</label>
+<div class="outcome">
+<div class="plate"><svg viewBox="0 0 480 268" role="img" aria-label="薄层透过光并向上辐射热量"><use href="sketches.svg?v=4e7d3a24#heat"/></svg></div>
+<div><h3>从一个波长走向一整段</h3><p>热物体向外辐射，也会吸收外来的光。对非互易结构，我想问的是，发射与吸收的方向差别能维持多宽的频段？</p></div>
 </div>
-<p class="source-note">四格只说明各自在问什么。没有刻度，不是测量，也不是公开的性能数字。</p>
-</section>
-<section id="question">
-<h2>问题</h2>
-<p><abbr class="term" title="人排列出来的结构，用来改变波的走向">超材料</abbr>用排列改变波的路径。这一章记下四条线：片上、不用磁铁的光隔离；弹性层合能把等效性质推到哪里；时变系统里反应会在何处变慢；以及热辐射的方向差别能否铺到较宽的频段。方向差别也叫<abbr class="term" title="一个方向和反方向表现不一样">非互易</abbr>。</p>
-<p>这些是理论和计算笔记。公开页面上，它们还不是一篇可引用的论文。旁边那份光热超材料报告是另一件已标明暂停的计算交付。</p>
-</section>
-<section id="map">
-<h2>四条线</h2>
-<h3>片上、不用磁铁的光隔离</h3>
-<p>光通常两个方向都能走。隔离要求一个方向尽量通过，另一个方向受到阻挡。常见的实验室办法依赖磁铁。芯片上放磁铁并不方便，所以问题变成：去掉磁光材料之后，这种方向差别还能维持到什么程度，带宽、损耗或额外驱动要付什么代价。界本身不写在这里。</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 188" role="img" aria-labelledby="iso-t iso-d">
-<title id="iso-t">正向通过，反向折返</title>
-<desc id="iso-d">上排实线波从左向右穿过一道虚线窄区。下排虚线波从右向左，在斜线阴影前折回。实线、虚线和阴影一起标出方向差别。原理示意，不是测量。</desc>
-<text x="4" y="18" font-size="13">正向</text>
-<path d="M52 46 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="196" y1="46" x2="250" y2="46" stroke="currentColor" stroke-width="1.6"/>
-<path d="M246 40 l14 6 -14 6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<rect x="168" y="28" width="22" height="36" fill="none" stroke="currentColor" stroke-dasharray="2 2"/>
-<text x="160" y="80" font-size="12">穿过</text>
-<text x="4" y="112" font-size="13">反向</text>
-<line x1="292" y1="140" x2="198" y2="140" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 3.5"/>
-<path d="M206 134 l-12 6 12 6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<g stroke="currentColor" stroke-width="1.1">
-<line x1="168" y1="118" x2="188" y2="162"/>
-<line x1="178" y1="118" x2="198" y2="162"/>
-<line x1="188" y1="118" x2="208" y2="162"/>
-</g>
-<path d="M176 140 q-18 0 -18 18 h28" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="196" y="176" font-size="12">折返</text>
-</svg>
-<figcaption><span class="fig-no">图 1</span>实线继续往前，虚线在斜线区折回。原理示意，非实验数据。</figcaption>
-</figure>
-<h3>弹性层合的极限</h3>
-<p>不同刚度的层叠在一起，整体可以表现得像另一种弹性体。层的法向和载荷方向并不总是同一件事。要问的是：只靠这种叠法，等效性质有没有到不了的区域。这是弹性理论里的问题，不是一块已经制成的样品。</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 200" role="img" aria-labelledby="lam-t lam-d">
-<title id="lam-t">层合与载荷方向</title>
-<desc id="lam-d">五层交替的点子和斜线表示两种层。向下的箭头是载荷，向右的箭头是层的法向。原理示意，没有计算数值。</desc>
-<g>
-<rect x="78" y="28" width="120" height="22" fill="none" stroke="currentColor"/>
-<g stroke="currentColor" stroke-width=".8"><line x1="86" y1="32" x2="98" y2="48"/><line x1="102" y1="32" x2="114" y2="48"/><line x1="118" y1="32" x2="130" y2="48"/><line x1="134" y1="32" x2="146" y2="48"/><line x1="150" y1="32" x2="162" y2="48"/><line x1="166" y1="32" x2="178" y2="48"/></g>
-<rect x="78" y="50" width="120" height="22" fill="none" stroke="currentColor"/>
-<g fill="currentColor"><circle cx="96" cy="61" r="1.3"/><circle cx="116" cy="61" r="1.3"/><circle cx="136" cy="61" r="1.3"/><circle cx="156" cy="61" r="1.3"/><circle cx="176" cy="61" r="1.3"/></g>
-<rect x="78" y="72" width="120" height="22" fill="none" stroke="currentColor"/>
-<g stroke="currentColor" stroke-width=".8"><line x1="86" y1="76" x2="98" y2="92"/><line x1="102" y1="76" x2="114" y2="92"/><line x1="118" y1="76" x2="130" y2="92"/><line x1="134" y1="76" x2="146" y2="92"/><line x1="150" y1="76" x2="162" y2="92"/><line x1="166" y1="76" x2="178" y2="92"/></g>
-<rect x="78" y="94" width="120" height="22" fill="none" stroke="currentColor"/>
-<g fill="currentColor"><circle cx="96" cy="105" r="1.3"/><circle cx="116" cy="105" r="1.3"/><circle cx="136" cy="105" r="1.3"/><circle cx="156" cy="105" r="1.3"/><circle cx="176" cy="105" r="1.3"/></g>
-<rect x="78" y="116" width="120" height="22" fill="none" stroke="currentColor"/>
-<g stroke="currentColor" stroke-width=".8"><line x1="86" y1="120" x2="98" y2="136"/><line x1="102" y1="120" x2="114" y2="136"/><line x1="118" y1="120" x2="130" y2="136"/><line x1="134" y1="120" x2="146" y2="136"/><line x1="150" y1="120" x2="162" y2="136"/><line x1="166" y1="120" x2="178" y2="136"/></g>
-</g>
-<path d="M138 8 v12" stroke="currentColor" stroke-width="1.4"/>
-<path d="M132 16 l6 8 6 -8" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="154" y="16" font-size="12">载荷</text>
-<path d="M210 82 h28" stroke="currentColor" stroke-width="1.4"/>
-<path d="M232 76 l8 6 -8 6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="214" y="108" font-size="12">法向</text>
-</svg>
-<figcaption><span class="fig-no">图 2</span>点子和斜线是两种层，不是两组数据。箭头分别标载荷和层的法向。原理示意，非实验数据。</figcaption>
-</figure>
-<h3>时变系统里的反应瓶颈</h3>
-<p>材料性质若还在随时间变化，响应不会在一切频率上同时任意加快。瓶颈指的是能量在端口之间交换时，反应会在哪里变慢，或在写明的前提下做不到。一次没有算完的计算，不能当成「做不到」的证明。</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 150" role="img" aria-labelledby="tv-t tv-d">
-<title id="tv-t">随时间变化的性质，以及端口之间的交换</title>
-<desc id="tv-d">一条没有刻度的起伏线表示性质随时间变化。左右两个端口用双箭头相连，标为交换。原理示意，曲线不是测量。</desc>
-<text x="4" y="18" font-size="12">时间</text>
-<line x1="40" y1="28" x2="300" y2="28" stroke="currentColor" stroke-width="1"/>
-<path d="M296 24 l8 4 -8 4" fill="none" stroke="currentColor"/>
-<path d="M48 28 q16 -16 32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<rect x="16" y="78" width="64" height="36" fill="none" stroke="currentColor"/>
-<text x="28" y="100" font-size="12">端口</text>
-<rect x="230" y="78" width="64" height="36" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
-<text x="242" y="100" font-size="12">端口</text>
-<path d="M88 88 h50" stroke="currentColor" stroke-width="1.3"/>
-<path d="M132 82 l8 6 -8 6" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<path d="M222 104 h-50" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
-<path d="M178 98 l-8 6 8 6" fill="none" stroke="currentColor" stroke-width="1.3"/>
-<text x="138" y="86" font-size="12">交换</text>
-</svg>
-<figcaption><span class="fig-no">图 3</span>起伏没有刻度。实线和虚线标出两个方向的交换。原理示意，非实验数据。</figcaption>
-</figure>
-<h3>宽带非互易热辐射</h3>
-<p>热的物体自己发出电磁波。非互易指发出与吸收可以不对称。若这种不对称只活在很窄的一段频率里，用途有限。要问的是不对称能否铺开，以及铺开时碰到什么限制。理由应来自电磁理论和热的账，而不是把某篇论文的结论直接当作答案。</p>
-<figure class="plate">
-<svg class="figure-svg" viewBox="0 0 320 150" role="img" aria-labelledby="th-t th-d">
-<title id="th-t">发出与吸收可以不对称</title>
-<desc id="th-d">一块物体向外伸出较粗的实线箭头，标为发出；向内的是较细虚线箭头，标为吸收。没有频率轴。原理示意，不是光谱。</desc>
-<rect x="118" y="48" width="84" height="54" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<g stroke="currentColor" stroke-width=".7"><line x1="128" y1="56" x2="140" y2="94"/><line x1="144" y1="56" x2="156" y2="94"/><line x1="160" y1="56" x2="172" y2="94"/><line x1="176" y1="56" x2="188" y2="94"/></g>
-<text x="142" y="80" font-size="13">物体</text>
-<path d="M202 62 h58" stroke="currentColor" stroke-width="2.4"/>
-<path d="M252 54 l14 8 -14 8" fill="none" stroke="currentColor" stroke-width="2"/>
-<text x="214" y="52" font-size="12">发出</text>
-<path d="M118 92 h-58" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
-<path d="M68 86 l-12 6 12 6" fill="none" stroke="currentColor" stroke-width="1.2"/>
-<text x="28" y="118" font-size="12">吸收</text>
-</svg>
-<figcaption><span class="fig-no">图 4</span>粗实线与细虚线长度不同，只说明两个方向不必一样。原理示意，非实验数据。</figcaption>
-</figure>
-</section>
-<section id="method">
-<h2>方法</h2>
-<p>先把问题写成可以否决的说法。再分开两条账：一条记构造，也就是某种做法确实做得到；另一条记界限，也就是在写明的前提下做不到。计算用来区分这两种说法，不代替推导。</p>
-<p>有些检验会先封存，等说法写完再打开对照。封存里的内容、候选结构和数值，这一章都不放。</p>
-</section>
-<section id="stage">
-<h2>现在到哪</h2>
-<p>四条线都还开着。有的路线已经放下。放下不等于得到了最终的界。这一章没有实验曲线，也不把笔记写成已发表的结果。</p>
-<p>项目页上另有一份光热超材料的静态计算报告，状态是暂停，页面自己写明还不能拿去加工。那一份和这一章不是同一件事。</p>
-</section>
-<section id="limit">
-<h2>这一章不能当成什么</h2>
-<aside class="limit"><p>图是原理示意，不是突破、获奖或已经制成的样品。数值、候选结构和封存的检验都不在这一章里。</p></aside>
-</section>
+</fieldset></div></section>
+<section id="question"><h2>找到一种做法之后</h2>
+<p>假设有一层结构，刚好把一个波长的回光引开。它回答了「能做到吗」。把波长稍微挪开，效果还在吗？这才是我想继续追的部分。</p>
+<details id="method"><summary>为什么一次失败很难说明极限？</summary><p>一种构造成功，足以说明这件事可以做到。一次失败只排除了这次尝试。要说整类结构都做不到，还得找出它们共同受什么约束。</p></details></section>
+<section id="stage"><h2>再换一个波长</h2><p id="limit">在光隔离实验里，先看一个环能照顾多宽的波段，再试试五个环。观察中间那段浅蓝色的区域。</p>
+<p><a href="zh-optical-isolation.html#regimes">进入光隔离实验 →</a></p></section>
 <nav class="chapter-turn" aria-label="前后章">
 <a href="zh-projects.html">← 目录</a>
 <a href="zh-dmgc.html">下一章 · DMGC →</a>
